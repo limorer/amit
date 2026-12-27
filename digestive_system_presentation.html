@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מסע האוכל במערכת העיכול – מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #fffbeb 0%, #ffedd5 45%, #ecfdf5 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #fed7aa;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f97316, #eab308);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #f97316, #eab308, #10b981);
+        }
+
+        .slide-counter {
+            background: var(--orange-light);
+            color: #c2410c;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #f97316, #eab308, #10b981, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #fed7aa;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-mouth { border-color: #fde68a; }
+        .slide-stomach { border-color: #fecdd3; }
+        .slide-intestines { border-color: #a7f3d0; }
+        .slide-facts { border-color: #bae6fd; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-orange { background: var(--orange-light); color: #c2410c; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-rose { background: var(--rose-light); color: #be123c; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.28vw, 1.08rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי חלקים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--orange);
+            border-color: var(--orange);
+            color: #fff;
+        }
+
+        .dig-part {
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .dig-part:hover {
+            filter: brightness(1.08) drop-shadow(0 0 6px rgba(234, 88, 12, 0.55));
+        }
+
+        .dig-part.selected {
+            filter: brightness(1.12) drop-shadow(0 0 10px rgba(234, 88, 12, 0.85));
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 135px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--emerald); }
+        .ctrl-btn.active-emerald {
+            background: var(--emerald);
+            border-color: #047857;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-amber {
+            background: var(--amber);
+            border-color: #b45309;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            box-shadow: 0 6px 14px rgba(244, 63, 94, 0.3);
+        }
+
+        /* אנימציית ערבוב קיבה */
+        @keyframes churnStomach {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-4deg) scale(1.04); }
+            50% { transform: rotate(4deg) scale(0.97); }
+            75% { transform: rotate(-3deg) scale(1.03); }
+        }
+        .stomach-churning {
+            transform-origin: 210px 155px;
+            animation: churnStomach 0.45s ease-in-out infinite;
+        }
+
+        @keyframes bubbleUp {
+            0% { transform: translateY(0); opacity: 0.9; }
+            100% { transform: translateY(-34px); opacity: 0; }
+        }
+        .acid-bubble-anim {
+            animation: bubbleUp 0.9s ease-in infinite;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--sky);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.14);
+        }
+
+        .flip-card.open {
+            background: #f0f9ff;
+            border-color: var(--sky);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.16rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #0369a1;
+            background: var(--sky-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #7dd3fc;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #ffedd5, #d1fae5);
+            border: 4px solid #fdba74;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #fed7aa; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #ea580c, #d97706);
+            color: #fff;
+            border-bottom: 4px solid #9a3412;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🍎</div>
+                <div>
+                    <h1>מסע האוכל במערכת העיכול</h1>
+                    <p>מצגת מדעים אינטראקטיבית • כיתות יסודי</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> / <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- שקף 1: שער ומבוא -->
+        <section class="slide active" data-title="מסע האוכל בגוף שלנו">
+            <div class="slide-content">
+                <div class="badge badge-orange">🥪 שקף 1 • תחילת המסע</div>
+                <h2>מסע האוכל בגוף שלנו</h2>
+                <p class="lead">
+                    בכל פעם שאנחנו אוכלים תפוח או כריך, הוא יוצא למסע מרתק בתוך מערכת העיכול – שם הגוף מפרק אותו לאנרגיה ולחומרים בונים!
+                </p>
+                <div class="part-btns" id="digBtns">
+                    <button type="button" class="part-btn" onclick="selectDigPart('mouth', this)">👄 פה</button>
+                    <button type="button" class="part-btn" onclick="selectDigPart('esophagus', this)">⬇️ ושט</button>
+                    <button type="button" class="part-btn" onclick="selectDigPart('stomach', this)">🍲 קיבה</button>
+                    <button type="button" class="part-btn" onclick="selectDigPart('small', this)">🌀 מעי דק</button>
+                    <button type="button" class="part-btn" onclick="selectDigPart('large', this)">💧 מעי גס</button>
+                </div>
+                <div class="hint-pill" id="digInfo" style="background:#c2410c;">
+                    👆 לחצו על כל תחנה באיור (או על הכפתורים) כדי לגלות מה קורה בה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 420 350" role="img" aria-label="איור אינטראקטיבי של מערכת העיכול">
+                    <rect width="420" height="350" fill="#fff7ed"/>
+
+                    <!-- ראש וגוף -->
+                    <circle cx="210" cy="48" r="30" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+                    <rect x="132" y="84" width="156" height="236" rx="44" fill="#ffedd5" stroke="#fdba74" stroke-width="3"/>
+
+                    <!-- פה -->
+                    <g id="part-mouth" class="dig-part" onclick="selectDigPart('mouth')">
+                        <ellipse cx="210" cy="56" rx="14" ry="8" fill="#fb7185" stroke="#be123c" stroke-width="2.5"/>
+                        <text x="260" y="60" fill="#9f1239" font-size="13" font-weight="900">פה</text>
+                    </g>
+
+                    <!-- ושט -->
+                    <g id="part-esophagus" class="dig-part" onclick="selectDigPart('esophagus')">
+                        <rect x="200" y="68" width="20" height="72" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                        <text x="260" y="110" fill="#92400e" font-size="13" font-weight="900">ושט</text>
+                    </g>
+
+                    <!-- קיבה -->
+                    <g id="part-stomach" class="dig-part" onclick="selectDigPart('stomach')">
+                        <path d="M204,138 C168,140 162,190 202,202 C236,212 256,184 242,158 C234,144 220,136 204,138 Z" fill="#fda4af" stroke="#e11d48" stroke-width="4"/>
+                        <text x="208" y="176" text-anchor="middle" fill="#881337" font-size="13" font-weight="900">קיבה</text>
+                    </g>
+
+                    <!-- מעי גס (מסגרת חיצונית) -->
+                    <g id="part-large" class="dig-part" onclick="selectDigPart('large')">
+                        <path d="M160,214 L260,214 Q274,214 274,228 L274,284 Q274,298 260,298 L210,298 L210,312" fill="none" stroke="#10b981" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M160,214 Q146,214 146,228 L146,284 Q146,298 160,298 L206,298" fill="none" stroke="#10b981" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="315" y="264" fill="#047857" font-size="13" font-weight="900">מעי גס</text>
+                    </g>
+
+                    <!-- מעי דק (מפותל בפנים) -->
+                    <g id="part-small" class="dig-part" onclick="selectDigPart('small')">
+                        <path d="M174,234 Q210,224 246,234 Q210,248 174,254 Q210,264 246,258 Q210,274 174,276 Q210,286 244,278" fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                        <text x="98" y="264" fill="#b45309" font-size="13" font-weight="900">מעי דק</text>
+                    </g>
+
+                    <text x="210" y="340" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="800">
+                        לחצו על כל תחנה במערכת העיכול
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 2: התחלה בפה והגלישה בושט -->
+        <section class="slide slide-mouth" data-title="פה וושט">
+            <div class="slide-content">
+                <div class="badge badge-amber">🦷 שקף 2 • פריסטלטיקה</div>
+                <h2>התחלה בפה והגלישה בושט</h2>
+                <p class="lead">
+                    העיכול מתחיל כבר ב<strong>פה</strong>: השיניים טוחנות את האוכל לחתיכות קטנות, וה<strong>רוק</strong> מרטיב ומחליק אותו.
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">👅</span>
+                        <span><strong>כדור אוכל:</strong> הלשון דוחפת את האוכל הלעוס אחורה אל תוך הושט.</span>
+                    </li>
+                    <li>
+                        <span class="icon">〰️</span>
+                        <span><strong>תנועה גלית (פריסטלטיקה):</strong> השרירים בדפנות הושט מתכווצים בגלים ודוחפים את האוכל למטה – אפילו אם עומדים על הראש!</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary" style="width:fit-content;" onclick="slideFoodDown()">
+                    🍎 הפעל גלישה בושט!
+                </button>
+                <div class="hint-pill" id="esoStatus" style="background:#b45309;">
+                    לחצו על הכפתור כדי לראות את כדור האוכל גולש בתנועה גלית!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 420 320" role="img" aria-label="סימולציית כדור אוכל גולש בושט">
+                    <rect width="420" height="320" fill="#fffbeb"/>
+
+                    <!-- פה למעלה -->
+                    <ellipse cx="210" cy="44" rx="44" ry="20" fill="#fda4af" stroke="#e11d48" stroke-width="4"/>
+                    <text x="210" y="50" text-anchor="middle" fill="#881337" font-size="14" font-weight="900">פה ושיניים</text>
+
+                    <!-- צינור הושט -->
+                    <rect id="esoLeftWall" x="174" y="64" width="16" height="192" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                    <rect id="esoRightWall" x="230" y="64" width="16" height="192" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+                    <rect x="190" y="64" width="40" height="192" fill="#fef3c7"/>
+
+                    <!-- טבעות לחץ (פריסטלטיקה) -->
+                    <ellipse id="ringTop" cx="210" cy="95" rx="34" ry="9" fill="none" stroke="#ea580c" stroke-width="5" opacity="0.25"/>
+                    <ellipse id="ringMid" cx="210" cy="155" rx="34" ry="9" fill="none" stroke="#ea580c" stroke-width="5" opacity="0.25"/>
+                    <ellipse id="ringBot" cx="210" cy="215" rx="34" ry="9" fill="none" stroke="#ea580c" stroke-width="5" opacity="0.25"/>
+
+                    <!-- כדור האוכל -->
+                    <g id="foodBall" transform="translate(210, 62)">
+                        <circle cx="0" cy="0" r="18" fill="#f97316" stroke="#9a3412" stroke-width="3"/>
+                        <text x="0" y="6" text-anchor="middle" font-size="18">🍎</text>
+                    </g>
+
+                    <!-- כניסה לקיבה למטה -->
+                    <path d="M168,254 Q210,300 256,254 Z" fill="#fda4af" stroke="#e11d48" stroke-width="4"/>
+                    <text x="210" y="280" text-anchor="middle" fill="#881337" font-size="14" font-weight="900">אל הקיבה</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 3: הקיבה - "הבלנדר החומצי" -->
+        <section class="slide slide-stomach" data-title="הקיבה">
+            <div class="slide-content">
+                <div class="badge badge-rose">🍲 שקף 3 • פירוק וערבוב</div>
+                <h2>הקיבה – "הבלנדר החומצי"</h2>
+                <p class="lead">
+                    הקיבה היא שק שרירי חזק שמקבל את האוכל ומערבב אותו יחד עם <strong>מיצי קיבה וחומצה</strong> מיוחדת!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🧪</span>
+                        <span><strong>חומצה ואנזימים:</strong> מפרקים את האוכל לעיסה רכה ועוזרים להרוג חיידקים שנכנסו עם המזון.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🛡️</span>
+                        <span><strong>שכבת הגנה:</strong> דופן הקיבה מצופה בריר מיוחד כדי שהחומצה לא תפגע בקיבה עצמה!</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary btn-rose" style="width:fit-content;" onclick="toggleStomachChurn()">
+                    🌪️ הפעל ערבוב בקיבה!
+                </button>
+                <div class="hint-pill" id="stomachStatus" style="background:#9f1239;">
+                    לחצו על "הפעל ערבוב" כדי לראות את הקיבה מערבבת ומפרקת את האוכל!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 420 320" role="img" aria-label="איור מונפש של הקיבה מערבבת אוכל">
+                    <rect width="420" height="320" fill="#fff1f2"/>
+
+                    <g id="stomachGroup">
+                        <!-- גוף הקיבה -->
+                        <path d="M180,46 C125,52 95,125 118,195 C140,262 248,278 292,222 C328,176 298,108 248,96 C230,92 222,74 220,46 Z" fill="#fda4af" stroke="#e11d48" stroke-width="6"/>
+                        <!-- מיצי קיבה בפנים -->
+                        <path d="M126,180 Q205,164 294,186 C290,238 228,262 174,244 C140,232 128,208 126,180 Z" fill="#fde047" opacity="0.72"/>
+                        <!-- חתיכות אוכל -->
+                        <text x="168" y="210" font-size="24">🍎</text>
+                        <text x="218" y="222" font-size="22">🥕</text>
+                        <text x="252" y="205" font-size="22">🍞</text>
+
+                        <!-- בועות חומצה (מופיעות בזמן ערבוב) -->
+                        <g id="acidBubbles" opacity="0">
+                            <circle cx="165" cy="182" r="8" fill="#ffffff" opacity="0.85" class="acid-bubble-anim"/>
+                            <circle cx="215" cy="176" r="10" fill="#ffffff" opacity="0.85" class="acid-bubble-anim" style="animation-delay:0.25s;"/>
+                            <circle cx="255" cy="180" r="7" fill="#ffffff" opacity="0.85" class="acid-bubble-anim" style="animation-delay:0.5s;"/>
+                        </g>
+                    </g>
+
+                    <text x="210" y="298" text-anchor="middle" fill="#881337" font-size="14" font-weight="800">
+                        הקיבה לשׁה ומערבבת את האוכל במשך 2–4 שעות!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 4: המעי הדק והמעי הגס -->
+        <section class="slide slide-intestines" data-title="מעי דק ומעי גס">
+            <div class="slide-content">
+                <div class="badge badge-emerald">🌀 שקף 4 • ספיגה לגוף</div>
+                <h2>המעי הדק והמעי הגס</h2>
+                <p class="lead">
+                    אחרי הקיבה, העיסה עוברת לשני חלקי המעי – ולכל אחד יש תפקיד מיוחד וחשוב!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-amber" id="btnSmallInt" onclick="setIntestineMode('small')">🌀 תפקיד המעי הדק</button>
+                        <button type="button" class="ctrl-btn" id="btnLargeInt" onclick="setIntestineMode('large')">💧 תפקיד המעי הגס</button>
+                    </div>
+                </div>
+
+                <ul class="info-list" id="intestineBullets">
+                    <li>
+                        <span class="icon">✨</span>
+                        <span><strong>סיסים זעירים:</strong> הדפנות הפנימיות של המעי הדק מלאות בליטות קטנות שנקראות <strong>סיסים</strong>.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🩸</span>
+                        <span><strong>ספיגה לדם:</strong> כל החומרים הטובים (ויטמינים, סוכרים וחלבונים) עוברים מהסיסים ישירות אל הדם!</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 440 300" role="img" aria-label="הדמיית ספיגה במעי הדק ובמעי הגס">
+                    <rect id="intBg" width="440" height="300" fill="#fffbeb"/>
+
+                    <!-- תצוגת מעי דק (סיסים זעירים) -->
+                    <g id="smallIntView">
+                        <text x="220" y="34" text-anchor="middle" fill="#b45309" font-size="18" font-weight="900">הגדלה של המעי הדק – סיסים זעירים</text>
+                        <!-- גלי סיסים -->
+                        <path d="M20,220 L20,145 Q45,75 70,145 Q95,75 120,145 Q145,75 170,145 Q195,75 220,145 Q245,75 270,145 Q295,75 320,145 Q345,75 370,145 Q395,75 420,145 L420,220 Z" fill="#fde68a" stroke="#d97706" stroke-width="5"/>
+                        <!-- כלי דם מתחת -->
+                        <rect x="20" y="218" width="400" height="34" rx="12" fill="#ef4444"/>
+                        <text x="220" y="241" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">כלי דם: אוספים את החומרים הטובים!</text>
+                        <!-- חצי ספיגה -->
+                        <g fill="#059669" font-size="20" font-weight="900">
+                            <text x="112" y="102">⬇️</text>
+                            <text x="212" y="102">⬇️</text>
+                            <text x="312" y="102">⬇️</text>
+                        </g>
+                        <text x="220" y="280" text-anchor="middle" fill="#92400e" font-size="14" font-weight="800">
+                            הוויטמינים והאנרגיה נספגים מהאוכל אל הדם
+                        </text>
+                    </g>
+
+                    <!-- תצוגת מעי גס (ספיגת מים) -->
+                    <g id="largeIntView" style="display:none;">
+                        <text x="220" y="34" text-anchor="middle" fill="#047857" font-size="18" font-weight="900">המעי הגס – ספיגת מים ומלחים</text>
+                        <rect x="55" y="95" width="330" height="108" rx="34" fill="#6ee7b7" stroke="#059669" stroke-width="6"/>
+                        <!-- טיפות מים יוצאות לגוף -->
+                        <text x="130" y="82" text-anchor="middle" font-size="28">💧</text>
+                        <text x="220" y="76" text-anchor="middle" font-size="28">💧</text>
+                        <text x="310" y="82" text-anchor="middle" font-size="28">💧</text>
+                        <text x="220" y="156" text-anchor="middle" fill="#064e3b" font-size="16" font-weight="900">השאריות הופכות לפסולת</text>
+                        <text x="220" y="246" text-anchor="middle" fill="#047857" font-size="15" font-weight="900">
+                            הגוף שומר את המים שלא יתייבש!
+                        </text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 5: עובדות מפתיעות -->
+        <section class="slide slide-facts column-layout" data-title="עובדות מפתיעות">
+            <div style="text-align:center;">
+                <div class="badge badge-sky" style="margin:0 auto 8px;">✨ שקף 5 • עובדות מדהימות</div>
+                <h2>עובדות מפתיעות על מערכת העיכול</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את התשובה!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">⏱️</div>
+                    <h3>כמה זמן נמשך המסע?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        מהביס הראשון ועד הסוף, מסע האוכל במערכת העיכול נמשך בדרך כלל בין <strong>24 ל־48 שעות</strong>!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🔊</div>
+                    <h3>למה הבטן מקרקרת?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כשהקיבה והמעי ריקים, השרירים ממשיכים להתכווץ ולדחוף <strong>אוויר ומיצי עיכול</strong> – וזה יוצר את קולות הקרקור!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🧠</div>
+                    <h3>הקשר בין המעי למוח</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        במעי יש מיליוני תאי עצב שמדברים כל הזמן עם המוח! בגלל זה כשמתרגשים מרגישים לפעמים <strong>"פרפרים בבטן"</strong> או "תחושת בטן".
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">📏</div>
+                    <h3>כמה ארוך המעי הדק?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        למרות שהוא מקופל בתוך הבטן, האורך של המעי הדק אצל מבוגר הוא כ־<strong>6 מטרים</strong> – כמו אורך של מיניבוס קטן!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- שקף 6: חידון סיכום אינטראקטיבי -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי מערכת העיכול!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#9a3412;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 התחל מחדש</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // ניווט במקלדת (מותאם ל-RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים עדינים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.2, type = 'triangle', vol = 0.1) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.14);
+                setTimeout(() => playFreq(659.25, 0.14), 85);
+                setTimeout(() => playFreq(783.99, 0.26), 170);
+            } else {
+                playFreq(240, 0.16, 'sine');
+                setTimeout(() => playFreq(190, 0.24, 'sine'), 120);
+            }
+        }
+
+        // --- שקף 1: תחנות מערכת העיכול ---
+        const digData = {
+            mouth: { text: '👄 פה: השיניים לועסות וטוחנות את האוכל, והרוק מרטיב ומרכך אותו!', color: '#be123c' },
+            esophagus: { text: '⬇️ ושט: צינור שרירי שדוחף את האוכל למטה אל הקיבה בתנועה גלית!', color: '#b45309' },
+            stomach: { text: '🍲 קיבה: "בלנדר חומצי" שמערבב את האוכל עם מיצי קיבה והופך אותו לעיסה רכה!', color: '#e11d48' },
+            small: { text: '🌀 מעי דק: כאן נספגים כל החומרים הטובים (ויטמינים ואנרגיה) אל תוך הדם!', color: '#d97706' },
+            large: { text: '💧 מעי גס: סופג את המים והמלחים מהשאריות כדי שהגוף לא יתייבש!', color: '#047857' }
+        };
+
+        function selectDigPart(part, btnEl) {
+            const info = digData[part];
+            const box = document.getElementById('digInfo');
+            box.textContent = info.text;
+            box.style.background = info.color;
+
+            document.querySelectorAll('.dig-part').forEach(el => el.classList.remove('selected'));
+            const svgPart = document.getElementById('part-' + part);
+            if (svgPart) svgPart.classList.add('selected');
+
+            document.querySelectorAll('#digBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(540, 0.12);
+        }
+
+        // --- שקף 2: סימולציית גלישה בושט ---
+        let esoBusy = false;
+        function slideFoodDown() {
+            if (esoBusy) return;
+            esoBusy = true;
+            const ball = document.getElementById('foodBall');
+            const rTop = document.getElementById('ringTop');
+            const rMid = document.getElementById('ringMid');
+            const rBot = document.getElementById('ringBot');
+            const status = document.getElementById('esoStatus');
+
+            status.textContent = '〰️ השרירים בושט לוחצים ודוחפים את האוכל למטה בגל!';
+            playFreq(480, 0.14);
+
+            let y = 62;
+            const anim = setInterval(() => {
+                y += 4;
+                ball.setAttribute('transform', `translate(210, ${y})`);
+                rTop.setAttribute('opacity', y < 120 ? '1' : '0.2');
+                rMid.setAttribute('opacity', (y >= 120 && y < 185) ? '1' : '0.2');
+                rBot.setAttribute('opacity', y >= 185 ? '1' : '0.2');
+
+                if (y >= 245) {
+                    clearInterval(anim);
+                    status.textContent = '✅ הגיע לקיבה! בזכות התנועה הגלית האוכל יורד בבטחה.';
+                    playTone(true);
+                    setTimeout(() => {
+                        ball.setAttribute('transform', 'translate(210, 62)');
+                        rTop.setAttribute('opacity', '0.25');
+                        rMid.setAttribute('opacity', '0.25');
+                        rBot.setAttribute('opacity', '0.25');
+                        esoBusy = false;
+                    }, 1200);
+                }
+            }, 35);
+        }
+
+        // --- שקף 3: ערבוב בקיבה ---
+        let isChurning = false;
+        function toggleStomachChurn() {
+            isChurning = !isChurning;
+            const grp = document.getElementById('stomachGroup');
+            const bubbles = document.getElementById('acidBubbles');
+            const status = document.getElementById('stomachStatus');
+
+            if (isChurning) {
+                grp.classList.add('stomach-churning');
+                bubbles.setAttribute('opacity', '1');
+                status.textContent = '🌪️ ערבוב פעיל! מיצי הקיבה והחומצה מפרקים את האוכל לעיסה!';
+                playFreq(320, 0.2, 'sawtooth', 0.06);
+            } else {
+                grp.classList.remove('stomach-churning');
+                bubbles.setAttribute('opacity', '0');
+                status.textContent = 'לחצו שוב כדי להפעיל את "הבלנדר החומצי".';
+            }
+        }
+
+        // --- שקף 4: החלפה בין מעי דק למעי גס ---
+        function setIntestineMode(mode) {
+            const btnS = document.getElementById('btnSmallInt');
+            const btnL = document.getElementById('btnLargeInt');
+            const viewS = document.getElementById('smallIntView');
+            const viewL = document.getElementById('largeIntView');
+            const bg = document.getElementById('intBg');
+            const bullets = document.getElementById('intestineBullets');
+
+            btnS.className = 'ctrl-btn';
+            btnL.className = 'ctrl-btn';
+
+            if (mode === 'small') {
+                btnS.classList.add('active-amber');
+                viewS.style.display = 'inline';
+                viewL.style.display = 'none';
+                bg.setAttribute('fill', '#fffbeb');
+                bullets.innerHTML = `
+                    <li><span class="icon">✨</span><span><strong>סיסים זעירים:</strong> הדפנות הפנימיות של המעי הדק מלאות בליטות קטנות שנקראות <strong>סיסים</strong>.</span></li>
+                    <li><span class="icon">🩸</span><span><strong>ספיגה לדם:</strong> כל החומרים הטובים (ויטמינים, סוכרים וחלבונים) עוברים מהסיסים ישירות אל הדם!</span></li>
+                `;
+                playFreq(520, 0.12);
+            } else {
+                btnL.classList.add('active-emerald');
+                viewS.style.display = 'none';
+                viewL.style.display = 'inline';
+                bg.setAttribute('fill', '#ecfdf5');
+                bullets.innerHTML = `
+                    <li><span class="icon">💧</span><span><strong>ספיגת מים:</strong> המעי הגס שואב בחזרה את המים והמלחים מהשאריות כדי שהגוף לא יתייבש.</span></li>
+                    <li><span class="icon">🚪</span><span><strong>הכנה ליציאה:</strong> מה שנשאר אחרי הוצאת המים הופך לפסולת ויוצא החוצה מהגוף.</span></li>
+                `;
+                playFreq(420, 0.12);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(500, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איך נקראת התנועה הגלית שבה השרירים בושט דוחפים את האוכל למטה?',
+                options: ['פריסטלטיקה', 'נשיפה', 'התאדות', 'רפלקס'],
+                correct: 0,
+                exp: 'מצוין! תנועת הפריסטלטיקה דוחפת את האוכל אל הקיבה.'
+            },
+            {
+                q: 'מה נמצא בקיבה ועוזר לפרק את האוכל לעיסה רכה?',
+                options: ['מיצי קיבה וחומצה', 'אוויר קר בלבד', 'עצמות קטנות', 'מים מתוקים'],
+                correct: 0,
+                exp: 'כל הכבוד! מיצי הקיבה והחומצה מפרקים את המזון.'
+            },
+            {
+                q: 'באיזה חלק של מערכת העיכול נספגים רוב החומרים הטובים אל הדם?',
+                options: ['במעי הדק (בעזרת סיסים זעירים)', 'בפה בלבד', 'בושט', 'בשיניים'],
+                correct: 0,
+                exp: 'נכון מאוד! הסיסים במעי הדק סופגים את הוויטמינים והאנרגיה לדם.'
+            },
+            {
+                q: 'מהו התפקיד העיקרי של המעי הגס?',
+                options: ['לספוג מים ומלחים מהשאריות', 'ללעוס את האוכל', 'לייצר רוק', 'לשלוח חמצן לריאות'],
+                correct: 0,
+                exp: 'אלופים! המעי הגס שומר על המים כדי שהגוף לא יתייבש.'
+            },
+            {
+                q: 'כמה זמן בערך נמשך כל מסע האוכל במערכת העיכול?',
+                options: ['כ־24 עד 48 שעות', 'שנייה אחת', 'שבועיים', 'חודש שלם'],
+                correct: 0,
+                exp: 'בול! המסע כולו נמשך בדרך כלל בין יום ליומיים.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🍎' : '💪🥪');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי מערכת העיכול!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין במסע האוכל.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

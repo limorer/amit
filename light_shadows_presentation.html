@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>אור, צללים ומה שביניהם – מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 50%, #fdf4ff 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --sun: #f59e0b;
+            --sun-light: #fef3c7;
+            --sun-dark: #b45309;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #fde68a;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f59e0b, #ec4899, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.35);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--sun-dark);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6);
+        }
+
+        .slide-counter {
+            background: var(--sun-light);
+            color: var(--sun-dark);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #ef4444, #f97316, #eab308, #22c55e, #3b82f6, #8b5cf6);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #fde68a;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-rainbow { border-color: #c4b5fd; }
+        .slide-refract { border-color: #7dd3fc; }
+        .slide-illusion { border-color: #f9a8d4; }
+        .slide-daily { border-color: #6ee7b7; }
+        .slide-quiz { border-color: #d8b4fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 510px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sun { background: var(--sun-light); color: var(--sun-dark); }
+        .badge-purple { background: var(--purple-light); color: var(--purple); }
+        .badge-sky { background: var(--sky-light); color: var(--sky); }
+        .badge-pink { background: #fce7f3; color: #be185d; }
+        .badge-teal { background: var(--teal-light); color: #0f766e; }
+
+        .slide h2 {
+            font-size: clamp(1.7rem, 3vw, 2.45rem);
+            font-weight: 900;
+            line-height: 1.18;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.3vw, 1.12rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.45rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+        }
+
+        /* כפתורי שליטה להדמיות */
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 130px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--sky); }
+        .ctrl-btn.active {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-water {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--slate);
+        }
+
+        .slider-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--sun);
+            height: 8px;
+            cursor: pointer;
+        }
+
+        /* כפתורי צבעי הקשת */
+        .rainbow-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .r-chip {
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            color: #ffffff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+        }
+
+        .r-chip:hover { transform: scale(1.08); }
+        .r-chip.selected {
+            transform: scale(1.12);
+            box-shadow: 0 0 0 3px #0f172a;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות של חיי היומיום */
+        .daily-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--teal);
+            box-shadow: 0 10px 20px rgba(13, 148, 136, 0.14);
+        }
+
+        .flip-card.open {
+            background: #f0fdfa;
+            border-color: var(--teal);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.2rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--teal);
+            background: var(--teal-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.98rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #99f6e4;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
+            transition: transform 0.15s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #fef3c7, #f3e8ff);
+            border: 4px solid #fcd34d;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #fde68a; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #f59e0b, #ea580c);
+            color: #fff;
+            border-bottom: 4px solid #9a3412;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        /* מעבר רך לצל ולאור */
+        .smooth-svg { transition: all 0.35s ease; }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🌈</div>
+                <div>
+                    <h1>אור, צללים ומה שביניהם</h1>
+                    <p>מצגת מדעים אינטראקטיבית • כיתות יסודי</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: פתיחה - אור וצללים
+        ==================================== -->
+        <section class="slide active" data-title="אור וצללים">
+            <div class="slide-content">
+                <div class="badge badge-sun">🔦 שקף 1 • אור וצללים</div>
+                <h2>מהו אור ואיך נוצרים צללים?</h2>
+                <p class="lead">
+                    האור נע תמיד ב<strong>קווים ישרים</strong>. כשאנחנו שמים מולו חפץ שחוסם אותו – נוצר מאחורי החפץ <strong>צל</strong>!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">📕</span>
+                        <span><strong>חפץ אטום</strong> (כמו ספר או יד) חוסם את האור ויוצר צל כהה וברור.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🪟</span>
+                        <span><strong>חפץ שקוף</strong> (כמו זכוכית נקייה) נותן לאור לעבור דרכו – ולכן כמעט אין צל!</span>
+                    </li>
+                    <li>
+                        <span class="icon">📏</span>
+                        <span><strong>גודל הצל משתנה:</strong> ככל שמקרבים את החפץ לפנס, הצל על הקיר גדל!</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 280" role="img" aria-label="הדמיה אינטראקטיבית של פנס, חפץ וצל על הקיר">
+                    <rect width="480" height="280" fill="#1e293b"/>
+                    <!-- קיר לבן בצד שמאל -->
+                    <rect x="24" y="20" width="22" height="240" rx="6" fill="#f8fafc"/>
+                    <text x="35" y="274" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">קיר</text>
+
+                    <!-- אלומת אור מהפנס -->
+                    <polygon id="lightBeam" points="388,125 46,35 46,245 388,155" fill="#fef08a" opacity="0.28"/>
+
+                    <!-- הצל על הקיר -->
+                    <rect id="wallShadow" x="28" y="85" width="14" height="110" rx="4" fill="#0f172a" class="smooth-svg"/>
+
+                    <!-- החפץ שניתן להזיז -->
+                    <g id="shadowObj" transform="translate(220, 0)" class="smooth-svg">
+                        <rect id="objRect" x="0" y="102" width="26" height="76" rx="6" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+                        <text id="objLabel" x="13" y="198" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">אטום</text>
+                    </g>
+
+                    <!-- פנס בצד ימין -->
+                    <g transform="translate(385, 118)">
+                        <rect x="18" y="8" width="52" height="28" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="2"/>
+                        <polygon points="18,8 0,0 0,44 18,36" fill="#64748b"/>
+                        <rect x="-2" y="2" width="6" height="40" rx="2" fill="#fde047"/>
+                        <circle cx="46" cy="22" r="5" fill="#ef4444"/>
+                    </g>
+                    <text x="420" y="182" text-anchor="middle" fill="#fde047" font-size="13" font-weight="800">פנס</text>
+                </svg>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active" id="btnOpaque" onclick="setMaterial('opaque')">📕 חפץ אטום</button>
+                        <button type="button" class="ctrl-btn" id="btnTransparent" onclick="setMaterial('transparent')">🪟 חפץ שקוף</button>
+                    </div>
+                    <div class="slider-row">
+                        <span>קרוב לקיר</span>
+                        <input type="range" id="objSlider" min="100" max="320" value="220" oninput="updateShadow()">
+                        <span>קרוב לפנס</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: למה יש צבעים בקשת?
+        ==================================== -->
+        <section class="slide slide-rainbow" data-title="צבעי הקשת">
+            <div class="slide-content">
+                <div class="badge badge-purple">🌈 שקף 2 • מנסרה וקשת</div>
+                <h2>למה יש צבעים בקשת?</h2>
+                <p class="lead">
+                    האור הלבן מהשמש הוא בעצם "חבילה" של <strong>כל 7 צבעי הקשת יחד</strong>! כשהוא עובר דרך מנסרה או טיפת גשם, הצבעים מתפצלים.
+                </p>
+                <div class="rainbow-chips" id="rainbowChips">
+                    <button type="button" class="r-chip" style="background:#ef4444;" onclick="selectColor('red', this)">אדום</button>
+                    <button type="button" class="r-chip" style="background:#f97316;" onclick="selectColor('orange', this)">כתום</button>
+                    <button type="button" class="r-chip" style="background:#eab308;" onclick="selectColor('yellow', this)">צהוב</button>
+                    <button type="button" class="r-chip" style="background:#22c55e;" onclick="selectColor('green', this)">ירוק</button>
+                    <button type="button" class="r-chip" style="background:#3b82f6;" onclick="selectColor('blue', this)">כחול</button>
+                    <button type="button" class="r-chip" style="background:#4338ca;" onclick="selectColor('indigo', this)">אינדיגו</button>
+                    <button type="button" class="r-chip" style="background:#9333ea;" onclick="selectColor('violet', this)">סגול</button>
+                </div>
+                <div class="hint-pill" id="rainbowInfo" style="background:#312e81;">
+                    👆 לחצו על אחד מצבעי הקשת למעלה כדי לקרוא עליו!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 300" role="img" aria-label="מנסרת SVG המפצלת אור לבן לשבעת צבעי הקשת">
+                    <rect width="480" height="300" fill="#0f172a"/>
+                    <!-- קרן אור לבנה נכנסת מימין -->
+                    <line x1="470" y1="125" x2="270" y2="145" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+                    <text x="385" y="106" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="800">אור לבן</text>
+
+                    <!-- 7 קרני הקשת יוצאות שמאלה -->
+                    <g id="rainbowRays" stroke-width="9" stroke-linecap="round">
+                        <line data-color="red" x1="212" y1="142" x2="18" y2="75" stroke="#ef4444" style="cursor:pointer;" onclick="selectColorByName('red')"/>
+                        <line data-color="orange" x1="212" y1="145" x2="18" y2="100" stroke="#f97316" style="cursor:pointer;" onclick="selectColorByName('orange')"/>
+                        <line data-color="yellow" x1="212" y1="148" x2="18" y2="125" stroke="#eab308" style="cursor:pointer;" onclick="selectColorByName('yellow')"/>
+                        <line data-color="green" x1="212" y1="151" x2="18" y2="150" stroke="#22c55e" style="cursor:pointer;" onclick="selectColorByName('green')"/>
+                        <line data-color="blue" x1="212" y1="154" x2="18" y2="175" stroke="#3b82f6" style="cursor:pointer;" onclick="selectColorByName('blue')"/>
+                        <line data-color="indigo" x1="212" y1="157" x2="18" y2="200" stroke="#4338ca" style="cursor:pointer;" onclick="selectColorByName('indigo')"/>
+                        <line data-color="violet" x1="212" y1="160" x2="18" y2="225" stroke="#9333ea" style="cursor:pointer;" onclick="selectColorByName('violet')"/>
+                    </g>
+
+                    <!-- מנסרת זכוכית משולשת -->
+                    <polygon points="240,65 170,225 310,225" fill="#e0f2fe" fill-opacity="0.32" stroke="#bae6fd" stroke-width="4" stroke-linejoin="round"/>
+                    <text x="240" y="252" text-anchor="middle" fill="#bae6fd" font-size="16" font-weight="800">מנסרה (פריזמה)</text>
+                    <text x="240" y="278" text-anchor="middle" fill="#fde047" font-size="13" font-weight="700">האדום מתכופף הכי פחות • הסגול הכי הרבה!</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: שבירת אור בכוס מים
+        ==================================== -->
+        <section class="slide slide-refract" data-title="שבירת אור">
+            <div class="slide-content">
+                <div class="badge badge-sky">🥛 שקף 3 • שבירת אור</div>
+                <h2>איך קרן אור "נשברת" בכוס מים?</h2>
+                <p class="lead">
+                    האור משנה מהירות כשהוא עובר מ<strong>אוויר</strong> ל<strong>מים</strong> – ולכן הוא משנה כיוון! לתופעה הזו קוראים <strong>שבירת אור</strong>.
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">✏️</span>
+                        <span>העיפרון כמובן לא באמת נשבר! פשוט האור שמגיע מהמים מתעקם בדרך לעין שלנו.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🏊</span>
+                        <span>בזכות שבירת אור, בריכת שחייה נראית לפעמים <strong>רדודה יותר</strong> ממה שהיא באמת.</span>
+                    </li>
+                </ul>
+                <div class="toggle-row">
+                    <button type="button" class="ctrl-btn active-water" id="btnWaterOn" onclick="setWater(true)">💧 מלא את הכוס במים</button>
+                    <button type="button" class="ctrl-btn" id="btnWaterOff" onclick="setWater(false)">🫗 רוקן את הכוס</button>
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 420 320" role="img" aria-label="עיפרון בתוך כוס מים להדגמת שבירת אור">
+                    <rect width="420" height="320" fill="#f0f9ff"/>
+                    <!-- שולחן -->
+                    <rect x="0" y="275" width="420" height="45" fill="#d6d3d1"/>
+
+                    <!-- מים בתוך הכוס -->
+                    <rect id="cupWater" x="132" y="135" width="156" height="136" rx="4" fill="#38bdf8" opacity="0.52" class="smooth-svg"/>
+
+                    <!-- חלק עליון של העיפרון (באוויר) -->
+                    <g transform="rotate(18, 210, 140)">
+                        <rect x="200" y="25" width="18" height="122" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                        <rect x="200" y="18" width="18" height="14" rx="2" fill="#f472b6"/>
+                    </g>
+
+                    <!-- חלק תחתון של העיפרון (במים - מוזז כשיש מים!) -->
+                    <g id="pencilBottom" transform="translate(-26, 4) rotate(18, 210, 140)" class="smooth-svg">
+                        <rect x="200" y="140" width="18" height="108" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                        <polygon points="200,248 218,248 209,268" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+                        <polygon points="206,260 212,260 209,268" fill="#1e293b"/>
+                    </g>
+
+                    <!-- מסגרת כוס זכוכית -->
+                    <path d="M125,75 L132,272 Q132,276 140,276 L280,276 Q288,276 288,272 L295,75" fill="none" stroke="#0284c7" stroke-width="5"/>
+                    <ellipse cx="210" cy="75" rx="85" ry="12" fill="none" stroke="#0284c7" stroke-width="4"/>
+
+                    <text id="waterLabel" x="210" y="303" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="800">
+                        💧 יש מים! העיפרון נראה "שבור" בגלל שבירת האור
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: אשליה אופטית
+        ==================================== -->
+        <section class="slide slide-illusion" data-title="אשליה אופטית">
+            <div class="slide-content">
+                <div class="badge badge-pink">🌀 שקף 4 • אשליה אופטית</div>
+                <h2>איך נוצרת אשליה אופטית?</h2>
+                <p class="lead">
+                    העיניים אוספות את המידע, אבל <strong>המוח</strong> מנסה להשלים אותו מהר – ולפעמים הרקע מסביב "מבלבל" אותו!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">👀</span>
+                        <span>הסתכלו על שני הפסים הקטנים באמצע: <strong>האם אחד מהם בהיר יותר מהשני?</strong></span>
+                    </li>
+                    <li>
+                        <span class="icon">🧠</span>
+                        <span>זאת לא "תקלה" בעין – המוח פשוט משווה את הצבע של כל פס אל הרקע שסביבו.</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary" id="revealBtn" style="width:fit-content;" onclick="toggleIllusionReveal()">
+                    ✨ חשוף את הטריק!
+                </button>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="אשליית גוון זהה על רקע בהיר מול כהה">
+                    <!-- רקע כהה (שמאל) ובהיר (ימין) -->
+                    <rect id="bgDark" x="0" y="0" width="230" height="280" fill="#0f172a" class="smooth-svg"/>
+                    <rect id="bgLight" x="230" y="0" width="230" height="280" fill="#e2e8f0" class="smooth-svg"/>
+
+                    <!-- שני פסים באותו גוון בדיוק (#64748b) -->
+                    <rect x="65" y="100" width="100" height="80" rx="10" fill="#64748b"/>
+                    <rect x="295" y="100" width="100" height="80" rx="10" fill="#64748b"/>
+
+                    <!-- פס מחבר שנחשף בלחיצה -->
+                    <rect id="bridgeBar" x="155" y="118" width="150" height="44" fill="#64748b" opacity="0" class="smooth-svg"/>
+
+                    <text id="illLeftText" x="115" y="218" text-anchor="middle" fill="#cbd5e1" font-size="16" font-weight="800">נראה בהיר?</text>
+                    <text id="illRightText" x="345" y="218" text-anchor="middle" fill="#334155" font-size="16" font-weight="800">נראה כהה?</text>
+                    <text id="illStatus" x="230" y="258" text-anchor="middle" fill="#ec4899" font-size="16" font-weight="900">
+                        לחצו על "חשוף את הטריק!" כדי לבדוק!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: אור וצללים בחיי היומיום
+        ==================================== -->
+        <section class="slide slide-daily column-layout" data-title="בחיי היומיום">
+            <div style="text-align:center;">
+                <div class="badge badge-teal" style="margin:0 auto 8px;">✨ שקף 5 • מסביבנו</div>
+                <h2>אור וצללים בחיי היומיום</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את ההסבר!</p>
+            </div>
+
+            <div class="daily-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🕰️</div>
+                    <h3>שעון שמש</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כשהשמש זזה בשמיים במהלך היום, <strong>הצל</strong> של המקל זז ומראה לנו מה השעה!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">👓</div>
+                    <h3>משקפיים</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        העדשות של המשקפיים משתמשות ב<strong>שבירת אור</strong> כדי למקד את התמונה ולעזור לעין לראות חד.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🏊</div>
+                    <h3>בריכת שחייה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בגלל שקרני האור "נשברות" במים, הקרקעית של הבריכה נראית <strong>קרובה ורדודה יותר</strong> ממה שהיא באמת.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🌦️</div>
+                    <h3>קשת בענן אחרי הגשם</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כל טיפת גשם באוויר פועלת כמו <strong>מנסרה קטנה</strong> שמפצלת את אור השמש ל־7 צבעי הקשת!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>בואו נבדוק מה למדנו!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#581c87;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 התחל מחדש</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- צלילים עדינים ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+        function playTone(isGood) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = isGood ? 'triangle' : 'sine';
+                if (isGood) {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.09);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.18);
+                } else {
+                    osc.frequency.setValueAtTime(250, ctx.currentTime);
+                    osc.frequency.setValueAtTime(200, ctx.currentTime + 0.12);
+                }
+                gain.gain.setValueAtTime(0.11, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.36);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.36);
+            } catch (e) {}
+        }
+
+        // --- שקף 1: הדמיית פנס וצל ---
+        let currentMaterial = 'opaque';
+        function setMaterial(mat) {
+            currentMaterial = mat;
+            document.getElementById('btnOpaque').classList.toggle('active', mat === 'opaque');
+            document.getElementById('btnTransparent').classList.toggle('active', mat === 'transparent');
+            updateShadow();
+            playTone(true);
+        }
+
+        function updateShadow() {
+            const x = Number(document.getElementById('objSlider').value); // 100 (ליד קיר) עד 320 (ליד פנס)
+            const objGroup = document.getElementById('shadowObj');
+            const objRect = document.getElementById('objRect');
+            const objLabel = document.getElementById('objLabel');
+            const wallShadow = document.getElementById('wallShadow');
+
+            objGroup.setAttribute('transform', `translate(${x}, 0)`);
+
+            if (currentMaterial === 'transparent') {
+                objRect.setAttribute('fill', '#38bdf8');
+                objRect.setAttribute('fill-opacity', '0.32');
+                objLabel.textContent = 'שקוף';
+                wallShadow.setAttribute('opacity', '0.08');
+            } else {
+                objRect.setAttribute('fill', '#ef4444');
+                objRect.setAttribute('fill-opacity', '1');
+                objLabel.textContent = 'אטום';
+                wallShadow.setAttribute('opacity', '1');
+            }
+
+            // חישוב גודל הצל על הקיר לפי הקרבה לפנס
+            const ratio = (x - 100) / 220; // 0 עד 1
+            const shadowHeight = 82 + ratio * 120; // 82 עד 202
+            const shadowY = 140 - shadowHeight / 2;
+            wallShadow.setAttribute('height', shadowHeight.toFixed(1));
+            wallShadow.setAttribute('y', shadowY.toFixed(1));
+        }
+
+        // --- שקף 2: צבעי הקשת ---
+        const rainbowData = {
+            red: '🔴 אדום: נמצא בחלק העליון של הקשת ומתכופף הכי פחות במנסרה!',
+            orange: '🟠 כתום: מגיע מיד אחרי האדום – צבע חם ובוהק.',
+            yellow: '🟡 צהוב: מזכיר את אור השמש, ונמצא בין הכתום לירוק.',
+            green: '🟢 ירוק: בדיוק באמצע הקשת – כמו העלים והדשא!',
+            blue: '🔵 כחול: מתכופף יותר מהירוק ומגיע אחריו.',
+            indigo: '🟣 אינדיגו: כחול-סגלגל עמוק שמופיע בין הכחול לסגול.',
+            violet: '🟣 סגול: נמצא בתחתית הקשת ומתכופף הכי הרבה במנסרה!'
+        };
+
+        function selectColor(colorKey, btn) {
+            document.querySelectorAll('.r-chip').forEach(c => c.classList.remove('selected'));
+            if (btn) btn.classList.add('selected');
+            document.getElementById('rainbowInfo').textContent = rainbowData[colorKey];
+
+            document.querySelectorAll('#rainbowRays line').forEach(line => {
+                if (line.dataset.color === colorKey) {
+                    line.setAttribute('stroke-width', '14');
+                    line.setAttribute('opacity', '1');
+                } else {
+                    line.setAttribute('stroke-width', '7');
+                    line.setAttribute('opacity', '0.4');
+                }
+            });
+            playTone(true);
+        }
+
+        function selectColorByName(colorKey) {
+            const chips = Array.from(document.querySelectorAll('.r-chip'));
+            const keys = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
+            const idx = keys.indexOf(colorKey);
+            selectColor(colorKey, chips[idx]);
+        }
+
+        // --- שקף 3: מילוי וריקון כוס המים ---
+        function setWater(hasWater) {
+            document.getElementById('btnWaterOn').classList.toggle('active-water', hasWater);
+            document.getElementById('btnWaterOff').classList.toggle('active', !hasWater);
+
+            const water = document.getElementById('cupWater');
+            const pencilBottom = document.getElementById('pencilBottom');
+            const label = document.getElementById('waterLabel');
+
+            if (hasWater) {
+                water.setAttribute('opacity', '0.52');
+                pencilBottom.setAttribute('transform', 'translate(-26, 4) rotate(18, 210, 140)');
+                label.textContent = '💧 יש מים! העיפרון נראה "שבור" בגלל שבירת האור';
+            } else {
+                water.setAttribute('opacity', '0');
+                pencilBottom.setAttribute('transform', 'translate(0, 0) rotate(18, 210, 140)');
+                label.textContent = '🫗 אין מים! העיפרון נראה ישר לגמרי';
+            }
+            playTone(true);
+        }
+
+        // --- שקף 4: חשיפת האשליה האופטית ---
+        let revealed = false;
+        function toggleIllusionReveal() {
+            revealed = !revealed;
+            const bridge = document.getElementById('bridgeBar');
+            const btn = document.getElementById('revealBtn');
+            const status = document.getElementById('illStatus');
+
+            if (revealed) {
+                bridge.setAttribute('opacity', '1');
+                btn.textContent = '🙈 החזר את האשליה';
+                status.textContent = '🎉 הפתעה! שני הפסים בדיוק באותו צבע אפור!';
+            } else {
+                bridge.setAttribute('opacity', '0');
+                btn.textContent = '✨ חשוף את הטריק!';
+                status.textContent = 'לחצו על "חשוף את הטריק!" כדי לבדוק!';
+            }
+            playTone(true);
+        }
+
+        // --- שקף 5: פתיחת כרטיסיות חיי היומיום ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playTone(true);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איזה חפץ יוצר את הצל הכהה והברור ביותר מול פנס?',
+                options: ['ספר (אטום)', 'זכוכית נקייה (שקוף)', 'אוויר', 'כוס מים שקופה'],
+                correct: 0,
+                exp: 'מצוין! חפץ אטום חוסם את האור ויוצר צל כהה.'
+            },
+            {
+                q: 'מה קורה לצל כשאנחנו מקרבים את החפץ אל הפנס?',
+                options: ['הצל נעלם', 'הצל גדל', 'הצל נהיה צבעוני', 'הצל לא משתנה'],
+                correct: 1,
+                exp: 'כל הכבוד! ככל שהחפץ קרוב יותר למקור האור, הצל גדל.'
+            },
+            {
+                q: 'איזה צבע בקשת מתכופף הכי פחות כשהאור עובר דרך מנסרה?',
+                options: ['סגול', 'כחול', 'אדום', 'ירוק'],
+                correct: 2,
+                exp: 'נכון מאוד! האדום מתכופף הכי פחות, והסגול הכי הרבה.'
+            },
+            {
+                q: 'מדוע עיפרון בתוך כוס מים נראה כאילו הוא "שבור"?',
+                options: ['כי המים שוברים עץ', 'בגלל שבירת האור במעבר בין אוויר למים', 'כי הכוס עקומה', 'בגלל צבע העיפרון'],
+                correct: 1,
+                exp: 'אלופים! זו תופעה של שבירת אור – העיפרון עצמו נשאר ישר.'
+            },
+            {
+                q: 'מה גורם לאשליה אופטית?',
+                options: ['המוח מנסה לפרש תמונה לפי הרקע והצללים מסביב', 'חושך מוחלט', 'חוסר בחמצן', 'רוח חזקה'],
+                correct: 0,
+                exp: 'בול! העין רואה מצוין, אבל המוח משווה לרקע ולפעמים מתבלבל.'
+            }
+        ];
+
+        let qIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🌈' : '💪🔦');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם ממש חוקרי אור וצללים!' :
+                    (score >= 3 ? 'עבודה נהדרת! זכרתם מצוין את נושא האור והצללים.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        updateUI();
+        updateShadow();
+        renderQuestion();
+    </script>
+</body>
+</html>

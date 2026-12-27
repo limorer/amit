@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת העצבים והרפלקסים – מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #fff7ed 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #f59e0b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--sky);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0284c7, #4f46e5, #f59e0b);
+        }
+
+        .slide-counter {
+            background: var(--sky-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #0284c7, #4f46e5, #f59e0b, #10b981);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bae6fd;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-neuron { border-color: #fde68a; }
+        .slide-paths { border-color: #c7d2fe; }
+        .slide-reflex { border-color: #fed7aa; }
+        .slide-daily { border-color: #6ee7b7; }
+        .slide-quiz { border-color: #d8b4fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-indigo { background: var(--indigo-light); color: var(--indigo); }
+        .badge-orange { background: var(--orange-light); color: #c2410c; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.65rem, 3vw, 2.38rem);
+            font-weight: 900;
+            line-height: 1.18;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.3vw, 1.1rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.45rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+        }
+
+        /* כפתורי אינטראקציה כלליים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #fff;
+        }
+
+        .nerve-hotspot {
+            cursor: pointer;
+            transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+        .nerve-hotspot:hover {
+            filter: drop-shadow(0 0 8px #38bdf8) brightness(1.2);
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .ctrl-btn:hover { border-color: var(--indigo); }
+        .ctrl-btn.active-sensory {
+            background: #0284c7;
+            border-color: #0369a1;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-motor {
+            background: #ea580c;
+            border-color: #c2410c;
+            color: #ffffff;
+        }
+
+        /* אנימציית זרימת חצים בנתיב חושי / תנועתי */
+        @keyframes flowDash {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: -36; }
+        }
+        @keyframes flowDashReverse {
+            from { stroke-dashoffset: 0; }
+            to { stroke-dashoffset: 36; }
+        }
+        .dash-sensory {
+            stroke-dasharray: 12 6;
+            animation: flowDash 0.85s linear infinite;
+        }
+        .dash-motor {
+            stroke-dasharray: 12 6;
+            animation: flowDashReverse 0.85s linear infinite;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .daily-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald);
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.14);
+        }
+        .flip-card.open {
+            background: #ecfdf5;
+            border-color: var(--emerald);
+        }
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.18rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--emerald);
+            background: var(--emerald-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #6ee7b7;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.06rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+            transition: transform 0.15s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-fire {
+            background: linear-gradient(135deg, #ea580c, #dc2626);
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.35);
+        }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+            border: 4px solid #bae6fd;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bae6fd; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            color: #fff;
+            border-bottom: 4px solid #1e1b4b;
+        }
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <div>
+                    <h1>מערכת העצבים והרפלקסים</h1>
+                    <p>למה היד קופצת אחורה עוד לפני שהספקנו לחשוב? • מדעים ליסודי</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: רשת התקשורת של הגוף
+        ==================================== -->
+        <section class="slide active" data-title="רשת העצבים">
+            <div class="slide-content">
+                <div class="badge badge-sky">🕸️ שקף 1 • מבט כללי</div>
+                <h2>מערכת העצבים – רשת התקשורת של הגוף</h2>
+                <p class="lead">
+                    בכל הגוף שלנו פרושה רשת של "חוטים" חשמליים דקים שמחולקת ל־<strong>שני חלקים עיקריים</strong>:
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🛣️</span>
+                        <span><strong>מערכת העצבים המרכזית:</strong> כוללת את המוח ואת <strong>חוט השדרה</strong> – "כביש מהיר" שמוגן בתוך עמוד השדרה.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🌿</span>
+                        <span><strong>מערכת העצבים ההיקפית:</strong> רשת החוטים שיוצאת מחוט השדרה ומגיעה לכל <strong>יד, רגל, אצבע ואיבר</strong>.</span>
+                    </li>
+                </ul>
+                <div class="part-btns">
+                    <button type="button" class="part-btn" onclick="selectBodyNerve('spine', this)">🛣️ חוט השדרה</button>
+                    <button type="button" class="part-btn" onclick="selectBodyNerve('arm', this)">🤚 עצבי היד</button>
+                    <button type="button" class="part-btn" onclick="selectBodyNerve('leg', this)">🦵 עצבי הרגל</button>
+                </div>
+                <div class="hint-pill" id="bodyNerveInfo" style="background:#0c4a6e;">
+                    👆 לחצו על העצבים הזוהרים בגוף (או על הכפתורים) כדי לקרוא הסבר!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 380 360" role="img" aria-label="איור גוף האדם עם מערכת העצבים הזוהרת">
+                    <rect width="380" height="360" fill="#0f172a"/>
+                    <!-- צללית גוף האדם -->
+                    <g fill="#1e293b" stroke="#475569" stroke-width="3">
+                        <circle cx="190" cy="52" r="28"/>
+                        <rect x="148" y="84" width="84" height="122" rx="28"/>
+                        <!-- זרועות -->
+                        <path d="M150,98 L82,195" stroke="#1e293b" stroke-width="28" stroke-linecap="round"/>
+                        <path d="M230,98 L298,195" stroke="#1e293b" stroke-width="28" stroke-linecap="round"/>
+                        <!-- רגליים -->
+                        <path d="M168,200 L152,326" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+                        <path d="M212,200 L228,326" stroke="#1e293b" stroke-width="32" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- מוח (בקצה העליון של המערכת המרכזית) -->
+                    <ellipse cx="190" cy="48" rx="18" ry="14" fill="#f472b6" opacity="0.85"/>
+
+                    <!-- חוט השדרה (מערכת מרכזית) -->
+                    <g class="nerve-hotspot" onclick="selectBodyNerve('spine')">
+                        <line x1="190" y1="62" x2="190" y2="205" stroke="#fbbf24" stroke-width="10" stroke-linecap="round"/>
+                        <line x1="190" y1="62" x2="190" y2="205" stroke="#fef08a" stroke-width="4" stroke-dasharray="8 6"/>
+                    </g>
+
+                    <!-- עצבי ידיים (מערכת היקפית) -->
+                    <g class="nerve-hotspot" onclick="selectBodyNerve('arm')" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round">
+                        <path d="M190,100 L146,108 L80,196"/>
+                        <path d="M190,100 L234,108 L300,196"/>
+                        <path d="M190,126 L156,144"/>
+                        <path d="M190,126 L224,144"/>
+                    </g>
+
+                    <!-- עצבי רגליים (מערכת היקפית) -->
+                    <g class="nerve-hotspot" onclick="selectBodyNerve('leg')" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round">
+                        <path d="M190,198 L168,215 L152,326"/>
+                        <path d="M190,198 L212,215 L228,326"/>
+                        <path d="M168,255 L145,275"/>
+                        <path d="M212,255 L235,275"/>
+                    </g>
+
+                    <text x="190" y="350" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">
+                        <tspan fill="#fbbf24">צהוב = מרכזית (חוט שדרה)</tspan> • <tspan fill="#38bdf8">כחול = היקפית (רשת עצבים)</tspan>
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: תא העצב (נוירון)
+        ==================================== -->
+        <section class="slide slide-neuron" data-title="תא העצב - נוירון">
+            <div class="slide-content">
+                <div class="badge badge-amber">✨ שקף 2 • השליח הזעיר</div>
+                <h2>השליח הזעיר – תא העצב (נוירון)</h2>
+                <p class="lead">
+                    מערכת העצבים בנויה ממיליארדי תאים מיוחדים שנקראים <strong>נוירונים</strong> – השליחים שמעבירים הודעות חשמליות במהירות הבזק!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🌿</span>
+                        <span><strong>קולטים (דנדריטים):</strong> "ענפים" קטנים שמקבלים את ההודעה מהתא הקודם.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🔵</span>
+                        <span><strong>גוף התא:</strong> מרכז הנוירון שמכין את ההודעה להמשך הדרך.</span>
+                    </li>
+                    <li>
+                        <span class="icon">⚡</span>
+                        <span><strong>כבל ארוך (אקסון) וקצה משדר:</strong> מוליך את הפולס החשמלי ומעביר אותו הלאה לתא הבא!</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary" style="width:fit-content;" onclick="fireNeuronPulse()">
+                    ⚡ שלח הודעה חשמלית!
+                </button>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 280" role="img" aria-label="איור אינטראקטיבי של תא עצב - נוירון">
+                    <rect width="480" height="280" fill="#0f172a"/>
+
+                    <!-- דנדריטים (קולטים) מימין -->
+                    <g fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round">
+                        <path d="M360,135 L408,90 L438,78"/>
+                        <path d="M360,135 L425,120"/>
+                        <path d="M360,135 L425,155"/>
+                        <path d="M360,135 L405,188 L432,202"/>
+                    </g>
+
+                    <!-- אקסון (כבל ארוך) באמצע -->
+                    <line x1="330" y1="135" x2="108" y2="135" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+                    <!-- מעטפת מבודדת סביב הכבל -->
+                    <g fill="#a5f3fc" opacity="0.85">
+                        <rect x="270" y="121" width="42" height="28" rx="10"/>
+                        <rect x="212" y="121" width="42" height="28" rx="10"/>
+                        <rect x="154" y="121" width="42" height="28" rx="10"/>
+                    </g>
+
+                    <!-- קצה משדר משמאל -->
+                    <g fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round">
+                        <path d="M108,135 L68,95"/>
+                        <path d="M108,135 L58,135"/>
+                        <path d="M108,135 L68,175"/>
+                    </g>
+                    <g fill="#fde047">
+                        <circle cx="64" cy="92" r="7"/>
+                        <circle cx="52" cy="135" r="7"/>
+                        <circle cx="64" cy="178" r="7"/>
+                    </g>
+
+                    <!-- גוף התא -->
+                    <circle cx="352" cy="135" r="34" fill="#3b82f6" stroke="#93c5fd" stroke-width="4"/>
+                    <circle cx="352" cy="135" r="13" fill="#1e1b4b"/>
+
+                    <!-- פולס אור חשמלי נע -->
+                    <circle id="neuronPulse" cx="420" cy="135" r="14" fill="#fde047" opacity="0"/>
+
+                    <!-- תוויות -->
+                    <text x="415" y="58" text-anchor="middle" fill="#7dd3fc" font-size="14" font-weight="800">קולטים</text>
+                    <text x="415" y="232" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">(דנדריטים)</text>
+                    <text x="352" y="200" text-anchor="middle" fill="#93c5fd" font-size="14" font-weight="800">גוף התא</text>
+                    <text x="225" y="96" text-anchor="middle" fill="#a5f3fc" font-size="15" font-weight="800">כבל ארוך (אקסון)</text>
+                    <text x="66" y="220" text-anchor="middle" fill="#fdba74" font-size="14" font-weight="800">קצה משדר</text>
+                </svg>
+                <div class="hint-pill" id="neuronStatus" style="background:#b45309;">
+                    לחצו על "שלח הודעה חשמלית!" כדי לראות את הפולס טס לאורך הנוירון!
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: שני נתיבים - חושי מול תנועתי
+        ==================================== -->
+        <section class="slide slide-paths" data-title="חושי מול תנועתי">
+            <div class="slide-content">
+                <div class="badge badge-indigo">↔️ שקף 3 • שני נתיבים</div>
+                <h2>שני נתיבים: חושי מול תנועתי</h2>
+                <p class="lead">
+                    כמו כביש דו-סטרי, ההודעות במערכת העצבים נעות ב<strong>שני כיוונים שונים</strong>:
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">📥</span>
+                        <span><strong>עצב חושי (פנימה):</strong> מעביר מידע מהחושים אל המרכז – כמו <strong>חום, כאב, מגע וקור</strong>.</span>
+                    </li>
+                    <li>
+                        <span class="icon">📤</span>
+                        <span><strong>עצב תנועתי (החוצה):</strong> מעביר פקודה מהמרכז אל <strong>השרירים</strong> – כדי שנזוז, נתפוס או נמשוך את היד!</span>
+                    </li>
+                </ul>
+                <div class="toggle-row">
+                    <button type="button" class="ctrl-btn active-sensory" id="btnSensory" onclick="setPathMode('sensory')">📥 עצב חושי (פנימה)</button>
+                    <button type="button" class="ctrl-btn" id="btnMotor" onclick="setPathMode('motor')">📤 עצב תנועתי (החוצה)</button>
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 280" role="img" aria-label="הדמיית נתיב חושי מול תנועתי">
+                    <rect width="480" height="280" fill="#f8fafc"/>
+
+                    <!-- מערכת מרכזית (חוט שדרה) בצד שמאל -->
+                    <rect x="28" y="45" width="90" height="190" rx="22" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4"/>
+                    <text x="73" y="132" text-anchor="middle" fill="#312e81" font-size="16" font-weight="900">חוט</text>
+                    <text x="73" y="155" text-anchor="middle" fill="#312e81" font-size="16" font-weight="900">השדרה</text>
+
+                    <!-- יד ושריר בצד ימין -->
+                    <rect x="355" y="45" width="98" height="190" rx="22" fill="#ffedd5" stroke="#ea580c" stroke-width="4"/>
+                    <text x="404" y="128" text-anchor="middle" font-size="40">🤚</text>
+                    <text x="404" y="176" text-anchor="middle" fill="#9a3412" font-size="15" font-weight="900">עור ושריר</text>
+
+                    <!-- נתיב חושי (עליון - כחול, מימין לשמאל) -->
+                    <g id="sensoryLineGroup">
+                        <line x1="350" y1="98" x2="128" y2="98" stroke="#0284c7" stroke-width="9" stroke-linecap="round" class="dash-sensory"/>
+                        <polygon points="120,98 144,82 144,114" fill="#0284c7"/>
+                        <text x="238" y="76" text-anchor="middle" fill="#0369a1" font-size="15" font-weight="900">📥 חושי: מידע מהיד פנימה</text>
+                    </g>
+
+                    <!-- נתיב תנועתי (תחתון - כתום, משמאל לימין) -->
+                    <g id="motorLineGroup" opacity="0.22">
+                        <line x1="128" y1="184" x2="348" y2="184" stroke="#ea580c" stroke-width="9" stroke-linecap="round"/>
+                        <polygon points="354,184 330,168 330,200" fill="#ea580c"/>
+                        <text x="238" y="218" text-anchor="middle" fill="#c2410c" font-size="15" font-weight="900">📤 תנועתי: פקודה לשריר החוצה</text>
+                    </g>
+                </svg>
+                <div class="hint-pill" id="pathStatus" style="background:#0369a1;">
+                    📥 נתיב חושי פעיל: היד מדווחת "משהו חם או נעים נוגע בי!"
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: קשת הרפלקס - למה היד קופצת לפני שחשבנו?
+        ==================================== -->
+        <section class="slide slide-reflex" data-title="קשת הרפלקס">
+            <div class="slide-content">
+                <div class="badge badge-orange">🔥 שקף 4 • קיצור הדרך</div>
+                <h2>למה היד קופצת לפני שחשבנו?</h2>
+                <p class="lead">
+                    במצבי חירום כמו נגיעה בסיר חם, הגוף משתמש ב<strong>קיצור דרך מהיר</strong> שנקרא <strong>קשת הרפלקס</strong>!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">⚡</span>
+                        <span><strong>קשת הרפלקס (סופר-מהיר):</strong> ההודעה מגיעה לחוט השדרה – והוא מחזיר פקודת משיכה מיידית לשריר היד!</span>
+                    </li>
+                    <li>
+                        <span class="icon">🐢</span>
+                        <span><strong>הדרך למוח (קצת אחרי):</strong> במקביל, ההודעה ממשיכה למעלה למוח – ורק אז אנחנו מבינים "אוי, זה היה חם!".</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary btn-fire" style="width:fit-content;" onclick="triggerReflexSim()">
+                    🔥 גע בחפץ חם!
+                </button>
+                <div class="hint-pill" id="reflexStatus" style="background:#9a3412;">
+                    לחצו על "גע בחפץ חם!" וראו את שני המסלולים פועלים!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 310" role="img" aria-label="סימולציה של קשת הרפלקס המהירה בחוט השדרה מול ההודעה למוח">
+                    <rect width="480" height="310" fill="#fff7ed"/>
+
+                    <!-- מוח למעלה משמאל -->
+                    <ellipse cx="105" cy="48" rx="48" ry="26" fill="#fbcfe8" stroke="#db2777" stroke-width="3"/>
+                    <text x="105" y="54" text-anchor="middle" fill="#9d174d" font-size="16" font-weight="900">מוח</text>
+
+                    <!-- חוט השדרה למטה משמאל -->
+                    <rect x="65" y="135" width="80" height="145" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                    <text x="105" y="202" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">חוט</text>
+                    <text x="105" y="224" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">השדרה</text>
+
+                    <!-- סיר חם למטה מימין -->
+                    <g transform="translate(355, 225)">
+                        <rect x="0" y="14" width="82" height="44" rx="10" fill="#475569" stroke="#1e293b" stroke-width="3"/>
+                        <text x="41" y="42" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">סיר חם!</text>
+                        <text x="41" y="4" text-anchor="middle" font-size="24">🔥</text>
+                    </g>
+
+                    <!-- יד שקופצת למעלה -->
+                    <g id="reflexHand" transform="translate(362, 175)" style="transition: transform 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);">
+                        <text x="34" y="34" text-anchor="middle" font-size="48">✋</text>
+                    </g>
+
+                    <!-- מסלול 1: חושי לחוט השדרה -->
+                    <path d="M358,200 L150,185" fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="10 6" opacity="0.35" id="rPathSensory"/>
+                    <!-- מסלול 2: תנועתי מחוט השדרה ליד -->
+                    <path d="M150,225 L358,215" fill="none" stroke="#ea580c" stroke-width="6" stroke-dasharray="10 6" opacity="0.35" id="rPathMotor"/>
+                    <!-- מסלול 3: המשך למוח -->
+                    <path d="M105,135 L105,78" fill="none" stroke="#db2777" stroke-width="6" stroke-dasharray="10 6" opacity="0.35" id="rPathBrain"/>
+
+                    <!-- נקודות פולס מונפשות -->
+                    <circle id="rDotFast" cx="358" cy="200" r="11" fill="#f59e0b" opacity="0"/>
+                    <circle id="rDotBrain" cx="105" cy="135" r="10" fill="#db2777" opacity="0"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: רפלקסים ששומרים עלינו כל יום
+        ==================================== -->
+        <section class="slide slide-daily column-layout" data-title="רפלקסים יומיומיים">
+            <div style="text-align:center;">
+                <div class="badge badge-emerald" style="margin:0 auto 8px;">🛡️ שקף 5 • הגנה אוטומטית</div>
+                <h2>רפלקסים ששומרים עלינו כל יום</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות איך הרפלקס מגן עלינו!</p>
+            </div>
+
+            <div class="daily-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">👁️</div>
+                    <h3>מצמוץ אוטומטי</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כשכדור או אבק מתקרב לעין, העפעפיים נסגרים מיד <strong>בלי שנחליט על כך</strong> – כדי להגן על העין!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🤧</div>
+                    <h3>עיטוש ("אפצ׳י!")</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כשגרגיר אבק מגרה את האף, רפלקס העיטוש דוחף אוויר במהירות גבוהה כדי <strong>לנקות את האף</strong>!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🦵</div>
+                    <h3>בדיקת הברך אצל הרופא</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        מכה קלה בפטישון קטן על הברך מקפיצה את הרגל – כך הרופא בודק ש<strong>מערכת העצבים עובדת מצוין</strong>!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🦶</div>
+                    <h3>דריכה על חפץ חד</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        אם דורכים על אבן חדה או לגו, רפלקס מהיר בחוט השדרה מרים את הרגל מיד כדי <strong>להקטין את הפגיעה</strong>!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>בואו נבדוק מה למדנו!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#581c87;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 נסו שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- צלילים עדינים ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+        function playFreq(freq, duration = 0.2, type = 'triangle', vol = 0.11) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.14);
+                setTimeout(() => playFreq(659.25, 0.14), 85);
+                setTimeout(() => playFreq(783.99, 0.26), 170);
+            } else {
+                playFreq(240, 0.16, 'sine');
+                setTimeout(() => playFreq(190, 0.24, 'sine'), 120);
+            }
+        }
+
+        // --- שקף 1: אזורי רשת העצבים ---
+        const bodyNerveData = {
+            spine: '🛣️ חוט השדרה (מערכת מרכזית): הכביש המהיר שמוגן בתוך עמוד השדרה ומעביר הודעות בין הגוף למוח!',
+            arm: '🤚 עצבי היד (מערכת היקפית): מדווחים על חום ומגע באצבעות ומניעים את שרירי היד!',
+            leg: '🦵 עצבי הרגל (מערכת היקפית): מאפשרים לנו להרגיש את הקרקע ולשלוח פקודות לריצה ולקפיצה!'
+        };
+        function selectBodyNerve(part, btnEl) {
+            document.getElementById('bodyNerveInfo').textContent = bodyNerveData[part];
+            document.querySelectorAll('.part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(part === 'spine' ? 620 : 480, 0.14);
+        }
+
+        // --- שקף 2: פולס בנוירון ---
+        let neuronBusy = false;
+        function fireNeuronPulse() {
+            if (neuronBusy) return;
+            neuronBusy = true;
+            const pulse = document.getElementById('neuronPulse');
+            const status = document.getElementById('neuronStatus');
+            pulse.setAttribute('opacity', '1');
+            pulse.setAttribute('cx', '420');
+            status.textContent = '⚡ ההודעה נקלטה בדנדריטים ועוברת בגוף התא...';
+            playFreq(740, 0.14, 'sine');
+
+            let x = 420;
+            const timer = setInterval(() => {
+                x -= 14;
+                pulse.setAttribute('cx', x);
+                if (x <= 320 && x > 300) {
+                    status.textContent = '🚀 ההודעה טסה לאורך הכבל הארוך (האקסון)!';
+                }
+                if (x <= 60) {
+                    clearInterval(timer);
+                    pulse.setAttribute('opacity', '0');
+                    status.textContent = '✅ הגיעה לקצה המשדר! עוברת עכשיו לתא העצב הבא!';
+                    playTone(true);
+                    neuronBusy = false;
+                }
+            }, 35);
+        }
+
+        // --- שקף 3: חושי מול תנועתי ---
+        function setPathMode(mode) {
+            const btnS = document.getElementById('btnSensory');
+            const btnM = document.getElementById('btnMotor');
+            const grpS = document.getElementById('sensoryLineGroup');
+            const grpM = document.getElementById('motorLineGroup');
+            const status = document.getElementById('pathStatus');
+
+            if (mode === 'sensory') {
+                btnS.className = 'ctrl-btn active-sensory';
+                btnM.className = 'ctrl-btn';
+                grpS.setAttribute('opacity', '1');
+                grpM.setAttribute('opacity', '0.22');
+                grpS.querySelector('line').classList.add('dash-sensory');
+                grpM.querySelector('line').classList.remove('dash-motor');
+                status.style.background = '#0369a1';
+                status.textContent = '📥 נתיב חושי פעיל: היד מדווחת "משהו חם או נעים נוגע בי!"';
+                playFreq(520, 0.14);
+            } else {
+                btnS.className = 'ctrl-btn';
+                btnM.className = 'ctrl-btn active-motor';
+                grpS.setAttribute('opacity', '0.22');
+                grpM.setAttribute('opacity', '1');
+                grpS.querySelector('line').classList.remove('dash-sensory');
+                grpM.querySelector('line').classList.add('dash-motor');
+                status.style.background = '#c2410c';
+                status.textContent = '📤 נתיב תנועתי פעיל: חוט השדרה שולח פקודה "משוך את היד!"';
+                playFreq(380, 0.14);
+            }
+        }
+
+        // --- שקף 4: סימולציית קשת הרפלקס ---
+        let reflexBusy = false;
+        function triggerReflexSim() {
+            if (reflexBusy) return;
+            reflexBusy = true;
+            const hand = document.getElementById('reflexHand');
+            const dotFast = document.getElementById('rDotFast');
+            const dotBrain = document.getElementById('rDotBrain');
+            const status = document.getElementById('reflexStatus');
+            const pS = document.getElementById('rPathSensory');
+            const pM = document.getElementById('rPathMotor');
+            const pB = document.getElementById('rPathBrain');
+
+            hand.style.transform = 'translate(362px, 196px)';
+            pS.setAttribute('opacity', '1');
+            pM.setAttribute('opacity', '0.35');
+            pB.setAttribute('opacity', '0.35');
+            dotFast.setAttribute('opacity', '1');
+            dotFast.setAttribute('cx', '358');
+            dotFast.setAttribute('cy', '200');
+            status.textContent = '1️⃣ נגעתם בסיר החם! ההודעה רצה אל חוט השדרה...';
+            playFreq(680, 0.12);
+
+            let t = 0;
+            const goIn = setInterval(() => {
+                t += 0.1;
+                dotFast.setAttribute('cx', (358 - 208 * t).toFixed(0));
+                dotFast.setAttribute('cy', (200 - 15 * t).toFixed(0));
+                if (t >= 1) {
+                    clearInterval(goIn);
+                    pM.setAttribute('opacity', '1');
+                    pB.setAttribute('opacity', '1');
+                    dotBrain.setAttribute('opacity', '1');
+                    dotBrain.setAttribute('cy', '135');
+                    status.textContent = '2️⃣ קיצור דרך! חוט השדרה מחזיר פקודה מיידית ליד!';
+                    playFreq(880, 0.14);
+
+                    let b = 0;
+                    const back = setInterval(() => {
+                        b += 0.12;
+                        dotFast.setAttribute('cx', (150 + 208 * b).toFixed(0));
+                        dotFast.setAttribute('cy', (225 - 10 * b).toFixed(0));
+                        dotBrain.setAttribute('cy', (135 - 32 * b).toFixed(0));
+                        if (b >= 1) {
+                            clearInterval(back);
+                            hand.style.transform = 'translate(362px, 118px)';
+                            status.textContent = '⚡ היד כבר קפצה! ורק עכשיו ההודעה מגיעה למוח ("אוי, זה חם!")';
+                            playTone(true);
+                            setTimeout(() => {
+                                dotFast.setAttribute('opacity', '0');
+                                dotBrain.setAttribute('opacity', '0');
+                                hand.style.transform = 'translate(362px, 175px)';
+                                reflexBusy = false;
+                            }, 1600);
+                        }
+                    }, 45);
+                }
+            }, 45);
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(500, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום חדש ---
+        const quizData = [
+            {
+                q: 'מה נמצא בתוך עמוד השדרה ומשמש כ"כביש מהיר" של מערכת העצבים המרכזית?',
+                options: ['חוט השדרה', 'ריאות', 'שריר היד', 'עור'],
+                correct: 0,
+                exp: 'מצוין! חוט השדרה מוגן בתוך עמוד השדרה ומחבר בין הגוף למוח.'
+            },
+            {
+                q: 'איך נקרא התא הזעיר שמעביר הודעות חשמליות במערכת העצבים?',
+                options: ['כדורית אדומה', 'תא עצב (נוירון)', 'שריר', 'עצם'],
+                correct: 1,
+                exp: 'כל הכבוד! נוירונים הם השליחים שמעבירים פולסים חשמליים בגוף.'
+            },
+            {
+                q: 'מהו התפקיד של עצב חושי?',
+                options: ['להעביר מידע מהחושים פנימה (חום, כאב, מגע)', 'להזיז את הרגליים בלבד', 'להרדים את הגוף', 'לשמור על העצמות'],
+                correct: 0,
+                exp: 'נכון מאוד! עצבים חושיים מדווחים פנימה על מה שאנחנו מרגישים.'
+            },
+            {
+                q: 'ב"קשת הרפלקס", איפה מתקבלת ההחלטה המהירה למשוך את היד מהסיר החם?',
+                options: ['בחוט השדרה (קיצור דרך!)', 'בקצות הציפורניים', 'בבטן', 'רק למחרת בבוקר'],
+                correct: 0,
+                exp: 'אלופים! חוט השדרה מגיב מיד עוד לפני שההודעה מספיקה להגיע למוח.'
+            },
+            {
+                q: 'איזה מהבאים הוא דוגמה לרפלקס שמגן עלינו?',
+                options: ['מצמוץ אוטומטי כשמשהו מתקרב לעין', 'צפייה בטלוויזיה', 'קריאת ספר', 'כתיבה במחברת'],
+                correct: 0,
+                exp: 'בול! מצמוץ אוטומטי קורה לבד ובמהירות כדי להגן על העין.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏⚡' : '💪🛡️');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי מערכת העצבים והרפלקסים!' :
+                    (score >= 3 ? 'עבודה נהדרת! זכרתם מצוין איך הרשת והרפלקסים עובדים.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

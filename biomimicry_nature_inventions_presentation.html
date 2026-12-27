@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ביומימיקרי – להעתיק מהטבע | מדעים ליסודי</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #fefce8 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --cyan: #06b6d4;
+            --cyan-light: #cffafe;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Arial Hebrew", "Varela Round", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* כיבוד הפחתת תנועה */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה (Header) */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #a7f3d0;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #059669, #0284c7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--emerald);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #059669, #0284c7, #f59e0b);
+        }
+
+        .slide-counter {
+            background: var(--emerald-light);
+            color: #047857;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #059669, #0284c7, #06b6d4, #f59e0b);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #a7f3d0;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-velcro { border-color: #fde68a; }
+        .slide-train { border-color: #bae6fd; }
+        .slide-shark { border-color: #a5f3fc; }
+        .slide-more { border-color: #fed7aa; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 530px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-cyan { background: var(--cyan-light); color: #0e7490; }
+        .badge-orange { background: var(--orange-light); color: #c2410c; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.4vw, 1.16rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי בחירה */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--emerald);
+            border-color: var(--emerald);
+            color: #fff;
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 115px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--sky); }
+        .ctrl-btn.active-amber { background: var(--amber); border-color: #92400e; color: #fff; }
+        .ctrl-btn.active-rose { background: var(--rose); border-color: #9f1239; color: #fff; }
+        .ctrl-btn.active-sky { background: var(--sky); border-color: #0369a1; color: #fff; }
+        .ctrl-btn.active-cyan { background: var(--cyan); border-color: #0891b2; color: #fff; }
+        .ctrl-btn.active-emerald { background: var(--emerald); border-color: #047857; color: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #059669, #0284c7);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-amber {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+        }
+
+        /* כרטיס תרגום ביו + מימיקרי */
+        .word-break {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .word-chip {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            color: #166534;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.94rem;
+        }
+
+        .bio-obj {
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .bio-obj:hover { filter: drop-shadow(0 0 10px rgba(5, 150, 105, 0.75)); }
+        .bio-obj.selected { filter: drop-shadow(0 0 14px rgba(245, 158, 11, 0.95)); }
+
+        /* מדידים (Meters) */
+        .meter-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--slate);
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.5s ease, background 0.3s ease;
+        }
+
+        /* אנימציית זרימת מים ליד השחיין */
+        @keyframes waterFlow {
+            from { stroke-dashoffset: 48; }
+            to { stroke-dashoffset: 0; }
+        }
+        .water-slow {
+            stroke-dasharray: 14 10;
+            animation: waterFlow 1.2s linear infinite;
+        }
+        .water-fast {
+            stroke-dasharray: 20 8;
+            animation: waterFlow 0.48s linear infinite;
+        }
+
+        /* אנימציית הצללת גלי לחץ "בום" במנהרה */
+        @keyframes boomPulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .boom-active {
+            transform-origin: 96px 150px;
+            animation: boomPulse 0.75s ease-out infinite;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות (Flip Cards) */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--orange);
+            box-shadow: 0 10px 20px rgba(234, 88, 12, 0.14);
+        }
+
+        .flip-card.open {
+            background: #fff7ed;
+            border-color: var(--orange);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--orange);
+            background: var(--orange-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #fdba74;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.18rem, 2vw, 1.44rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #d1fae5, #e0f2fe);
+            border: 4px solid #34d399;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #a7f3d0; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #059669, #0284c7);
+            color: #fff;
+            border-bottom: 4px solid #065f46;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.78);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🌿</div>
+                <div>
+                    <div class="brand-series">מדעים ליסודי</div>
+                    <h1>ביומימיקרי – להעתיק מהטבע</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: מה זה ביומימיקרי? (הטבע = מהנדס-על)
+        ==================================== -->
+        <section class="slide active" data-title="מה זה ביומימיקרי?">
+            <div class="slide-content">
+                <div class="badge badge-emerald">🌿 שקף 1 • הטבע = מהנדס-על</div>
+                <h2>מה זה ביומימיקרי?</h2>
+                <div class="word-break">
+                    <span class="word-chip">🧬 ביו = חיים</span>
+                    <span class="word-chip">🪞 מימיקרי = חיקוי / העתקה</span>
+                </div>
+                <p class="lead">
+                    במשך מיליוני שנים הטבע המציא פתרונות גאוניים! מדענים ומהנדסים מסתכלים על צמחים ובעלי חיים ו<strong>"מעתיקים"</strong> מהם רעיונות להמצאות מדהימות.
+                </p>
+
+                <div class="part-btns" id="bioBtns">
+                    <button type="button" class="part-btn" onclick="selectBio('burr', this)">🌿 קוצים / צמח הלפה</button>
+                    <button type="button" class="part-btn" onclick="selectBio('kingfisher', this)">🐦 שלדג</button>
+                    <button type="button" class="part-btn" onclick="selectBio('shark', this)">🦈 כריש</button>
+                </div>
+
+                <div class="hint-pill" id="bioInfo" style="background:#047857;">
+                    👆 לחצו על כל יצור או צמח באיור (או על הכפתורים) כדי לגלות איזו המצאה נולדה ממנו!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="איור אינטראקטיבי של צמח הלפה, שלדג וכריש">
+                    <rect width="460" height="300" fill="#ecfdf5"/>
+                    <text x="230" y="34" text-anchor="middle" fill="#065f46" font-size="16" font-weight="900">בחרו מקור השראה מהטבע:</text>
+
+                    <!-- קוצים / לפה (שמאל) -->
+                    <g id="bio-burr" class="bio-obj" onclick="selectBio('burr')">
+                        <rect x="20" y="56" width="128" height="196" rx="22" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <circle cx="84" cy="132" r="34" fill="#a16207"/>
+                        <!-- קוצים מסביב לכדור הלפה -->
+                        <path d="M84,90 Q88,80 94,86 M116,104 Q126,98 126,106 M124,132 Q134,136 128,142 M112,162 Q122,170 114,174 M84,174 Q82,184 74,180 M52,160 Q42,166 44,156 M44,132 Q34,128 40,122 M54,104 Q46,94 56,92" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                        <text x="84" y="206" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">קוצים (לפה)</text>
+                        <text x="84" y="232" text-anchor="middle" fill="#b45309" font-size="12" font-weight="800">❓ מה נולד מזה?</text>
+                    </g>
+
+                    <!-- שלדג (מרכז) -->
+                    <g id="bio-kingfisher" class="bio-obj" onclick="selectBio('kingfisher')">
+                        <rect x="166" y="56" width="128" height="196" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                        <ellipse cx="236" cy="138" rx="30" ry="22" fill="#0284c7"/>
+                        <ellipse cx="232" cy="146" rx="20" ry="12" fill="#f97316"/>
+                        <circle cx="212" cy="118" r="16" fill="#0369a1"/>
+                        <circle cx="206" cy="114" r="3" fill="#fff"/>
+                        <!-- מקור חד וארוך -->
+                        <polygon points="198,116 172,124 198,124" fill="#0f172a"/>
+                        <text x="230" y="206" text-anchor="middle" fill="#0369a1" font-size="15" font-weight="900">שלדג</text>
+                        <text x="230" y="232" text-anchor="middle" fill="#0284c7" font-size="12" font-weight="800">❓ מה נולד מזה?</text>
+                    </g>
+
+                    <!-- כריש (ימין) -->
+                    <g id="bio-shark" class="bio-obj" onclick="selectBio('shark')">
+                        <rect x="312" y="56" width="128" height="196" rx="22" fill="#cffafe" stroke="#06b6d4" stroke-width="4"/>
+                        <!-- גוף כריש -->
+                        <path d="M328,142 Q376,104 422,138 Q376,166 328,142 Z" fill="#475569"/>
+                        <!-- סנפיר גב -->
+                        <polygon points="368,120 384,96 392,122" fill="#334155"/>
+                        <!-- זנב -->
+                        <polygon points="416,138 432,120 430,154" fill="#334155"/>
+                        <circle cx="344" cy="136" r="2.8" fill="#ffffff"/>
+                        <text x="376" y="206" text-anchor="middle" fill="#0e7490" font-size="15" font-weight="900">כריש</text>
+                        <text x="376" y="232" text-anchor="middle" fill="#0891b2" font-size="12" font-weight="800">❓ מה נולד מזה?</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: סקוטש (וולקרו) בהשראת קוצים
+        ==================================== -->
+        <section class="slide slide-velcro" data-title="סקוטש בהשראת קוצים">
+            <div class="slide-content">
+                <div class="badge badge-amber">🔗 שקף 2 • סקוטש (וולקרו)</div>
+                <h2>סקוטש בהשראת קוצים</h2>
+                <p class="lead">
+                    בטיול עם הכלב, מהנדס שווייצרי שם לב שקוצי <strong>צמח הלפה</strong> נצמדים חזק לפרווה. בזכוכית מגדלת הוא גילה סוד: בקצה כל קוץ יש <strong>וו זעיר</strong> שנתפס ב<strong>לולאות רכות</strong>!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="btn-primary btn-amber" onclick="setVelcro('attach')">🔗 חבר / הצמד!</button>
+                        <button type="button" class="btn-primary" onclick="setVelcro('detach')">✂️ הפרד!</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="velcroInfo" style="background:#b45309;">
+                    👆 לחצו על "חבר / הצמד!" כדי לראות איך הווים ננעלים בתוך הלולאות הרכות!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="תקריב זכוכית מגדלת של ווים זעירים ולולאות רכות בסקוטש">
+                    <rect width="460" height="300" fill="#fffbeb"/>
+                    <text x="230" y="32" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">🔍 תקריב בזכוכית מגדלת: כך פועל הסקוטש!</text>
+
+                    <!-- מסגרת זכוכית מגדלת -->
+                    <rect x="44" y="48" width="372" height="214" rx="28" fill="#ffffff" stroke="#d97706" stroke-width="6"/>
+
+                    <!-- שכבה עליונה: ווים זעירים (צמח הלפה) -->
+                    <g id="velcroHooks" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)">
+                        <rect x="76" y="68" width="308" height="28" rx="8" fill="#d97706"/>
+                        <text x="230" y="88" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">ווים זעירים (כמו בקוץ של לפה)</text>
+                        <g fill="none" stroke="#92400e" stroke-width="6" stroke-linecap="round">
+                            <path d="M116,96 L116,134 Q116,152 132,146 Q140,142 136,132"/>
+                            <path d="M174,96 L174,134 Q174,152 190,146 Q198,142 194,132"/>
+                            <path d="M232,96 L232,134 Q232,152 248,146 Q256,142 252,132"/>
+                            <path d="M290,96 L290,134 Q290,152 306,146 Q314,142 310,132"/>
+                            <path d="M344,96 L344,134 Q344,152 360,146 Q368,142 364,132"/>
+                        </g>
+                    </g>
+
+                    <!-- שכבה תחתונה: לולאות רכות (בד / פרווה) -->
+                    <g id="velcroLoops" style="transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)">
+                        <rect x="76" y="218" width="308" height="28" rx="8" fill="#0284c7"/>
+                        <text x="230" y="238" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">לולאות רכות (כמו בד או פרווה)</text>
+                        <g fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round">
+                            <path d="M108,218 C108,168 152,168 152,218"/>
+                            <path d="M166,218 C166,168 210,168 210,218"/>
+                            <path d="M224,218 C224,168 268,168 268,218"/>
+                            <path d="M282,218 C282,168 326,168 326,218"/>
+                            <path d="M336,218 C336,168 378,168 378,218"/>
+                        </g>
+                    </g>
+
+                    <text id="velcroStatusLabel" x="230" y="286" text-anchor="middle" fill="#78350f" font-size="14" font-weight="900">
+                        מצב: מופרד
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: רכבת הקליע בהשראת השלדג
+        ==================================== -->
+        <section class="slide slide-train" data-title="רכבת בהשראת שלדג">
+            <div class="slide-content">
+                <div class="badge badge-sky">🚄 שקף 3 • רכבת הקליע</div>
+                <h2>רכבת הקליע בהשראת השלדג</h2>
+                <p class="lead">
+                    כשרכבת מהירה נכנסה למנהרה עם חרטום עגול, היא דחפה אוויר ויצרה <strong>"בום" רועש</strong>! מהנדס חובב ציפורים העתיק את ה<strong>מקור החד של השלדג</strong> שצולל למים כמעט בלי להתיז.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-rose" id="btnTrainOld" onclick="setTrainType('old')">🚂 חרטום עגול ישן</button>
+                        <button type="button" class="ctrl-btn" id="btnTrainSleek" onclick="setTrainType('sleek')">🚄 חרטום חד (שלדג)</button>
+                    </div>
+                    <button type="button" class="btn-primary" onclick="runTrainSim()">▶️ הפעל הדמיה!</button>
+                </div>
+
+                <div class="hint-pill" id="trainInfo" style="background:#be123c;">
+                    🚂 חרטום עגול: דוחף קיר אוויר במנהרה ויוצר גלי לחץ ורעש "בום" חזק ביציאה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="סימולציית כניסת רכבת למנהרה בהשראת מקור שלדג">
+                    <rect width="460" height="300" fill="#e0f2fe"/>
+
+                    <!-- שלדג צולל למים (למעלה) -->
+                    <rect x="16" y="14" width="428" height="78" rx="16" fill="#ffffff" stroke="#7dd3fc" stroke-width="3"/>
+                    <text x="348" y="42" text-anchor="middle" fill="#0369a1" font-size="13" font-weight="900">השראה מהטבע: שלדג</text>
+                    <text x="348" y="64" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">מקור ארוך וחד חותך מים בשקט!</text>
+                    <g transform="translate(86, 48)">
+                        <ellipse cx="0" cy="0" rx="22" ry="12" fill="#0284c7" transform="rotate(28)"/>
+                        <polygon points="-14,-4 -42,16 -8,6" fill="#0f172a"/>
+                        <path d="M-86,26 Q-50,18 -14,26 T58,26" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- מנהרה ומסילת רכבת -->
+                    <rect x="16" y="114" width="110" height="118" rx="16" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+                    <path d="M126,114 L126,232" stroke="#0f172a" stroke-width="6"/>
+                    <text x="70" y="144" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="900">מנהרה</text>
+                    <line x1="16" y1="212" x2="444" y2="212" stroke="#334155" stroke-width="5"/>
+
+                    <!-- גל הלם / "בום" (מוצג בחרטום הישן) -->
+                    <g id="boomRing" opacity="0">
+                        <circle cx="96" cy="150" r="34" fill="none" stroke="#e11d48" stroke-width="6"/>
+                        <text x="96" y="182" text-anchor="middle" fill="#e11d48" font-size="18" font-weight="900">💥 בום!</text>
+                    </g>
+
+                    <!-- רכבת -->
+                    <g id="trainCar" style="transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)">
+                        <g id="trainShapeOld">
+                            <rect x="282" y="148" width="136" height="58" rx="18" fill="#e11d48" stroke="#881337" stroke-width="4"/>
+                            <rect x="304" y="160" width="24" height="18" rx="4" fill="#fecdd3"/>
+                            <rect x="340" y="160" width="24" height="18" rx="4" fill="#fecdd3"/>
+                            <rect x="376" y="160" width="24" height="18" rx="4" fill="#fecdd3"/>
+                        </g>
+                        <g id="trainShapeSleek" opacity="0">
+                            <path d="M242,204 Q282,148 342,148 L418,148 L418,206 L242,206 Z" fill="#0284c7" stroke="#075985" stroke-width="4"/>
+                            <path d="M286,162 L322,162 L322,178 L272,178 Z" fill="#bae6fd"/>
+                            <rect x="336" y="162" width="26" height="16" rx="4" fill="#bae6fd"/>
+                            <rect x="374" y="162" width="26" height="16" rx="4" fill="#bae6fd"/>
+                        </g>
+                    </g>
+
+                    <text id="trainCaption" x="230" y="272" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="900">
+                        לחצו "הפעל הדמיה!" כדי לראות את הכניסה למנהרה
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: חליפות שחייה בהשראת עור כריש
+        ==================================== -->
+        <section class="slide slide-shark" data-title="חליפות שחייה ועור כריש">
+            <div class="slide-content">
+                <div class="badge badge-cyan">🦈 שקף 4 • עור כריש מיקרוסקופי</div>
+                <h2>חליפות שחייה בהשראת עור כריש</h2>
+                <p class="lead">
+                    עור הכריש לא חלק! הוא מכוסה ב<strong>קשקשים זעירים דמויי שיניים</strong> שמנתבים את המים לאורך הגוף ומפחיתים התנגדות – כך הוא שוחה מהר במיוחד!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-rose" id="btnSuitRegular" onclick="setSuitMode('regular')">🩱 בגד ים חלק רגיל</button>
+                        <button type="button" class="ctrl-btn" id="btnSuitShark" onclick="setSuitMode('shark')">🦈 חליפה בהשראת עור כריש</button>
+                    </div>
+                </div>
+
+                <div class="meter-box">
+                    <div class="meter-label"><span>התנגדות המים (גרר):</span><span id="waterDragText">בינונית-גבוהה (72%)</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="waterDragFill" style="width:72%; background:#e11d48;"></div></div>
+                </div>
+
+                <div class="meter-box">
+                    <div class="meter-label"><span>מהירות במים:</span><span id="swimSpeedText">רגילה (55%)</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="swimSpeedFill" style="width:55%; background:#0284c7;"></div></div>
+                </div>
+
+                <div class="hint-pill" id="sharkHint" style="background:#be123c;">
+                    🩱 בגד ים רגיל: המים מתערבלים יותר סביב הגוף ויוצרים חיכוך שמאט את השחיין.
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="שחיין במים עם זכוכית מגדלת על עור כריש">
+                    <rect width="460" height="300" fill="#cffafe"/>
+                    <text x="230" y="28" text-anchor="middle" fill="#0e7490" font-size="15" font-weight="900">זרימת מים ליד השחיין ⬅️</text>
+
+                    <!-- קווי זרימת מים -->
+                    <g id="waterFlowLines" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round">
+                        <path class="water-slow" d="M440,66 Q260,36 160,74 T20,66"/>
+                        <path class="water-slow" d="M440,126 Q290,122 230,90 T20,126"/>
+                    </g>
+
+                    <!-- דמות שחיין -->
+                    <g transform="translate(215, 96)">
+                        <ellipse id="swimmerBody" cx="0" cy="0" rx="68" ry="18" fill="#e11d48" stroke="#881337" stroke-width="3" style="transition: fill 0.35s ease;"/>
+                        <circle cx="-78" cy="-4" r="14" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+                        <path d="M-90,-10 Q-78,-22 -66,-10" fill="#0f172a"/>
+                    </g>
+
+                    <!-- זכוכית מגדלת על מרקם הבד / עור כריש -->
+                    <rect x="48" y="160" width="364" height="118" rx="22" fill="#ffffff" stroke="#0891b2" stroke-width="4"/>
+                    <text id="sharkZoomLabel" x="230" y="186" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900">
+                        🔍 בהגדלה: בד חלק רגיל – יוצר מערבולות קטנות במים
+                    </text>
+
+                    <g id="skinPatternGroup">
+                        <rect x="92" y="216" width="276" height="32" rx="10" fill="#fda4af" stroke="#e11d48" stroke-width="3"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עוד המצאות גאוניות מהטבע!
+        ==================================== -->
+        <section class="slide slide-more column-layout" data-title="עוד המצאות מהטבע">
+            <div style="text-align:center;">
+                <div class="badge badge-orange" style="margin:0 auto 8px;">✨ שקף 5 • המצאות מפתיעות</div>
+                <h2>עוד המצאות גאוניות מהטבע!</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות מה למדנו מהטבע!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🪷</div>
+                    <h3>עלי הלוטוס</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        על עלי הלוטוס המים מחליקים כטיפות עגולות ומורידים איתם את הלכלוך! בהשראתם המציאו <strong>צבע ובדים דוחי מים ולכלוך</strong>.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🦎</div>
+                    <h3>כפות רגליים של שממית</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        לשממית יש מיליוני שערות זעירות שמאפשרות לה ללכת על קיר ותקרה! מהן המציאו <strong>סרט הדבקה חזק במיוחד בלי דבק</strong>.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🦉</div>
+                    <h3>כנפי ינשוף</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        לינשוף יש נוצות מיוחדות שעוזרות לו לעוף בשקט מוחלט! מהן המציאו <strong>מאווררים וטורבינות רוח שקטות</strong>.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🍯</div>
+                    <h3>חלת דבש</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        הצורה של משושים צמודים היא חזקה מאוד וגם קלה מאוד! משתמשים בה כדי לבנות <strong>מבנים חזקים וקלים ומטוסים</strong>.
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי הביומימיקרי!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#047857;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.18, type = 'triangle', vol = 0.09) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.13);
+                setTimeout(() => playFreq(659.25, 0.13), 80);
+                setTimeout(() => playFreq(783.99, 0.24), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        function playZipperSound(isAttach) {
+            if (!soundOn) return;
+            const start = isAttach ? 280 : 620;
+            const step = isAttach ? 95 : -90;
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => playFreq(start + i * step, 0.06, 'square', 0.045), i * 55);
+            }
+        }
+
+        // --- שקף 1: מקור השראה מהטבע ---
+        const bioData = {
+            burr: { text: '🌿 קוצים של צמח הלפה ⬅️ סקוטש (וולקרו)! ווים זעירים שנתפסים בלולאות רכות.', color: '#b45309' },
+            kingfisher: { text: '🐦 מקור שלדג ⬅️ רכבת הקליע המהירה! חודרת אוויר בשקט וללא "בום" במנהרה.', color: '#0369a1' },
+            shark: { text: '🦈 עור כריש ⬅️ חליפות שחייה מתקדמות! קשקשים זעירים שמפחיתים חיכוך במים.', color: '#0e7490' }
+        };
+
+        function selectBio(key, btnEl) {
+            const info = bioData[key];
+            const pill = document.getElementById('bioInfo');
+            pill.textContent = info.text;
+            pill.style.background = info.color;
+
+            document.querySelectorAll('.bio-obj').forEach(el => el.classList.remove('selected'));
+            document.getElementById('bio-' + key).classList.add('selected');
+
+            document.querySelectorAll('#bioBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(580, 0.12);
+        }
+
+        // --- שקף 2: סקוטש (וולקרו) ---
+        function setVelcro(mode) {
+            const hooks = document.getElementById('velcroHooks');
+            const loops = document.getElementById('velcroLoops');
+            const label = document.getElementById('velcroStatusLabel');
+            const info = document.getElementById('velcroInfo');
+
+            if (mode === 'attach') {
+                hooks.setAttribute('transform', 'translate(0, 42)');
+                loops.setAttribute('transform', 'translate(0, -14)');
+                label.textContent = 'מצב: נעול וחזק! (ווים בתוך לולאות)';
+                info.style.background = '#047857';
+                info.textContent = '🔗 קליק! כל וו זעיר נתפס בלולאה רכה – בדיוק כמו קוצי הלפה בפרווה!';
+                playZipperSound(true);
+            } else {
+                hooks.setAttribute('transform', 'translate(0, 0)');
+                loops.setAttribute('transform', 'translate(0, 0)');
+                label.textContent = 'מצב: מופרד';
+                info.style.background = '#b45309';
+                info.textContent = '✂️ הפרדתם את הסקוטש! הלולאות נפתחות ונותנות להשתמש בו שוב ושוב.';
+                playZipperSound(false);
+            }
+        }
+
+        // --- שקף 3: רכבת הקליע בהשראת השלדג ---
+        let trainType = 'old';
+
+        function setTrainType(type) {
+            trainType = type;
+            document.getElementById('btnTrainOld').className = 'ctrl-btn' + (type === 'old' ? ' active-rose' : '');
+            document.getElementById('btnTrainSleek').className = 'ctrl-btn' + (type === 'sleek' ? ' active-sky' : '');
+            document.getElementById('trainShapeOld').setAttribute('opacity', type === 'old' ? '1' : '0');
+            document.getElementById('trainShapeSleek').setAttribute('opacity', type === 'sleek' ? '1' : '0');
+            document.getElementById('trainCar').setAttribute('transform', 'translate(0, 0)');
+            document.getElementById('boomRing').setAttribute('opacity', '0');
+            document.getElementById('boomRing').className = '';
+
+            const info = document.getElementById('trainInfo');
+            const cap = document.getElementById('trainCaption');
+            if (type === 'old') {
+                info.style.background = '#be123c';
+                info.textContent = '🚂 חרטום עגול: דוחף קיר אוויר במנהרה ויוצר גלי לחץ ורעש "בום" חזק ביציאה!';
+                cap.setAttribute('fill', '#9f1239');
+                cap.textContent = 'לחצו "הפעל הדמיה!" כדי לראות את גל הלחץ במנהרה';
+            } else {
+                info.style.background = '#0369a1';
+                info.textContent = '🚄 חרטום חד בהשראת שלדג: חותך את האוויר בשקט, בלי "בום" ובמהירות גבוהה יותר!';
+                cap.setAttribute('fill', '#0369a1');
+                cap.textContent = 'לחצו "הפעל הדמיה!" כדי לראות כניסה חלקה ושקטה למנהרה';
+            }
+            playFreq(type === 'sleek' ? 600 : 380, 0.12);
+        }
+
+        function runTrainSim() {
+            const car = document.getElementById('trainCar');
+            const boom = document.getElementById('boomRing');
+            const cap = document.getElementById('trainCaption');
+            car.setAttribute('transform', 'translate(0, 0)');
+            boom.setAttribute('opacity', '0');
+            boom.className = '';
+
+            setTimeout(() => {
+                car.setAttribute('transform', 'translate(-180, 0)');
+                if (trainType === 'old') {
+                    setTimeout(() => {
+                        boom.setAttribute('opacity', '1');
+                        boom.className = 'boom-active';
+                        cap.textContent = '💥 בום! האוויר נדחס במנהרה ויצר רעש חזק!';
+                        playTone(false);
+                    }, 520);
+                } else {
+                    setTimeout(() => {
+                        cap.textContent = '✅ שקט ומהיר! ממש כמו שלדג שצולל למים!';
+                        playTone(true);
+                    }, 520);
+                }
+            }, 60);
+        }
+
+        // --- שקף 4: חליפות שחייה ועור כריש ---
+        function setSuitMode(mode) {
+            document.getElementById('btnSuitRegular').className = 'ctrl-btn' + (mode === 'regular' ? ' active-rose' : '');
+            document.getElementById('btnSuitShark').className = 'ctrl-btn' + (mode === 'shark' ? ' active-cyan' : '');
+
+            const swimmer = document.getElementById('swimmerBody');
+            const lines = document.getElementById('waterFlowLines');
+            const dragText = document.getElementById('waterDragText');
+            const dragFill = document.getElementById('waterDragFill');
+            const speedText = document.getElementById('swimSpeedText');
+            const speedFill = document.getElementById('swimSpeedFill');
+            const zoomLabel = document.getElementById('sharkZoomLabel');
+            const pattern = document.getElementById('skinPatternGroup');
+            const hint = document.getElementById('sharkHint');
+
+            if (mode === 'regular') {
+                swimmer.setAttribute('fill', '#e11d48');
+                swimmer.setAttribute('stroke', '#881337');
+                lines.innerHTML = '<path class="water-slow" d="M440,66 Q260,36 160,74 T20,66"/><path class="water-slow" d="M440,126 Q290,122 230,90 T20,126"/>';
+                dragText.textContent = 'בינונית-גבוהה (72%)';
+                dragFill.style.width = '72%'; dragFill.style.background = '#e11d48';
+                speedText.textContent = 'רגילה (55%)';
+                speedFill.style.width = '55%';
+                zoomLabel.textContent = '🔍 בהגדלה: בד חלק רגיל – יוצר מערבולות קטנות במים';
+                pattern.innerHTML = '<rect x="92" y="216" width="276" height="32" rx="10" fill="#fda4af" stroke="#e11d48" stroke-width="3"/>';
+                hint.style.background = '#be123c';
+                hint.textContent = '🩱 בגד ים רגיל: המים מתערבלים יותר סביב הגוף ויוצרים חיכוך שמאט את השחיין.';
+                playFreq(380, 0.12);
+            } else {
+                swimmer.setAttribute('fill', '#0891b2');
+                swimmer.setAttribute('stroke', '#155e75');
+                lines.innerHTML = '<path class="water-fast" d="M440,70 L20,70"/><path class="water-fast" d="M440,122 L20,122"/>';
+                dragText.textContent = 'נמוכה מאוד (28%)';
+                dragFill.style.width = '28%'; dragFill.style.background = '#059669';
+                speedText.textContent = 'מהירה במיוחד (92%)';
+                speedFill.style.width = '92%';
+                zoomLabel.textContent = '🔍 בהגדלה: קשקשים זעירים דמויי שיניים שמנתבים את המים!';
+                pattern.innerHTML = '<polygon points="96,246 118,214 140,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/><polygon points="142,246 164,214 186,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/><polygon points="188,246 210,214 232,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/><polygon points="234,246 256,214 278,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/><polygon points="280,246 302,214 324,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/><polygon points="326,246 348,214 370,246" fill="#06b6d4" stroke="#0e7490" stroke-width="2"/>';
+                hint.style.background = '#0e7490';
+                hint.textContent = '🦈 חליפת עור כריש: המרקם הזעיר מנתב את המים ישר לאחור ומפחית את החיכוך!';
+                playTone(true);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(520, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'מה פירוש המילה "ביומימיקרי"?',
+                options: ['חיקוי והעתקה של פתרונות מהטבע', 'בניית רובוטים בלבד', 'גידול צמחים במים', 'צילום חיות ביער'],
+                correct: 0,
+                exp: 'מצוין! "ביו" = חיים, "מימיקרי" = חיקוי והעתקה.'
+            },
+            {
+                q: 'איזו המצאה נולדה בהשראת קוצי צמח הלפה שנדבקים לפרווה?',
+                options: ['סקוטש (וולקרו)', 'טלפון נייד', 'רכבת מהירה', 'מנורה חשמלית'],
+                correct: 0,
+                exp: 'כל הכבוד! הווים הזעירים שנתפסים בלולאות רכות נתנו את הרעיון לסקוטש.'
+            },
+            {
+                q: 'איזו בעיה פתר החרטום החד של רכבת הקליע (בהשראת השלדג)?',
+                options: ['רעש "בום" חזק והתנגדות אוויר בכניסה למנהרה', 'צבע הרכבת דהה בשמש', 'הרכבת לא הצליחה לעצור בתחנה', 'החלונות היו קטנים מדי'],
+                correct: 0,
+                exp: 'נכון מאוד! החרטום החד חותך את האוויר בשקט ומאפשר מהירות גבוהה.'
+            },
+            {
+                q: 'מה מיוחד בעור הכריש שנתן השראה לחליפות שחייה?',
+                options: ['קשקשים זעירים דמויי שיניים שמפחיתים חיכוך במים', 'הוא חלק לגמרי כמו זכוכית', 'הוא מלא באוויר חם', 'הוא מחליף צבעים'],
+                correct: 0,
+                exp: 'אלופים! המרקם המיקרוסקופי מנתב את המים לאחור ומקטין את הגרר.'
+            },
+            {
+                q: 'איזו המצאה קיבלה השראה מכנפי הינשוף?',
+                options: ['מאווררים וטורבינות רוח שקטות', 'סרט הדבקה בלי דבק', 'צבעים דוחי מים', 'קירות דמויי חלת דבש'],
+                correct: 0,
+                exp: 'בול! הנוצות המיוחדות של הינשוף עוזרות לו לעוף בשקט מוחלט.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🌿' : '💪🔬');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי הביומימיקרי!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין בהמצאות בהשראת הטבע.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

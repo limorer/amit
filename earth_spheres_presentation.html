@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הספירות של כדור הארץ – ארבעת העולמות שלנו</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef3c7 100%);
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --atmo-main: #0ea5e9;
+            --atmo-light: #e0f2fe;
+            --atmo-dark: #0369a1;
+            --hydro-main: #2563eb;
+            --hydro-light: #dbeafe;
+            --hydro-dark: #1d4ed8;
+            --geo-main: #d97706;
+            --geo-light: #fef3c7;
+            --geo-dark: #b45309;
+            --bio-main: #16a34a;
+            --bio-light: #dcfce7;
+            --bio-dark: #15803d;
+            --quiz-main: #7c3aed;
+            --quiz-light: #f3e8ff;
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow-card: 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, sans-serif;
+            background: var(--bg-grad);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0ea5e9, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.35);
+        }
+
+        .brand h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0c4a6e;
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.8rem;
+            color: #0284c7;
+            font-weight: 600;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot:hover {
+            background: #64748b;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0ea5e9, #16a34a);
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+        }
+
+        .slide-counter {
+            background: #e0f2fe;
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 14.28%;
+            background: linear-gradient(270deg, #0ea5e9, #2563eb, #d97706, #16a34a);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            border-radius: 999px 0 0 999px;
+        }
+
+        /* אזור השקפים המרכזי */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bae6fd;
+            animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-atmo { border-color: #7dd3fc; }
+        .slide-hydro { border-color: #93c5fd; }
+        .slide-geo { border-color: #fcd34d; }
+        .slide-bio { border-color: #86efac; }
+        .slide-collab { border-color: #a5b4fc; }
+        .slide-quiz { border-color: #d8b4fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(16px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1;
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: #e0f2fe; color: #0369a1; }
+        .badge-blue { background: #dbeafe; color: #1d4ed8; }
+        .badge-amber { background: #fef3c7; color: #b45309; }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-indigo { background: #e0e7ff; color: #4338ca; }
+        .badge-purple { background: #f3e8ff; color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+            font-weight: 900;
+            line-height: 1.18;
+            color: #0f172a;
+        }
+
+        .lead {
+            font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+            color: #334155;
+            line-height: 1.65;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.35vw, 1.15rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            flex-shrink: 0;
+        }
+
+        /* כרטיסי 4 הספירות בשקף הפתיחה */
+        .sphere-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .sphere-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid transparent;
+            cursor: pointer;
+            text-align: right;
+            font-family: inherit;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .sphere-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(0.98);
+        }
+
+        .sphere-btn:active {
+            transform: translateY(2px);
+        }
+
+        .sphere-btn .emoji {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .sphere-btn strong { display: block; font-size: 1.05rem; }
+        .sphere-btn span { font-size: 0.82rem; font-weight: 600; opacity: 0.85; }
+
+        .btn-atmo { background: var(--atmo-light); border-color: #7dd3fc; color: var(--atmo-dark); }
+        .btn-atmo .emoji { background: var(--atmo-main); }
+        .btn-hydro { background: var(--hydro-light); border-color: #93c5fd; color: var(--hydro-dark); }
+        .btn-hydro .emoji { background: var(--hydro-main); }
+        .btn-geo { background: var(--geo-light); border-color: #fcd34d; color: var(--geo-dark); }
+        .btn-geo .emoji { background: var(--geo-main); }
+        .btn-bio { background: var(--bio-light); border-color: #86efac; color: var(--bio-dark); }
+        .btn-bio .emoji { background: var(--bio-main); }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: background 0.25s ease;
+        }
+
+        .caption-pill {
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-align: center;
+        }
+
+        /* אזורים לחיצים ב-SVG */
+        .svg-hotspot {
+            cursor: pointer;
+            transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+        .svg-hotspot:hover {
+            filter: brightness(1.12) drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+        }
+
+        /* אנימציות SVG עדינות */
+        .float-cloud {
+            animation: floatCloud 5s ease-in-out infinite;
+        }
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(12px); }
+        }
+        .bob-wave {
+            animation: bobWave 3.5s ease-in-out infinite;
+        }
+        @keyframes bobWave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* שקף 6: שיתוף פעולה בין הספירות */
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            width: 100%;
+        }
+
+        .collab-card {
+            background: #f8fafc;
+            border: 3px solid #e2e8f0;
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            cursor: pointer;
+            text-align: right;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .collab-card:hover {
+            transform: translateY(-3px);
+            border-color: #818cf8;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.14);
+        }
+
+        .collab-card.selected {
+            background: #eef2ff;
+            border-color: #4f46e5;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.2);
+        }
+
+        .collab-card-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .collab-card-desc {
+            font-size: 0.98rem;
+            color: #475569;
+        }
+
+        .sphere-tags-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            margin-top: 6px;
+            padding: 14px;
+            background: #f1f5f9;
+            border-radius: var(--radius-lg);
+        }
+
+        .sphere-chip {
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            border: 3px solid #cbd5e1;
+            background: #ffffff;
+            color: #64748b;
+            opacity: 0.45;
+            transition: all 0.3s ease;
+        }
+
+        .sphere-chip.lit {
+            opacity: 1;
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .sphere-chip.lit.atmo { background: var(--atmo-main); border-color: var(--atmo-dark); color: white; }
+        .sphere-chip.lit.hydro { background: var(--hydro-main); border-color: var(--hydro-dark); color: white; }
+        .sphere-chip.lit.geo { background: var(--geo-main); border-color: var(--geo-dark); color: white; }
+        .sphere-chip.lit.bio { background: var(--bio-main); border-color: var(--bio-dark); color: white; }
+
+        .collab-explain-box {
+            width: 100%;
+            background: #312e81;
+            color: #ffffff;
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            font-size: 1.08rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        /* שקף 7: חידון אינטראקטיבי */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #ffffff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 900;
+            color: #1e293b;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #ffffff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+            transform: translateY(-2px);
+        }
+
+        .quiz-opt-btn.correct {
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 900;
+        }
+
+        .quiz-opt-btn.wrong {
+            background: #ffe4e6;
+            border-color: #e11d48;
+            color: #881337;
+        }
+
+        .quiz-opt-btn.dimmed {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+        }
+
+        .quiz-feedback {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.05rem;
+            display: none;
+        }
+
+        .quiz-feedback.show {
+            display: block;
+            animation: slideIn 0.25s ease;
+        }
+
+        .quiz-feedback.good {
+            background: #dcfce7;
+            color: #14532d;
+            border: 2px solid #86efac;
+        }
+
+        .quiz-feedback.retry {
+            background: #fef3c7;
+            color: #78350f;
+            border: 2px solid #fcd34d;
+        }
+
+        .quiz-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #ffffff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(124, 58, 237, 0.3);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-primary:active { transform: translateY(2px); }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #fef3c7, #f3e8ff);
+            border: 4px solid #fcd34d;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-result.show {
+            display: flex;
+            animation: slideIn 0.35s ease;
+        }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 3px solid transparent;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .nav-btn-prev {
+            background: #ffffff;
+            color: #0c4a6e;
+            border-color: #bae6fd;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: #ffffff;
+            border-bottom: 4px solid #1e40af;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-btn:hover:not(:disabled) { transform: translateY(-2px); }
+        .nav-btn:active:not(:disabled) { transform: translateY(2px); }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        /* התאמה למובייל וטאבלט */
+        @media (max-width: 900px) {
+            .slide.active {
+                flex-direction: column;
+                padding: 22px 18px;
+            }
+            .slide-visual {
+                max-width: 100%;
+            }
+            .kbd-hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sphere-cards-grid,
+            .collab-grid,
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+            .nav-btn {
+                padding: 12px 18px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- סרגל עליון: כותרת, נקודות ניווט ופס התקדמות -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🌎</div>
+                <div>
+                    <h1>הספירות של כדור הארץ</h1>
+                    <p>ארבעת העולמות שלנו • מדעים ליסודי</p>
+                </div>
+            </div>
+
+            <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+
+            <div class="slide-counter">
+                שקף <span id="currentNum">1</span> מתוך <span id="totalNum">7</span>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <!-- תוכן השקפים -->
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: מבט כללי על 4 הספירות
+        ==================================== -->
+        <section class="slide active" data-title="מבט כללי">
+            <div class="slide-content">
+                <div class="badge badge-sky">🌍 שקף פתיחה • מבט כללי</div>
+                <h2>הספירות של כדור הארץ – ארבעת העולמות שלנו!</h2>
+                <p class="lead">
+                    בשיעור הקודם גילינו מה יש <strong>בתוך</strong> כדור הארץ.
+                    היום נגלה שכדור הארץ כולו מורכב מ־<strong>4 "עולמות" (ספירות)</strong> ענקיים שעובדים יחד ושומרים על החיים שלנו!
+                </p>
+
+                <div class="sphere-cards-grid">
+                    <button type="button" class="sphere-btn btn-atmo" onclick="goToSlide(1)">
+                        <div class="emoji">💨</div>
+                        <div>
+                            <strong>אטמוספירה</strong>
+                            <span>עולם האוויר</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sphere-btn btn-hydro" onclick="goToSlide(2)">
+                        <div class="emoji">💧</div>
+                        <div>
+                            <strong>הידרוספירה</strong>
+                            <span>עולם המים</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sphere-btn btn-geo" onclick="goToSlide(3)">
+                        <div class="emoji">⛰️</div>
+                        <div>
+                            <strong>גיאוספירה</strong>
+                            <span>עולם האדמה והסלעים</span>
+                        </div>
+                    </button>
+                    <button type="button" class="sphere-btn btn-bio" onclick="goToSlide(4)">
+                        <div class="emoji">🌿</div>
+                        <div>
+                            <strong>ביוספירה</strong>
+                            <span>עולם החיים</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <!-- איור SVG אינטראקטיבי של נוף ישראלי/טבעי עם כל 4 הספירות -->
+                <svg viewBox="0 0 500 380" role="img" aria-label="נוף אינטראקטיבי המציג את ארבע הספירות">
+                    <!-- אטמוספירה (שמיים, שמש, עננים) -->
+                    <g class="svg-hotspot" onclick="goToSlide(1)" onmouseenter="setHint('💨 אטמוספירה: עולם האוויר, השמיים והעננים! (לחצו למעבר)')" onmouseleave="resetHint()">
+                        <rect x="0" y="0" width="500" height="220" fill="#7dd3fc"/>
+                        <circle cx="420" cy="65" r="36" fill="#fde047"/>
+                        <g fill="#ffffff" opacity="0.95" class="float-cloud">
+                            <circle cx="90" cy="70" r="24"/><circle cx="118" cy="60" r="28"/><circle cx="148" cy="72" r="22"/>
+                            <circle cx="265" cy="56" r="20"/><circle cx="290" cy="48" r="24"/><circle cx="316" cy="58" r="18"/>
+                        </g>
+                        <rect x="14" y="14" width="110" height="30" rx="15" fill="#0369a1" opacity="0.85"/>
+                        <text x="69" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">אטמוספירה</text>
+                    </g>
+
+                    <!-- גיאוספירה (הרים, מדבר, אדמה וסלעים) -->
+                    <g class="svg-hotspot" onclick="goToSlide(3)" onmouseenter="setHint('⛰️ גיאוספירה: ההרים, החול, הסלעים והאדמה! (לחצו למעבר)')" onmouseleave="resetHint()">
+                        <polygon points="0,245 85,120 175,245" fill="#b45309"/>
+                        <polygon points="105,245 205,135 295,245" fill="#d97706"/>
+                        <polygon points="62,153 85,120 108,153" fill="#fef3c7"/>
+                        <path d="M0,240 L265,240 L280,380 L0,380 Z" fill="#a16207"/>
+                        <path d="M0,240 L265,240 L265,258 L0,258 Z" fill="#65a30d"/>
+                        <circle cx="70" cy="315" r="16" fill="#78716c"/>
+                        <circle cx="165" cy="330" r="22" fill="#57534e"/>
+                        <rect x="16" y="330" width="102" height="30" rx="15" fill="#92400e" opacity="0.9"/>
+                        <text x="67" y="350" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="800">גיאוספירה</text>
+                    </g>
+
+                    <!-- הידרוספירה (ים, נחל וגלים) -->
+                    <g class="svg-hotspot" onclick="goToSlide(2)" onmouseenter="setHint('💧 הידרוספירה: הים, הנחלים, האגמים והגלים! (לחצו למעבר)')" onmouseleave="resetHint()">
+                        <path d="M255,235 L500,235 L500,380 L240,380 Z" fill="#2563eb"/>
+                        <!-- נחל יורד מההר -->
+                        <path d="M200,195 Q235,215 265,255 L295,255 Q260,210 215,195 Z" fill="#38bdf8"/>
+                        <path d="M255,235 Q285,226 315,235 T375,235 T435,235 T500,235" fill="none" stroke="#dbeafe" stroke-width="5"/>
+                        <path d="M290,290 Q320,282 350,290 T410,290" fill="none" stroke="#93c5fd" stroke-width="4" stroke-linecap="round"/>
+                        <rect x="372" y="330" width="110" height="30" rx="15" fill="#1e3a8a" opacity="0.88"/>
+                        <text x="427" y="350" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="800">הידרוספירה</text>
+                    </g>
+
+                    <!-- ביוספירה (עצים, ציפור, דגים, פרחים) -->
+                    <g class="svg-hotspot" onclick="goToSlide(4)" onmouseenter="setHint('🌿 ביוספירה: כל היצורים החיים – עצים, חיות, דגים ואנחנו! (לחצו למעבר)')" onmouseleave="resetHint()">
+                        <!-- עץ גדול -->
+                        <rect x="115" y="212" width="16" height="44" fill="#78350f"/>
+                        <circle cx="123" cy="195" r="28" fill="#16a34a"/>
+                        <circle cx="102" cy="208" r="18" fill="#22c55e"/>
+                        <circle cx="144" cy="208" r="18" fill="#15803d"/>
+                        <!-- פרחים -->
+                        <circle cx="52" cy="242" r="6" fill="#ec4899"/>
+                        <circle cx="185" cy="244" r="6" fill="#facc15"/>
+                        <circle cx="212" cy="242" r="6" fill="#f97316"/>
+                        <!-- ציפור בשמיים -->
+                        <path d="M180,105 Q190,94 200,105 Q210,94 220,105" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M315,125 Q325,114 335,125 Q345,114 355,125" fill="none" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- דגים במים -->
+                        <g transform="translate(365, 295)">
+                            <ellipse cx="0" cy="0" rx="16" ry="9" fill="#fb923c"/>
+                            <polygon points="14,0 26,-9 26,9" fill="#f97316"/>
+                            <circle cx="-8" cy="-2" r="2.2" fill="#0f172a"/>
+                        </g>
+                        <g transform="translate(425, 268)">
+                            <ellipse cx="0" cy="0" rx="12" ry="7" fill="#facc15"/>
+                            <polygon points="10,0 20,-7 20,7" fill="#eab308"/>
+                            <circle cx="-6" cy="-1.5" r="1.8" fill="#0f172a"/>
+                        </g>
+                        <rect x="200" y="14" width="102" height="30" rx="15" fill="#15803d" opacity="0.9"/>
+                        <text x="251" y="34" text-anchor="middle" fill="#dcfce7" font-size="14" font-weight="800">ביוספירה</text>
+                    </g>
+                </svg>
+                <div class="hint-pill" id="overviewHint">
+                    💡 לחצו על כל אזור בציור או על הכפתורים כדי לקפוץ ישר אליו!
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: אטמוספירה - עולם האוויר
+        ==================================== -->
+        <section class="slide slide-atmo" data-title="אטמוספירה">
+            <div class="slide-content">
+                <div class="badge badge-sky">💨 ספירה 1 מתוך 4</div>
+                <h2>אטמוספירה – <span style="color:#0284c7;">עולם האוויר</span></h2>
+                <p class="lead">
+                    האטמוספירה היא <strong>שמיכת הגזים השקופה</strong> שעוטפת את כל כדור הארץ – ממש מהאדמה ועד החלל!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🫁</span>
+                        <span><strong>אוויר לנשימה:</strong> היא מכילה את החמצן שאנחנו, בעלי החיים והצמחים צריכים כדי לחיות.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🌤️</span>
+                        <span><strong>מזג האוויר:</strong> כל העננים, הרוחות, הגשם והשלג נוצרים בתוך האטמוספירה.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🛡️</span>
+                        <span><strong>שומרת עלינו:</strong> היא מגנה עלינו מקרני שמש חזקות מדי ושומרת על כדור הארץ שלא יהיה קר מדי בלילה.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 360" role="img" aria-label="איור אטמוספירה: שמיים, עננים, רוח ומטוס">
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284c7"/>
+                            <stop offset="55%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#e0f2fe"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="460" height="360" fill="url(#skyGrad)"/>
+                    <!-- שמש וקרניים -->
+                    <circle cx="385" cy="70" r="40" fill="#fde047"/>
+                    <circle cx="385" cy="70" r="52" fill="#fef08a" opacity="0.35"/>
+                    <!-- עננים -->
+                    <g fill="#ffffff" class="float-cloud">
+                        <circle cx="95" cy="110" r="30"/><circle cx="130" cy="98" r="36"/><circle cx="168" cy="112" r="28"/>
+                        <circle cx="290" cy="175" r="26"/><circle cx="320" cy="165" r="32"/><circle cx="352" cy="177" r="24"/>
+                    </g>
+                    <!-- קווי רוח -->
+                    <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85">
+                        <path d="M55,220 Q120,200 185,220 T260,210"/>
+                        <path d="M120,265 Q195,245 270,265 T350,255"/>
+                    </g>
+                    <!-- מטוס קטן -->
+                    <g transform="translate(215, 88) rotate(-5)">
+                        <ellipse cx="0" cy="0" rx="44" ry="12" fill="#f8fafc" stroke="#0369a1" stroke-width="2"/>
+                        <polygon points="-10,-4 12,-28 24,-4" fill="#ef4444"/>
+                        <polygon points="-10,4 12,26 24,4" fill="#ef4444"/>
+                        <polygon points="32,-4 44,-22 50,-4" fill="#0ea5e9"/>
+                        <circle cx="-24" cy="-2" r="3.5" fill="#38bdf8"/>
+                        <circle cx="-12" cy="-2" r="3.5" fill="#38bdf8"/>
+                    </g>
+                    <!-- ציפורים -->
+                    <path d="M75,180 Q85,170 95,180 Q105,170 115,180" fill="none" stroke="#0c4a6e" stroke-width="4" stroke-linecap="round"/>
+                    <!-- שכבת דשא קטנה למטה -->
+                    <path d="M0,320 Q115,300 230,320 T460,315 L460,360 L0,360 Z" fill="#22c55e"/>
+                    <text x="230" y="346" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="16">האוויר עוטף אותנו מכל הכיוונים!</text>
+                </svg>
+                <div class="caption-pill badge-sky">🌬️ אנחנו לא רואים את האוויר – אבל מרגישים אותו ברוח!</div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: הידרוספירה - עולם המים
+        ==================================== -->
+        <section class="slide slide-hydro" data-title="הידרוספירה">
+            <div class="slide-content">
+                <div class="badge badge-blue">💧 ספירה 2 מתוך 4</div>
+                <h2>הידרוספירה – <span style="color:#1d4ed8;">עולם המים</span></h2>
+                <p class="lead">
+                    ההידרוספירה כוללת את <strong>כל המים שיש בכדור הארץ</strong> – בכל מצב צבירה ובכל מקום!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🌊</span>
+                        <span><strong>מים מלוחים:</strong> רוב המים בעולם נמצאים באוקיינוסים ובימים (כמו הים התיכון וים סוף).</span>
+                    </li>
+                    <li>
+                        <span class="icon">🏞️</span>
+                        <span><strong>מים מתוקים:</strong> נמצאים בנחלים, באגמים (כמו הכנרת) ומתחת לאדמה – אותם אנחנו שותים!</span>
+                    </li>
+                    <li>
+                        <span class="icon">🧊</span>
+                        <span><strong>לא רק נוזל:</strong> גם <strong>קרחונים ושלג</strong> וגם טיפות המים שבתוך <strong>העננים</strong> הם חלק מההידרוספירה.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 360" role="img" aria-label="איור הידרוספירה: אוקיינוס, גשם, נהר וקרחון">
+                    <rect width="460" height="360" fill="#dbeafe"/>
+                    <!-- ענן גשם -->
+                    <g fill="#64748b">
+                        <circle cx="95" cy="65" r="28"/><circle cx="130" cy="55" r="34"/><circle cx="165" cy="68" r="26"/>
+                    </g>
+                    <!-- טיפות גשם -->
+                    <g fill="#2563eb">
+                        <ellipse cx="95" cy="118" rx="4" ry="9"/><ellipse cx="122" cy="134" rx="4" ry="9"/>
+                        <ellipse cx="148" cy="116" rx="4" ry="9"/><ellipse cx="110" cy="158" rx="4" ry="9"/>
+                        <ellipse cx="140" cy="154" rx="4" ry="9"/>
+                    </g>
+                    <!-- קרחון גדול -->
+                    <polygon points="270,225 320,95 365,125 405,78 445,225" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="3"/>
+                    <polygon points="320,95 345,225 270,225" fill="#bae6fd"/>
+                    <text x="355" y="185" text-anchor="middle" fill="#0369a1" font-weight="900" font-size="16">קרחון</text>
+                    <!-- גבעת נהר -->
+                    <polygon points="0,235 0,185 170,235" fill="#22c55e"/>
+                    <path d="M55,202 Q105,212 135,235 L168,235 Q125,205 68,200 Z" fill="#38bdf8"/>
+                    <!-- אוקיינוס וגלים -->
+                    <rect x="0" y="230" width="460" height="130" fill="#2563eb" class="bob-wave"/>
+                    <path d="M0,230 Q30,218 60,230 T120,230 T180,230 T240,230 T300,230 T360,230 T420,230 T460,230" fill="none" stroke="#dbeafe" stroke-width="6"/>
+                    <path d="M40,280 Q80,270 120,280 T200,280" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M250,305 Q290,295 330,305 T410,305" fill="none" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+                    <text x="230" y="342" text-anchor="middle" fill="#ffffff" font-weight="800" font-size="16">🌊 רוב פני כדור הארץ מכוסים במים!</text>
+                </svg>
+                <div class="caption-pill badge-blue">💧 "הידרו" = מים! לכן הידרוספירה היא עולם המים.</div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: גיאוספירה - עולם האדמה והסלעים
+        ==================================== -->
+        <section class="slide slide-geo" data-title="גיאוספירה">
+            <div class="slide-content">
+                <div class="badge badge-amber">⛰️ ספירה 3 מתוך 4</div>
+                <h2>גיאוספירה – <span style="color:#b45309;">עולם האדמה והסלעים</span></h2>
+                <p class="lead">
+                    זוכרים את <strong>שכבות כדור הארץ</strong> מהשיעור הקודם? הקרום, המעטפת והגלעין – כולם שייכים לגיאוספירה!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🏔️</span>
+                        <span><strong>הנוף המוצק:</strong> ההרים הגבוהים, העמקים, המדבר, החול בחוף הים ואפילו קרקעית הים.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🌋</span>
+                        <span><strong>עמוק בפנים:</strong> גם הסלעים המוצקים, הר הגעש והמאגמה שבתוך כדור הארץ הם חלק ממנה.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🏗️</span>
+                        <span><strong>הבסיס לכל:</strong> הגיאוספירה היא "הרצפה" של כדור הארץ שעליה אנחנו בונים בתים ושותלים עצים.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 360" role="img" aria-label="איור גיאוספירה: הרים, מדבר, סלעים והר געש">
+                    <rect width="460" height="360" fill="#fef3c7"/>
+                    <!-- עשן הר געש -->
+                    <g fill="#64748b" opacity="0.6">
+                        <circle cx="330" cy="52" r="22"/><circle cx="355" cy="40" r="26"/><circle cx="380" cy="50" r="20"/>
+                    </g>
+                    <!-- הרים -->
+                    <polygon points="-10,235 90,95 190,235" fill="#b45309"/>
+                    <polygon points="105,235 200,125 290,235" fill="#d97706"/>
+                    <polygon points="62,134 90,95 118,134" fill="#fde68a"/>
+                    <!-- הר געש -->
+                    <polygon points="240,235 315,105 355,105 430,235" fill="#78350f"/>
+                    <path d="M322,105 Q335,122 348,105 L356,160 L342,160 L338,135 L330,175 L318,175 Z" fill="#ef4444"/>
+                    <!-- חתך אדמה וסלעים (חיבור לשכבות כדור הארץ) -->
+                    <rect x="0" y="235" width="460" height="38" fill="#a16207"/>
+                    <rect x="0" y="273" width="460" height="42" fill="#78716c"/>
+                    <rect x="0" y="315" width="460" height="45" fill="#ea580c"/>
+                    <!-- סלעים -->
+                    <circle cx="75" cy="254" r="11" fill="#57534e"/>
+                    <circle cx="170" cy="294" r="14" fill="#44403c"/>
+                    <circle cx="310" cy="258" r="12" fill="#78716c"/>
+                    <text x="230" y="344" text-anchor="middle" fill="#ffedd5" font-weight="800" font-size="16">🌋 מהחול שבחוף ועד עומק כדור הארץ!</text>
+                </svg>
+                <div class="caption-pill badge-amber">🪨 "גיאו" = אדמה! לכן גיאוספירה היא עולם האדמה והסלעים.</div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: ביוספירה - עולם החיים
+        ==================================== -->
+        <section class="slide slide-bio" data-title="ביוספירה">
+            <div class="slide-content">
+                <div class="badge badge-green">🌿 ספירה 4 מתוך 4</div>
+                <h2>ביוספירה – <span style="color:#15803d;">עולם החיים</span></h2>
+                <p class="lead">
+                    הביוספירה היא <strong>כל היצורים החיים</strong> שנמצאים על פני כדור הארץ – גדול וקטן כאחד!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🌳</span>
+                        <span><strong>צמחים:</strong> עצים גבוהים, דשא, פרחים ושיחים – הם מכינים לנו אוויר נקי ומזון.</span>
+                    </li>
+                    <li>
+                        <span class="icon">🐾</span>
+                        <span><strong>בעלי חיים ואנחנו:</strong> חיות ביבשה, דגים בים, ציפורים בשמיים – וגם <strong>בני האדם</strong>!</span>
+                    </li>
+                    <li>
+                        <span class="icon">🏡</span>
+                        <span><strong>חיים בכל מקום:</strong> הביוספירה חיה בתוך האוויר, בתוך המים ועל פני האדמה.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 360" role="img" aria-label="איור ביוספירה: עצים, פרחים, ציפורים, דגים וארנב">
+                    <rect width="460" height="235" fill="#e0f2fe"/>
+                    <rect y="235" width="460" height="125" fill="#4ade80"/>
+                    <!-- בריכת מים קטנה -->
+                    <ellipse cx="350" cy="295" rx="88" ry="38" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/>
+                    <!-- דג בבריכה -->
+                    <g transform="translate(345, 295)">
+                        <ellipse cx="0" cy="0" rx="18" ry="10" fill="#fb923c"/>
+                        <polygon points="16,0 28,-10 28,10" fill="#f97316"/>
+                        <circle cx="-9" cy="-2" r="2.5" fill="#0f172a"/>
+                    </g>
+                    <!-- עץ גדול -->
+                    <rect x="78" y="180" width="22" height="72" fill="#78350f"/>
+                    <circle cx="89" cy="152" r="42" fill="#16a34a"/>
+                    <circle cx="58" cy="170" r="26" fill="#22c55e"/>
+                    <circle cx="120" cy="170" r="26" fill="#15803d"/>
+                    <!-- תפוחים על העץ -->
+                    <circle cx="72" cy="145" r="6" fill="#ef4444"/>
+                    <circle cx="105" cy="138" r="6" fill="#ef4444"/>
+                    <circle cx="92" cy="168" r="6" fill="#ef4444"/>
+                    <!-- פרחים -->
+                    <g>
+                        <rect x="165" y="255" width="4" height="24" fill="#15803d"/>
+                        <circle cx="167" cy="252" r="10" fill="#ec4899"/>
+                        <circle cx="167" cy="252" r="4" fill="#fde047"/>
+                    </g>
+                    <g>
+                        <rect x="200" y="262" width="4" height="22" fill="#15803d"/>
+                        <circle cx="202" cy="259" r="9" fill="#a855f7"/>
+                        <circle cx="202" cy="259" r="4" fill="#fde047"/>
+                    </g>
+                    <!-- פרפר -->
+                    <g transform="translate(230, 175)">
+                        <ellipse cx="-8" cy="-4" rx="9" ry="6" fill="#facc15"/>
+                        <ellipse cx="8" cy="-4" rx="9" ry="6" fill="#facc15"/>
+                        <ellipse cx="0" cy="0" rx="2.5" ry="9" fill="#1e293b"/>
+                    </g>
+                    <!-- ציפור -->
+                    <g transform="translate(335, 110)">
+                        <ellipse cx="0" cy="0" rx="18" ry="11" fill="#ef4444"/>
+                        <polygon points="-18,-2 -28,2 -18,5" fill="#f59e0b"/>
+                        <circle cx="-10" cy="-3" r="2.2" fill="#0f172a"/>
+                        <path d="M-2,-4 Q8,-20 18,-6" fill="#dc2626"/>
+                    </g>
+                    <!-- חילזון/חיה קטנה חמודה -->
+                    <g transform="translate(115, 295)">
+                        <ellipse cx="0" cy="6" rx="20" ry="8" fill="#fef3c7"/>
+                        <circle cx="-4" cy="-2" r="13" fill="#d97706"/>
+                        <circle cx="16" cy="2" r="5" fill="#fef3c7"/>
+                        <line x1="18" y1="-2" x2="21" y2="-10" stroke="#78350f" stroke-width="2"/>
+                        <line x1="14" y1="-2" x2="15" y2="-10" stroke="#78350f" stroke-width="2"/>
+                    </g>
+                    <text x="230" y="346" text-anchor="middle" fill="#14532d" font-weight="900" font-size="16">🌱 כל מה שחי, גדל ונושם!</text>
+                </svg>
+                <div class="caption-pill badge-green">🦋 "ביו" = חיים! גם אתם חלק מהביוספירה!</div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: איך הספירות עובדות יחד?
+        ==================================== -->
+        <section class="slide slide-collab column-layout" data-title="שיתוף פעולה">
+            <div style="text-align:center; max-width:820px;">
+                <div class="badge badge-indigo" style="margin:0 auto 10px;">🤝 חיבור בין הספירות</div>
+                <h2>איך 4 הספירות עובדות יחד?</h2>
+                <p class="lead">
+                    הספירות לא חיות לבד! לחצו על כל דוגמה כדי לראות אילו ספירות משתפות פעולה:
+                </p>
+            </div>
+
+            <div class="collab-grid">
+                <button type="button" class="collab-card" onclick="selectCollab(0, this)">
+                    <div class="collab-card-title">🌳 עץ גדל בגינה</div>
+                    <div class="collab-card-desc">העץ שותה מים מהאדמה ונושם אוויר כדי לגדול.</div>
+                </button>
+                <button type="button" class="collab-card" onclick="selectCollab(1, this)">
+                    <div class="collab-card-title">🌊 גלים חוצבים סלעים</div>
+                    <div class="collab-card-desc">מי הים פוגעים בחוף ומשנים את הצורה של הסלעים והחול.</div>
+                </button>
+                <button type="button" class="collab-card" onclick="selectCollab(2, this)">
+                    <div class="collab-card-title">🦅 ציפור דואה ברוח</div>
+                    <div class="collab-card-desc">הציפור משתמשת באוויר וברוח כדי לעוף בשמיים.</div>
+                </button>
+                <button type="button" class="collab-card" onclick="selectCollab(3, this)">
+                    <div class="collab-card-title">🌧️ גשם יורד על הרים</div>
+                    <div class="collab-card-desc">העננים מורידים גשם שיוצר נחלים שזורמים בין ההרים.</div>
+                </button>
+            </div>
+
+            <div class="sphere-tags-bar" aria-live="polite">
+                <div class="sphere-chip atmo" id="chip-atmo">💨 אטמוספירה</div>
+                <div class="sphere-chip hydro" id="chip-hydro">💧 הידרוספירה</div>
+                <div class="sphere-chip geo" id="chip-geo">⛰️ גיאוספירה</div>
+                <div class="sphere-chip bio" id="chip-bio">🌿 ביוספירה</div>
+            </div>
+
+            <div class="collab-explain-box" id="collabExplain">
+                👆 לחצו על אחת מארבע הדוגמאות למעלה כדי להדליק את הספירות שמשתתפות בה!
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 7: חידון אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 10px;">🏆 חידון סיכום</div>
+                <h2>בואו נבדוק מה למדנו!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion">טוען שאלה...</div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div class="quiz-actions">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#581c87;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:#1e293b;" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 התחל חידון מחדש</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- סרגל ניווט תחתון -->
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">
+                <span>➡️</span>
+                <span>הקודם</span>
+            </button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)">
+                <span id="nextBtnText">הבא</span>
+                <span>⬅️</span>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsContainer = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((slide, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = slide.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateSlideUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+
+            Array.from(dotsContainer.children).forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlideUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // תמיכה במקשי חצים במקלדת (מותאם ל-RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע (Touch Swipe)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchEndX - touchStartX;
+            if (Math.abs(diff) > 60) {
+                if (diff > 0) changeSlide(1); // החלקה ימינה ב-RTL = קדימה
+                else changeSlide(-1);
+            }
+        }, { passive: true });
+
+        // הודעות ריחוף בשקף הפתיחה
+        const defaultHint = '💡 לחצו על כל אזור בציור או על הכפתורים כדי לקפוץ ישר אליו!';
+        function setHint(text) {
+            const box = document.getElementById('overviewHint');
+            if (box) box.textContent = text;
+        }
+        function resetHint() {
+            const box = document.getElementById('overviewHint');
+            if (box) box.textContent = defaultHint;
+        }
+
+        // --- שקף 6: הדגשת ספירות משתפות פעולה ---
+        const collabData = [
+            {
+                chips: ['atmo', 'hydro', 'geo', 'bio'],
+                text: '🌟 כל 4 הספירות יחד! העץ (ביוספירה) שותה מים (הידרוספירה) מתוך האדמה (גיאוספירה) ונושם אוויר (אטמוספירה).'
+            },
+            {
+                chips: ['hydro', 'geo'],
+                text: '💧 + ⛰️ הידרוספירה וגיאוספירה! המים זורמים וחוצבים את הסלעים והחול שבחוף.'
+            },
+            {
+                chips: ['bio', 'atmo'],
+                text: '🌿 + 💨 ביוספירה ואטמוספירה! הציפור (יצור חי) נעזרת באוויר וברוח כדי לעוף.'
+            },
+            {
+                chips: ['atmo', 'hydro', 'geo'],
+                text: '💨 + 💧 + ⛰️ אטמוספירה, הידרוספירה וגיאוספירה! ענן מוריד גשם שזורם כנחל על ההרים.'
+            }
+        ];
+
+        function selectCollab(idx, cardEl) {
+            document.querySelectorAll('.collab-card').forEach(c => c.classList.remove('selected'));
+            cardEl.classList.add('selected');
+
+            ['atmo', 'hydro', 'geo', 'bio'].forEach(id => {
+                document.getElementById(`chip-${id}`).classList.remove('lit');
+            });
+
+            collabData[idx].chips.forEach(id => {
+                document.getElementById(`chip-${id}`).classList.add('lit');
+            });
+
+            document.getElementById('collabExplain').textContent = collabData[idx].text;
+        }
+
+        // --- שקף 7: חידון אינטראקטיבי ---
+        const quizData = [
+            {
+                q: 'לאיזו ספירה שייכים האוויר שאנחנו נושמים, העננים והרוח?',
+                options: ['אטמוספירה', 'הידרוספירה', 'גיאוספירה', 'ביוספירה'],
+                correct: 0,
+                exp: 'מצוין! האטמוספירה היא עולם האוויר והגזים שעוטף את כדור הארץ.'
+            },
+            {
+                q: 'לאיזו ספירה שייכים האוקיינוסים, הנחלים, הקרחונים והכנרת?',
+                options: ['אטמוספירה', 'הידרוספירה', 'גיאוספירה', 'ביוספירה'],
+                correct: 1,
+                exp: 'כל הכבוד! "הידרו" = מים, ולכן כל המים בעולם שייכים להידרוספירה.'
+            },
+            {
+                q: 'לאיזו ספירה שייכים ההרים, המדבר, החול ושכבות כדור הארץ?',
+                options: ['ביוספירה', 'אטמוספירה', 'גיאוספירה', 'הידרוספירה'],
+                correct: 2,
+                exp: 'נכון מאוד! הגיאוספירה היא עולם האדמה, הסלעים ועומק כדור הארץ.'
+            },
+            {
+                q: 'לאיזו ספירה שייכים עצים, פרחים, דגים, ציפורים – וגם בני אדם?',
+                options: ['הידרוספירה', 'גיאוספירה', 'אטמוספירה', 'ביוספירה'],
+                correct: 3,
+                exp: 'אלופים! "ביו" = חיים, ולכן כל היצורים החיים שייכים לביוספירה.'
+            },
+            {
+                q: 'כשילד שוחה בים ונושם אוויר, אילו ספירות משתפות פעולה?',
+                options: ['רק גיאוספירה', 'ביוספירה, הידרוספירה ואטמוספירה', 'רק אטמוספירה', 'אף ספירה'],
+                correct: 1,
+                exp: 'בול! הילד (ביוספירה) נמצא במים (הידרוספירה) ונושם אוויר (אטמוספירה).'
+            }
+        ];
+
+        let qIdx = 0;
+        let score = 0;
+        let answered = false;
+
+        function playTone(isGood) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = isGood ? 'triangle' : 'sine';
+                if (isGood) {
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
+                } else {
+                    osc.frequency.setValueAtTime(260, ctx.currentTime);
+                    osc.frequency.setValueAtTime(210, ctx.currentTime + 0.14);
+                }
+                gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.4);
+            } catch (e) {}
+        }
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'quiz-opt-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => handleAnswer(idx));
+                optsEl.appendChild(btn);
+            });
+
+            const fb = document.getElementById('quizFeedback');
+            fb.className = 'quiz-feedback';
+            fb.textContent = '';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+
+            btns.forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === item.correct) b.classList.add('correct');
+                else if (idx === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+
+            const nextBtnQ = document.getElementById('nextQuizBtn');
+            nextBtnQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextBtnQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                const res = document.getElementById('quizResult');
+                res.classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                const emoji = document.getElementById('resultEmoji');
+                const msg = document.getElementById('resultMessage');
+                if (score === quizData.length) {
+                    emoji.textContent = '🌟🏆🌟';
+                    msg.textContent = 'וואו! ציון מושלם! אתם מומחים לארבע הספירות של כדור הארץ!';
+                } else if (score >= 3) {
+                    emoji.textContent = '👏🌎';
+                    msg.textContent = 'עבודה נהדרת! זכרתם מצוין את ההבדל בין הספירות.';
+                } else {
+                    emoji.textContent = '💪🚀';
+                    msg.textContent = 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.';
+                }
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateSlideUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

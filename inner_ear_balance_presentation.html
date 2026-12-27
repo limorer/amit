@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>האוזן הפנימית ושיווי משקל – מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--sky);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0284c7, #7c3aed, #0d9488);
+        }
+
+        .slide-counter {
+            background: var(--sky-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #0284c7, #7c3aed, #0d9488, #f59e0b);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bae6fd;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-level { border-color: #99f6e4; }
+        .slide-dizzy { border-color: #fecdd3; }
+        .slide-team { border-color: #a7f3d0; }
+        .slide-facts { border-color: #fde68a; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-teal { background: var(--teal-light); color: #0f766e; }
+        .badge-rose { background: var(--rose-light); color: #be123c; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.28vw, 1.08rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי חלקים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #fff;
+        }
+
+        .ear-part {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+
+        .ear-part:hover {
+            filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.6)) brightness(1.08);
+        }
+
+        .ear-part.selected {
+            filter: drop-shadow(0 0 12px rgba(124, 58, 237, 0.9)) brightness(1.12);
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 115px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--teal); }
+        .ctrl-btn.active-teal {
+            background: var(--teal);
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-emerald {
+            background: var(--emerald);
+            border-color: #047857;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-rose {
+            background: var(--rose);
+            border-color: #9f1239;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            box-shadow: 0 6px 14px rgba(244, 63, 94, 0.28);
+        }
+
+        /* אנימציות */
+        .smooth-trans {
+            transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes spinFast {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning-body {
+            transform-origin: 135px 150px;
+            animation: spinFast 0.9s linear infinite;
+        }
+        .spinning-fluid {
+            transform-origin: 330px 150px;
+            animation: spinFast 0.9s linear infinite;
+        }
+        .spinning-fluid-slow {
+            transform-origin: 330px 150px;
+            animation: spinFast 2.2s linear infinite;
+        }
+
+        @keyframes wobbleFig {
+            0%, 100% { transform: rotate(-14deg); }
+            50% { transform: rotate(14deg); }
+        }
+        .wobble-active {
+            transform-origin: 220px 236px;
+            animation: wobbleFig 0.9s ease-in-out infinite;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--amber);
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.14);
+        }
+
+        .flip-card.open {
+            background: #fffbeb;
+            border-color: var(--amber);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.16rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #b45309;
+            background: var(--amber-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #fcd34d;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #f3e8ff);
+            border: 4px solid #7dd3fc;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bae6fd; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: #fff;
+            border-bottom: 4px solid #1e3a8a;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">👂</div>
+                <div>
+                    <h1>האוזן הפנימית ושיווי משקל</h1>
+                    <p>הפלס הסודי בראש • מצגת מדעים אינטראקטיבית</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> / <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: האוזן היא לא רק לשמיעה!
+        ==================================== -->
+        <section class="slide active" data-title="שלושת חלקי האוזן">
+            <div class="slide-content">
+                <div class="badge badge-sky">👂 שקף 1 • הכירו את האוזן</div>
+                <h2>האוזן היא לא רק לשמיעה!</h2>
+                <p class="lead">
+                    בנוסף לזה שהאוזניים עוזרות לנו לשמוע מוזיקה ודיבור, עמוק בפנים מסתתר <strong>איבר שיווי המשקל</strong> ששומר עלינו לא ליפול!
+                </p>
+                <div class="part-btns" id="earBtns">
+                    <button type="button" class="part-btn" onclick="selectEarPart('outer', this)">👂 אוזן חיצונית</button>
+                    <button type="button" class="part-btn" onclick="selectEarPart('middle', this)">🥁 אוזן תיכונה</button>
+                    <button type="button" class="part-btn" onclick="selectEarPart('inner', this)">🌀 אוזן פנימית (שיווי משקל!)</button>
+                </div>
+                <div class="hint-pill" id="earInfo" style="background:#0369a1;">
+                    👆 לחצו על כל חלק באיור (או על הכפתורים) כדי לגלות מה הוא עושה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="איור אינטראקטיבי של שלושת חלקי האוזן">
+                    <rect width="460" height="300" fill="#f0f9ff"/>
+
+                    <!-- אוזן חיצונית (אפרכסת ותעלה) -->
+                    <g id="ear-outer" class="ear-part" onclick="selectEarPart('outer')">
+                        <path d="M55,80 C25,80 25,210 72,210 C98,210 105,176 96,158 L175,158 L175,134 L96,134 C105,112 88,80 55,80 Z" fill="#fed7aa" stroke="#ea580c" stroke-width="5"/>
+                        <text x="86" y="246" text-anchor="middle" fill="#c2410c" font-size="14" font-weight="900">אוזן חיצונית</text>
+                    </g>
+
+                    <!-- אוזן תיכונה (עור התוף ועצמות שמע) -->
+                    <g id="ear-middle" class="ear-part" onclick="selectEarPart('middle')">
+                        <rect x="180" y="108" width="90" height="78" rx="18" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <!-- עור התוף -->
+                        <ellipse cx="182" cy="147" rx="6" ry="24" fill="#fb7185" stroke="#be123c" stroke-width="3"/>
+                        <!-- שלוש עצמות שמע זעירות -->
+                        <circle cx="212" cy="138" r="7" fill="#94a3b8"/>
+                        <circle cx="232" cy="148" r="7" fill="#94a3b8"/>
+                        <circle cx="252" cy="140" r="6" fill="#94a3b8"/>
+                        <text x="225" y="246" text-anchor="middle" fill="#b45309" font-size="14" font-weight="900">אוזן תיכונה</text>
+                    </g>
+
+                    <!-- אוזן פנימית (המבוך / התעלות הקשתיות ושבלול) -->
+                    <g id="ear-inner" class="ear-part" onclick="selectEarPart('inner')">
+                        <!-- שלוש תעלות קשתיות (שיווי משקל) -->
+                        <path d="M292,135 A34,34 0 1,1 344,114" fill="none" stroke="#7c3aed" stroke-width="11" stroke-linecap="round"/>
+                        <path d="M300,118 A28,28 0 1,1 356,128" fill="none" stroke="#0d9488" stroke-width="9" stroke-linecap="round"/>
+                        <path d="M308,142 A22,22 0 1,1 348,146" fill="none" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+                        <!-- שבלול השמיעה -->
+                        <circle cx="352" cy="176" r="24" fill="#e0e7ff" stroke="#4f46e5" stroke-width="6"/>
+                        <circle cx="352" cy="176" r="10" fill="none" stroke="#4f46e5" stroke-width="4"/>
+                        <text x="342" y="246" text-anchor="middle" fill="#6b21a8" font-size="14" font-weight="900">אוזן פנימית</text>
+                        <text x="342" y="266" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="800">(תעלות שיווי המשקל!)</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: איך פועל הפלס הסודי בראש?
+        ==================================== -->
+        <section class="slide slide-level" data-title="הפלס הסודי בראש">
+            <div class="slide-content">
+                <div class="badge badge-teal">⚖️ שקף 2 • התעלות הקשתיות</div>
+                <h2>איך פועל הפלס הסודי בראש?</h2>
+                <p class="lead">
+                    בתוך האוזן הפנימית יש <strong>3 תעלות קשתיות</strong> מלאות בנוזל ושערות זעירות. כשאנחנו מטים את הראש, הנוזל זז ומכופף את השערות – וכך המוח יודע בדיוק לאן הראש נוטה!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn" id="btnTiltRight" onclick="setHeadTilt('right')">↪️ הטה ימינה</button>
+                        <button type="button" class="ctrl-btn active-teal" id="btnTiltCenter" onclick="setHeadTilt('center')">🙂 ישר (מאוזן)</button>
+                        <button type="button" class="ctrl-btn" id="btnTiltLeft" onclick="setHeadTilt('left')">↩️ הטה שמאלה</button>
+                        <button type="button" class="ctrl-btn" id="btnTiltForward" onclick="setHeadTilt('forward')">⬇️ הטה קדימה</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="tiltInfo" style="background:#0f766e;">
+                    🙂 ראש ישר: הנוזל רגוע ומאוזן, השערות זקופות, והמוח יודע שאנחנו עומדים ישר!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 440 300" role="img" aria-label="סימולציה של נוזל ושערות בתעלות הקשתיות בהטיית ראש">
+                    <rect width="440" height="300" fill="#f0fdfa"/>
+
+                    <!-- ראש/תעלה קשתית שמסתובבת -->
+                    <g id="canalTiltGroup" class="smooth-trans" style="transform-origin: 220px 155px; transform: rotate(0deg);">
+                        <circle cx="220" cy="155" r="88" fill="#ccfbf1" stroke="#0d9488" stroke-width="14"/>
+                        <!-- הנוזל בתחתית התעלה -->
+                        <path id="fluidWave" d="M138,162 Q220,174 302,162 A82,82 0 0,1 138,162 Z" fill="#38bdf8" opacity="0.88"/>
+                        <!-- שערות חישה זעירות -->
+                        <g stroke="#7c3aed" stroke-width="6" stroke-linecap="round">
+                            <line id="hair1" class="smooth-trans" x1="185" y1="226" x2="185" y2="182"/>
+                            <line id="hair2" class="smooth-trans" x1="220" y1="232" x2="220" y2="184"/>
+                            <line id="hair3" class="smooth-trans" x1="255" y1="226" x2="255" y2="182"/>
+                        </g>
+                        <text x="220" y="102" text-anchor="middle" fill="#0f766e" font-size="15" font-weight="900">תעלה קשתית</text>
+                    </g>
+
+                    <text x="220" y="284" text-anchor="middle" fill="#115e59" font-size="14" font-weight="800">
+                        <tspan fill="#0284c7">כחול = נוזל</tspan> • <tspan fill="#7c3aed">סגול = שערות חישה ששולחות אות למוח</tspan>
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: למה יש סחרחורת אחרי סיבוב בקרוסלה?
+        ==================================== -->
+        <section class="slide slide-dizzy" data-title="סחרחורת וקרוסלה">
+            <div class="slide-content">
+                <div class="badge badge-rose">🎠 שקף 3 • תופעה מפתיעה</div>
+                <h2>למה יש סחרחורת אחרי סיבוב בקרוסלה?</h2>
+                <p class="lead">
+                    כשמסתובבים מהר, הנוזל בתוך התעלות הקשתיות מתחיל להסתובב איתנו. כשעוצרים פתאום – <strong>הגוף נעצר, אבל הנוזל ממשיך להסתובב</strong> עוד כמה שניות!
+                </p>
+                <ul class="info-list">
+                    <li><span class="icon">🌀</span><span>הנוזל שממשיך לזוז מכופף את השערות ושולח למוח הודעה <strong>מבלבלת</strong>: "אנחנו עדיין מסתובבים!".</span></li>
+                    <li><span class="icon">😵‍💫</span><span>בגלל שהעיניים רואות שעצרנו אבל האוזן אומרת שמסתובבים – אנחנו מרגישים <strong>סחרחורת</strong>!</span></li>
+                </ul>
+                <div class="toggle-row">
+                    <button type="button" class="btn-primary" onclick="startCarousel()">🎠 התחל סיבוב</button>
+                    <button type="button" class="btn-primary btn-rose" onclick="stopCarouselSudden()">🛑 עצור פתאום!</button>
+                </div>
+                <div class="hint-pill" id="dizzyStatus" style="background:#9f1239;">
+                    לחצו על "התחל סיבוב" ואז על "עצור פתאום" כדי לראות את הסחרחורת!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="אנימציית קרוסלה והנוזל שממשיך להסתובב">
+                    <rect width="460" height="280" fill="#fff1f2"/>
+
+                    <!-- צד שמאל: הגוף / קרוסלה -->
+                    <text x="135" y="42" text-anchor="middle" fill="#9f1239" font-size="16" font-weight="900">הגוף (קרוסלה)</text>
+                    <g id="bodySpinGroup">
+                        <circle cx="135" cy="150" r="64" fill="#ffe4e6" stroke="#e11d48" stroke-width="6" stroke-dasharray="22 10"/>
+                        <text x="135" y="162" text-anchor="middle" font-size="44">🎠</text>
+                    </g>
+                    <text id="bodyStateText" x="135" y="248" text-anchor="middle" fill="#881337" font-size="14" font-weight="900">עומד במקום</text>
+
+                    <!-- צד ימין: הנוזל בתוך האוזן הפנימית -->
+                    <text x="330" y="42" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="900">הנוזל בתוך התעלות</text>
+                    <g id="fluidSpinGroup">
+                        <circle cx="330" cy="150" r="64" fill="#e0f2fe" stroke="#0284c7" stroke-width="10" stroke-dasharray="28 12"/>
+                        <circle cx="330" cy="96" r="10" fill="#0284c7"/>
+                        <circle cx="330" cy="204" r="10" fill="#38bdf8"/>
+                    </g>
+                    <text id="fluidStateText" x="330" y="248" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="900">רגוע</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: העיניים והאוזן – צוות שיווי המשקל
+        ==================================== -->
+        <section class="slide slide-team" data-title="צוות שיווי המשקל">
+            <div class="slide-content">
+                <div class="badge badge-emerald">🤝 שקף 4 • עבודת צוות</div>
+                <h2>העיניים והאוזן – צוות שיווי המשקל</h2>
+                <p class="lead">
+                    המוח לא מסתמך רק על האוזן הפנימית! כדי לשמור עלינו יציבים, הוא משלב מידע מ־<strong>3 שותפים</strong>: העיניים, השרירים והמפרקים, והאוזן הפנימית.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-emerald" id="btnEyesOpen" onclick="setEyesMode('open')">👀 עיניים פתוחות</button>
+                        <button type="button" class="ctrl-btn" id="btnEyesClosed" onclick="setEyesMode('closed')">🙈 עיניים עצומות</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="eyesInfo" style="background:#047857;">
+                    👀 עמידה על רגל אחת עם עיניים פתוחות: קל ויציב! העיניים, השרירים והאוזן עובדים יחד!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 440 300" role="img" aria-label="השוואת עמידה על רגל אחת עם עיניים פתוחות לעומת עצומות">
+                    <rect id="teamBg" width="440" height="300" fill="#ecfdf5"/>
+
+                    <!-- רצפה -->
+                    <line x1="70" y1="242" x2="370" y2="242" stroke="#059669" stroke-width="6" stroke-linecap="round"/>
+
+                    <!-- דמות עומדת על רגל אחת -->
+                    <g id="balanceFig">
+                        <circle cx="220" cy="84" r="28" fill="#fed7aa" stroke="#ea580c" stroke-width="4"/>
+                        <text id="figFace" x="220" y="92" text-anchor="middle" font-size="22">👀</text>
+                        <!-- גוף -->
+                        <line x1="220" y1="112" x2="220" y2="178" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+                        <!-- ידיים פתוחות לשיווי משקל -->
+                        <line x1="158" y1="138" x2="282" y2="138" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/>
+                        <!-- רגל עומדת -->
+                        <line x1="220" y1="178" x2="220" y2="238" stroke="#0f172a" stroke-width="10" stroke-linecap="round"/>
+                        <!-- רגל מורמת -->
+                        <path d="M220,178 L262,196 L246,220" fill="none" stroke="#0f172a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+
+                    <text id="teamCaption" x="220" y="278" text-anchor="middle" fill="#047857" font-size="15" font-weight="900">
+                        יציבות מעולה: כל 3 השותפים מדווחים למוח!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עובדות מפתיעות על שיווי משקל
+        ==================================== -->
+        <section class="slide slide-facts column-layout" data-title="עובדות מפתיעות">
+            <div style="text-align:center;">
+                <div class="badge badge-amber" style="margin:0 auto 8px;">✨ שקף 5 • עובדות מדהימות</div>
+                <h2>עובדות מפתיעות על שיווי משקל</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את התשובה!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🐈</div>
+                    <h3>למה חתולים נוחתים על הרגליים?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        לחתולים יש מערכת שיווי משקל מהירה במיוחד באוזן הפנימית, שגורמת להם <strong>לסובב את הראש והגוף באוויר</strong> ולנחות על כפות הרגליים!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🚗</div>
+                    <h3>למה מרגישים בחילה בנסיעה?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כשקוראים ספר ברכב, העיניים אומרות "אנחנו יושבים בשקט", אבל האוזן הפנימית מרגישה את הנסיעה – וה<strong>בלבול הזה</strong> גורם לבחילה!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🩰</div>
+                    <h3>הטריק של רקדני הבלט</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כדי לא לקבל סחרחורת בסיבובים, רקדני בלט <strong>מסתכלים על נקודה קבועה</strong> ומסובבים את הראש במהירות כדי לחזור אליה!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">⛵</div>
+                    <h3>מה זה מחלת ים?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        מחלת ים קורית על ספינה כשהגלים מטלטלים את האוזן הפנימית, אבל העיניים רואות את הקיר של החדר ולא מרגישות תנועה – והן פשוט <strong>"לא מסכימות"</strong>!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי שיווי המשקל!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#0369a1;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 נסו שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // ניווט במקלדת (מותאם ל-RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים עדינים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.2, type = 'triangle', vol = 0.1) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.14);
+                setTimeout(() => playFreq(659.25, 0.14), 85);
+                setTimeout(() => playFreq(783.99, 0.26), 170);
+            } else {
+                playFreq(240, 0.16, 'sine');
+                setTimeout(() => playFreq(190, 0.24, 'sine'), 120);
+            }
+        }
+
+        // --- שקף 1: חלקי האוזן ---
+        const earData = {
+            outer: { text: '👂 אוזן חיצונית: האפרכסת והתעלה אוספות את גלי הקול ומכוונות אותם פנימה!', color: '#c2410c' },
+            middle: { text: '🥁 אוזן תיכונה: עור התוף ושלוש עצמות קטנטנות שרוטטות ומגבירות את הצליל!', color: '#b45309' },
+            inner: { text: '🌀 אוזן פנימית (המבוך והתעלות הקשתיות): כאן נמצא גם השבלול לשמיעה וגם איבר שיווי המשקל הסודי!', color: '#6b21a8' }
+        };
+
+        function selectEarPart(part, btnEl) {
+            const info = earData[part];
+            const box = document.getElementById('earInfo');
+            box.textContent = info.text;
+            box.style.background = info.color;
+
+            document.querySelectorAll('.ear-part').forEach(el => el.classList.remove('selected'));
+            const svgPart = document.getElementById('ear-' + part);
+            if (svgPart) svgPart.classList.add('selected');
+
+            document.querySelectorAll('#earBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(part === 'inner' ? 660 : 500, 0.12);
+        }
+
+        // --- שקף 2: סימולציית הטיית ראש ---
+        function setHeadTilt(dir) {
+            ['btnTiltRight', 'btnTiltCenter', 'btnTiltLeft', 'btnTiltForward'].forEach(id => {
+                document.getElementById(id).className = 'ctrl-btn';
+            });
+            const grp = document.getElementById('canalTiltGroup');
+            const h1 = document.getElementById('hair1');
+            const h2 = document.getElementById('hair2');
+            const h3 = document.getElementById('hair3');
+            const info = document.getElementById('tiltInfo');
+
+            if (dir === 'right') {
+                document.getElementById('btnTiltRight').classList.add('active-teal');
+                grp.style.transform = 'rotate(24deg)';
+                h1.setAttribute('x2', '165'); h2.setAttribute('x2', '200'); h3.setAttribute('x2', '235');
+                info.textContent = '↪️ הטיה ימינה: הנוזל זז שמאלה, מכופף את השערות ושולח למוח הודעה שהראש נטה ימינה!';
+                playFreq(580, 0.12);
+            } else if (dir === 'left') {
+                document.getElementById('btnTiltLeft').classList.add('active-teal');
+                grp.style.transform = 'rotate(-24deg)';
+                h1.setAttribute('x2', '205'); h2.setAttribute('x2', '240'); h3.setAttribute('x2', '275');
+                info.textContent = '↩️ הטיה שמאלה: הנוזל זז ימינה, מכופף את השערות ומעדכן את המוח על ההטיה!';
+                playFreq(480, 0.12);
+            } else if (dir === 'forward') {
+                document.getElementById('btnTiltForward').classList.add('active-teal');
+                grp.style.transform = 'rotate(38deg)';
+                h1.setAttribute('x2', '155'); h2.setAttribute('x2', '190'); h3.setAttribute('x2', '225');
+                info.textContent = '⬇️ הטיה קדימה: התעלה הקדמית מרגישה את התנועה ומכופפת את השערות בחדות!';
+                playFreq(400, 0.12);
+            } else {
+                document.getElementById('btnTiltCenter').classList.add('active-teal');
+                grp.style.transform = 'rotate(0deg)';
+                h1.setAttribute('x2', '185'); h2.setAttribute('x2', '220'); h3.setAttribute('x2', '255');
+                info.textContent = '🙂 ראש ישר: הנוזל רגוע ומאוזן, השערות זקופות, והמוח יודע שאנחנו עומדים ישר!';
+                playFreq(520, 0.12);
+            }
+        }
+
+        // --- שקף 3: אנימציית קרוסלה וסחרחורת ---
+        let dizzyTimeout = null;
+        function startCarousel() {
+            clearTimeout(dizzyTimeout);
+            document.getElementById('bodySpinGroup').className = 'spinning-body';
+            document.getElementById('fluidSpinGroup').className = 'spinning-fluid';
+            document.getElementById('bodyStateText').textContent = 'מסתובב מהר! 🌀';
+            document.getElementById('fluidStateText').textContent = 'מסתובב יחד עם הגוף!';
+            document.getElementById('dizzyStatus').textContent = '🎠 גם הגוף וגם הנוזל בתוך האוזן מסתובבים עכשיו באותה מהירות!';
+            playFreq(620, 0.15);
+        }
+
+        function stopCarouselSudden() {
+            clearTimeout(dizzyTimeout);
+            document.getElementById('bodySpinGroup').className = '';
+            document.getElementById('fluidSpinGroup').className = 'spinning-fluid-slow';
+            document.getElementById('bodyStateText').textContent = 'עצר פתאום! 🛑';
+            document.getElementById('fluidStateText').textContent = 'עדיין מסתובב!! 😵‍💫';
+            document.getElementById('dizzyStatus').textContent = '😵‍💫 הנה הסחרחורת! הגוף עצר, אבל הנוזל ממשיך להסתובב ומבלבל את המוח!';
+            playFreq(320, 0.22);
+
+            dizzyTimeout = setTimeout(() => {
+                document.getElementById('fluidSpinGroup').className = '';
+                document.getElementById('fluidStateText').textContent = 'נרגע וחזר לאיזון ✅';
+                document.getElementById('dizzyStatus').textContent = '✅ הנוזל נרגע – והסחרחורת חלפה!';
+                playTone(true);
+            }, 3500);
+        }
+
+        // --- שקף 4: עיניים פתוחות לעומת עצומות ---
+        function setEyesMode(mode) {
+            const btnOpen = document.getElementById('btnEyesOpen');
+            const btnClosed = document.getElementById('btnEyesClosed');
+            const fig = document.getElementById('balanceFig');
+            const face = document.getElementById('figFace');
+            const bg = document.getElementById('teamBg');
+            const info = document.getElementById('eyesInfo');
+            const cap = document.getElementById('teamCaption');
+
+            btnOpen.className = 'ctrl-btn';
+            btnClosed.className = 'ctrl-btn';
+
+            if (mode === 'open') {
+                btnOpen.classList.add('active-emerald');
+                fig.className = '';
+                face.textContent = '👀';
+                bg.setAttribute('fill', '#ecfdf5');
+                info.style.background = '#047857';
+                info.textContent = '👀 עמידה על רגל אחת עם עיניים פתוחות: קל ויציב! העיניים, השרירים והאוזן עובדים יחד!';
+                cap.textContent = 'יציבות מעולה: כל 3 השותפים מדווחים למוח!';
+                playFreq(560, 0.12);
+            } else {
+                btnClosed.classList.add('active-rose');
+                fig.className = 'wobble-active';
+                face.textContent = '🙈';
+                bg.setAttribute('fill', '#fff1f2');
+                info.style.background = '#be123c';
+                info.textContent = '🙈 עיניים עצומות: הרבה יותר קשה! בלי העזרה של העיניים, האוזן והשרירים צריכים להתאמץ לבד!';
+                cap.textContent = 'קצת מתנדנדים – חסר מידע מהעיניים!';
+                playFreq(360, 0.15);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(500, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איפה בגוף נמצא איבר שיווי המשקל (התעלות הקשתיות)?',
+                options: ['באוזן הפנימית', 'בכף הרגל', 'בשיניים', 'בגבות'],
+                correct: 0,
+                exp: 'מצוין! בתוך האוזן הפנימית נמצאות 3 תעלות קשתיות מלאות בנוזל.'
+            },
+            {
+                q: 'מה זז בתוך התעלות הקשתיות כשאנחנו מטים את הראש?',
+                options: ['נוזל ושערות זעירות', 'אוויר חם', 'עצמות קטנות', 'מים קפואים'],
+                correct: 0,
+                exp: 'כל הכבוד! תזוזת הנוזל מכופפת את השערות ושולחת אות למוח.'
+            },
+            {
+                q: 'למה מרגישים סחרחורת מיד אחרי שעוצרים סיבוב מהיר בקרוסלה?',
+                options: ['הנוזל בתעלות ממשיך להסתובב ומבלבל את המוח', 'האוזניים נסגרות', 'הרגליים קצרות יותר', 'העיניים נרדמות'],
+                correct: 0,
+                exp: 'נכון מאוד! הגוף נעצר, אבל הנוזל ממשיך לנוע עוד כמה שניות.'
+            },
+            {
+                q: 'למה קשה יותר לעמוד על רגל אחת כשהעיניים עצומות?',
+                options: ['כי למוח חסר המידע מהעיניים', 'כי הרגל מתעייפת מיד', 'כי האוזן הפנימית מפסיקה לעבוד', 'בגלל החושך בלבד'],
+                correct: 0,
+                exp: 'אלופים! המוח משלב מידע מהעיניים, מהשרירים ומהאוזן הפנימית.'
+            },
+            {
+                q: 'איזה טריק עוזר לרקדני בלט לא לקבל סחרחורת בזמן סיבוב?',
+                options: ['הסתכלות על נקודה קבועה', 'עצימת עיניים', 'קפיצה במקום', 'עצירת הנשימה'],
+                correct: 0,
+                exp: 'בול! הסתכלות על נקודה קבועה עוזרת למוח לשמור על שיווי משקל.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏👂' : '💪⚖️');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי שיווי המשקל!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין באוזן הפנימית ובשיווי המשקל.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

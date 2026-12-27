@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מצבי צבירה ושינויים בחומר | מדעים ליסודי</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #fff7ed 50%, #f0fdfa 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --ice: #06b6d4;
+            --ice-light: #cffafe;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --choco: #78350f;
+            --choco-mid: #92400e;
+            --choco-light: #fef3c7;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Arial Hebrew", "Varela Round", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* כיבוד הפחתת תנועה */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה (Header) */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--sky);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #06b6d4, #0284c7, #ea580c);
+        }
+
+        .slide-counter {
+            background: var(--sky-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #06b6d4, #0284c7, #ea580c, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bae6fd;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-heat { border-color: #fed7aa; }
+        .slide-rev { border-color: #fde68a; }
+        .slide-irrev { border-color: #fecdd3; }
+        .slide-sort { border-color: #a7f3d0; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-orange { background: var(--orange-light); color: #c2410c; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-rose { background: var(--rose-light); color: #be123c; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.4vw, 1.16rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי בחירה */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #fff;
+        }
+
+        .state-card-detail {
+            background: #f0f9ff;
+            border: 2.5px solid #7dd3fc;
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 1rem;
+        }
+
+        .state-card-detail strong {
+            color: #0369a1;
+            font-size: 1.12rem;
+        }
+
+        .clickable-state {
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+
+        .clickable-state:hover {
+            filter: drop-shadow(0 0 10px rgba(2, 132, 199, 0.55));
+        }
+
+        .clickable-state.selected {
+            filter: drop-shadow(0 0 14px rgba(234, 88, 12, 0.85));
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 11px 14px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--sky); }
+        .ctrl-btn.active-ice { background: var(--ice); border-color: #0891b2; color: #fff; }
+        .ctrl-btn.active-sky { background: var(--sky); border-color: #0369a1; color: #fff; }
+        .ctrl-btn.active-orange { background: var(--orange); border-color: #c2410c; color: #fff; }
+        .ctrl-btn.active-choco { background: var(--choco); border-color: #451a03; color: #fff; }
+        .ctrl-btn.active-rose { background: var(--rose); border-color: #9f1239; color: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-rose {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            box-shadow: 0 6px 14px rgba(225, 29, 72, 0.28);
+        }
+
+        /* סליידר טמפרטורה */
+        .temp-slider {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            accent-color: #ea580c;
+            cursor: pointer;
+        }
+
+        .process-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .process-tag {
+            background: #fff7ed;
+            border: 2px solid #fdba74;
+            color: #9a3412;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 800;
+        }
+
+        /* אנימציית ניעור שובבה לניסיון להחזיר עוגה לבלילה */
+        @keyframes playfulShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            20% { transform: translateX(-10px) rotate(-3deg); }
+            40% { transform: translateX(10px) rotate(3deg); }
+            60% { transform: translateX(-8px) rotate(-2deg); }
+            80% { transform: translateX(8px) rotate(2deg); }
+        }
+        .shake-now {
+            animation: playfulShake 0.55s ease;
+            transform-origin: center;
+        }
+
+        /* שקף 5: אתגר מיון הפיך / בלתי הפיך */
+        .sort-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+
+        .sort-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .sort-card.done-good { background: #ecfdf5; border-color: #10b981; }
+        .sort-card.done-bad { background: #fff1f2; border-color: #f43f5e; }
+
+        .sort-card-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .sort-card-head span { font-size: 2rem; }
+
+        .sort-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sort-btn {
+            flex: 1;
+            padding: 9px 10px;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+            background: #fff;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--navy);
+            transition: all 0.15s ease;
+        }
+
+        .sort-btn:hover:not(:disabled) { background: #f1f5f9; border-color: var(--navy); }
+        .sort-btn:disabled { cursor: default; opacity: 0.65; }
+        .sort-btn.picked-rev { background: #0284c7; border-color: #0369a1; color: #fff; opacity: 1; }
+        .sort-btn.picked-irrev { background: #e11d48; border-color: #9f1239; color: #fff; opacity: 1; }
+
+        .sort-feedback {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--slate);
+            display: none;
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 8px;
+        }
+        .sort-feedback.show { display: block; animation: slideIn 0.25s ease; }
+
+        /* שקף 6: חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.18rem, 2vw, 1.44rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #fef3c7);
+            border: 4px solid #7dd3fc;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.15); }
+        }
+        .star-pop {
+            animation: floatStar 1.8s ease-in-out infinite;
+        }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bae6fd; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0284c7, #06b6d4);
+            color: #fff;
+            border-bottom: 4px solid #075985;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.78);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה בכל השקפים -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🧊</div>
+                <div>
+                    <div class="brand-series">מדעים ליסודי</div>
+                    <h1>מצבי צבירה ושינויים בחומר</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: שלושת מצבי הצבירה (מבט כללי)
+        ==================================== -->
+        <section class="slide active" data-title="שלושת מצבי הצבירה">
+            <div class="slide-content">
+                <div class="badge badge-sky">🧊 שקף 1 • מבט כללי</div>
+                <h2>שלושת מצבי הצבירה</h2>
+                <p class="lead">
+                    כל החומרים סביבנו בנויים מ<strong>חלקיקים זעירים</strong>. הצורה שבה החלקיקים מסתדרים קובעת אם החומר הוא <strong>מוצק</strong>, <strong>נוזל</strong> או <strong>גז</strong>!
+                </p>
+
+                <div class="part-btns" id="stateBtns">
+                    <button type="button" class="part-btn active" onclick="selectState('solid', this)">🧊 מוצק (קרח)</button>
+                    <button type="button" class="part-btn" onclick="selectState('liquid', this)">💧 נוזל (מים)</button>
+                    <button type="button" class="part-btn" onclick="selectState('gas', this)">💨 גז (אדים)</button>
+                </div>
+
+                <div class="state-card-detail" id="stateDetailCard">
+                    <strong id="stateTitle">🧊 מוצק – קוביית קרח</strong>
+                    <span id="stateShape"><strong>צורה ונפח:</strong> צורה קבועה ונפח קבוע (לא זורם!).</span>
+                    <span id="stateParticles"><strong>החלקיקים:</strong> צמודים מאוד ומסודרים בשורות – רק רועדים קלות במקום.</span>
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 320" role="img" aria-label="איור אינטראקטיבי של מוצק נוזל וגז">
+                    <rect width="460" height="320" fill="#f0f9ff"/>
+
+                    <!-- מוצק: קוביית קרח -->
+                    <g id="svg-solid" class="clickable-state selected" onclick="selectState('solid')">
+                        <rect x="26" y="34" width="124" height="124" rx="22" fill="#cffafe" stroke="#06b6d4" stroke-width="5"/>
+                        <rect x="52" y="60" width="72" height="72" rx="14" fill="#67e8f9" stroke="#0891b2" stroke-width="4"/>
+                        <line x1="64" y1="74" x2="86" y2="74" stroke="#ecfeff" stroke-width="5" stroke-linecap="round"/>
+                        <text x="88" y="182" text-anchor="middle" fill="#0e7490" font-size="16" font-weight="900">מוצק (קרח)</text>
+                    </g>
+
+                    <!-- נוזל: כוס מים -->
+                    <g id="svg-liquid" class="clickable-state" onclick="selectState('liquid')">
+                        <rect x="168" y="34" width="124" height="124" rx="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="5"/>
+                        <path d="M198,64 L208,136 Q230,144 252,136 L262,64 Z" fill="#ffffff" stroke="#0369a1" stroke-width="4"/>
+                        <path d="M204,96 Q230,88 256,96 L251,134 Q230,141 209,134 Z" fill="#38bdf8"/>
+                        <text x="230" y="182" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="900">נוזל (מים)</text>
+                    </g>
+
+                    <!-- גז: אדי קיטור -->
+                    <g id="svg-gas" class="clickable-state" onclick="selectState('gas')">
+                        <rect x="310" y="34" width="124" height="124" rx="22" fill="#ffedd5" stroke="#ea580c" stroke-width="5"/>
+                        <path d="M350,130 Q338,108 354,90 T350,58" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M374,132 Q362,106 378,88 T374,56" fill="none" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M398,130 Q386,108 402,90 T398,58" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+                        <text x="372" y="182" text-anchor="middle" fill="#c2410c" font-size="16" font-weight="900">גז (אדים)</text>
+                    </g>
+
+                    <!-- זכוכית מגדלת / תצוגת חלקיקים חיה -->
+                    <rect x="66" y="204" width="328" height="96" rx="20" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+                    <text x="230" y="226" text-anchor="middle" fill="#334155" font-size="13" font-weight="800" id="zoomLabel">🔍 בהגדלה: חלקיקי המוצק צפופים ומסודרים</text>
+                    <g id="zoomParticlesLayer"></g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: מה קורה לחלקיקים כשמחממים או מקררים?
+        ==================================== -->
+        <section class="slide slide-heat" data-title="חימום וקירור">
+            <div class="slide-content">
+                <div class="badge badge-orange">🌡️ שקף 2 • חלקיקים בתנועה</div>
+                <h2>מה קורה כשמחממים או מקררים?</h2>
+                <p class="lead">
+                    <strong>חום</strong> נותן לחלקיקים אנרגיה והם זזים מהר יותר! כשמקררים, הם מאטים ומתקרבים זה לזה.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-ice" id="btnTempCold" onclick="setTempPreset(-5)">🧊 קר מאוד: 0°C-</button>
+                        <button type="button" class="ctrl-btn" id="btnTempRoom" onclick="setTempPreset(25)">💧 חדר: 25°C</button>
+                        <button type="button" class="ctrl-btn" id="btnTempBoil" onclick="setTempPreset(100)">💨 רותח: 100°C</button>
+                    </div>
+                    <input type="range" id="tempSlider" class="temp-slider" min="-10" max="110" value="-5" oninput="updateTempSimulation(this.value)">
+                </div>
+
+                <div class="process-tags">
+                    <span class="process-tag">התכה: מוצק ⬅️ נוזל</span>
+                    <span class="process-tag">אידוי: נוזל ⬅️ גז</span>
+                    <span class="process-tag">הקפאה: נוזל ⬅️ מוצק</span>
+                    <span class="process-tag">עיבוי: גז ⬅️ נוזל</span>
+                </div>
+
+                <div class="hint-pill" id="tempStatusPill" style="background:#0891b2;">
+                    🧊 מתחת ל־0°C: המים קופאים (הקפאה)! החלקיקים נעולים במקומם ורועדים קלות.
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 440 310" role="img" aria-label="כוס מעבדה מונפשת המציגה חלקיקים לפי הטמפרטורה">
+                    <rect id="heatBg" width="440" height="310" fill="#ecfeff"/>
+
+                    <!-- מדחום בצד שמאל -->
+                    <rect x="42" y="42" width="24" height="196" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+                    <rect id="thermoBar" x="46" y="198" width="16" height="38" rx="8" fill="#06b6d4"/>
+                    <circle id="thermoBulb" cx="54" cy="246" r="20" fill="#06b6d4" stroke="#475569" stroke-width="3"/>
+                    <text id="thermoText" x="54" y="290" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="900">-5°C</text>
+
+                    <!-- כוס מעבדה -->
+                    <path d="M118,62 L134,250 Q250,264 366,250 L382,62" fill="rgba(255,255,255,0.85)" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- רקע מים/קרח -->
+                    <rect id="beakerFill" x="134" y="148" width="232" height="104" rx="14" fill="#a5f3fc" opacity="0.65"/>
+
+                    <!-- שכבת חלקיקים מונפשים ב-JS -->
+                    <g id="beakerParticles"></g>
+
+                    <!-- תווית מצב נוכחי -->
+                    <text id="beakerStateLabel" x="250" y="38" text-anchor="middle" fill="#0e7490" font-size="18" font-weight="900">מצב מוצק (קרח)</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: שינוי הפיך: אפשר לחזור אחורה!
+        ==================================== -->
+        <section class="slide slide-rev" data-title="שינוי הפיך">
+            <div class="slide-content">
+                <div class="badge badge-amber">↩️ שקף 3 • אפשר לחזור אחורה!</div>
+                <h2>שינוי הפיך: חוזרים להתחלה</h2>
+                <p class="lead">
+                    ב<strong>שינוי הפיך</strong> החומר משנה צורה או מצב צבירה, אבל <strong>לא נוצר חומר חדש!</strong> אם נקרר בחזרה – נקבל את אותו חומר בדיוק.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-choco" id="btnRevHeat" onclick="setRevMode('heat')">🔥 מחממים (נמס)</button>
+                        <button type="button" class="ctrl-btn" id="btnRevCool" onclick="setRevMode('cool')">❄️ מקררים (חוזר להיות מוצק)</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="revStatusPill" style="background:#78350f;">
+                    🍫 כשמחממים שוקולד הוא נמס והופך לנוזל סמיך – אבל זה עדיין אותו שוקולד טעים!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="הדגמת המסת שוקולד וקירור חזרה למוצק">
+                    <rect id="revBg" width="460" height="300" fill="#fffbeb"/>
+
+                    <!-- קערת שוקולד -->
+                    <g id="chocoArea">
+                        <path d="M90,152 Q230,262 370,152 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="5"/>
+                        <!-- שוקולד נוזלי (מצב חם) -->
+                        <g id="chocoLiquid">
+                            <ellipse cx="230" cy="152" rx="134" ry="26" fill="#78350f"/>
+                            <ellipse cx="205" cy="148" rx="44" ry="8" fill="#a16207" opacity="0.5"/>
+                            <text x="230" y="96" text-anchor="middle" font-size="38">🔥🔥</text>
+                        </g>
+                        <!-- קוביות שוקולד מוצקות (מצב קר) -->
+                        <g id="chocoSolid" opacity="0">
+                            <rect x="136" y="102" width="60" height="48" rx="8" fill="#78350f" stroke="#451a03" stroke-width="4"/>
+                            <rect x="200" y="94" width="60" height="54" rx="8" fill="#92400e" stroke="#451a03" stroke-width="4"/>
+                            <rect x="264" y="102" width="60" height="48" rx="8" fill="#78350f" stroke="#451a03" stroke-width="4"/>
+                            <text x="230" y="68" text-anchor="middle" font-size="34">❄️❄️</text>
+                        </g>
+                    </g>
+
+                    <!-- דוגמה נוספת קטנה: קרח/מים -->
+                    <rect x="70" y="232" width="320" height="48" rx="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                    <text id="revWaterText" x="230" y="262" text-anchor="middle" fill="#0369a1" font-size="15" font-weight="900">
+                        כמו מים וקרח: מים ⬅️ חימום ⬅️ אדים ⬅️ קירור ⬅️ מים!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: שינוי בלתי הפיך: אין דרך חזרה!
+        ==================================== -->
+        <section class="slide slide-irrev" data-title="שינוי בלתי הפיך">
+            <div class="slide-content">
+                <div class="badge badge-rose">🚫 שקף 4 • אין דרך חזרה!</div>
+                <h2>שינוי בלתי הפיך: נוצר חומר חדש</h2>
+                <p class="lead">
+                    כש<strong>אופים עוגה</strong> (או מטגנים ביצה), החום משנה את החומרים עצמם ויוצר <strong>חומר חדש לגמרי!</strong> גם אם נכניס את העוגה למקרר, היא לא תחזור להיות בלילה.
+                </p>
+
+                <div class="toggle-row">
+                    <button type="button" class="btn-primary" id="btnBake" onclick="toggleBake()">🔥 לאפות בתנור!</button>
+                    <button type="button" class="btn-primary btn-rose" onclick="tryUndoCake()">↩️ נסו להחזיר לבלילה!</button>
+                </div>
+
+                <div class="hint-pill" id="irrevStatusPill" style="background:#9f1239;">
+                    לחצו על "לאפות בתנור" כדי להפוך את הבלילה לעוגה תפוחה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="הדגמת אפיית עוגה כשינוי בלתי הפיך">
+                    <rect width="460" height="300" fill="#fff1f2"/>
+
+                    <!-- בלילה (לפני אפייה) -->
+                    <g id="cakeBatter">
+                        <ellipse cx="230" cy="186" rx="110" ry="28" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <path d="M120,186 Q230,264 340,186 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="5"/>
+                        <text x="230" y="138" text-anchor="middle" fill="#b45309" font-size="18" font-weight="900">בלילה נוזלית: קמח + ביצה + סוכר</text>
+                    </g>
+
+                    <!-- עוגה אפויה (אחרי אפייה) -->
+                    <g id="cakeBaked" opacity="0">
+                        <rect x="130" y="136" width="200" height="76" rx="20" fill="#d97706" stroke="#92400e" stroke-width="5"/>
+                        <path d="M130,152 Q160,126 190,148 T250,148 T310,148 L330,152 L330,136 Q230,108 130,136 Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+                        <circle cx="190" cy="120" r="9" fill="#e11d48"/>
+                        <circle cx="230" cy="112" r="10" fill="#e11d48"/>
+                        <circle cx="270" cy="120" r="9" fill="#e11d48"/>
+                        <text x="230" y="252" text-anchor="middle" fill="#9f1239" font-size="18" font-weight="900">🎂 עוגה אפויה – חומר חדש!</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: הפיך או בלתי הפיך? אתגר מהיר!
+        ==================================== -->
+        <section class="slide slide-sort column-layout" data-title="אתגר מיון">
+            <div style="text-align:center;">
+                <div class="badge badge-emerald" style="margin:0 auto 8px;">⚡ שקף 5 • אתגר מהיר</div>
+                <h2>הפיך או בלתי הפיך?</h2>
+                <p class="lead">בחרו לכל דוגמה מהיומיום אם אפשר לחזור אחורה או לא!</p>
+            </div>
+
+            <div class="sort-grid" id="sortGrid"></div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי מצבי הצבירה!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <svg viewBox="0 0 360 90" width="320" height="80" aria-hidden="true">
+                    <text x="55" y="55" font-size="34" class="star-pop">⭐</text>
+                    <text x="125" y="42" font-size="40" class="star-pop" style="animation-delay:0.25s;">🌟</text>
+                    <text x="195" y="58" font-size="36" class="star-pop" style="animation-delay:0.5s;">🎉</text>
+                    <text x="265" y="44" font-size="40" class="star-pop" style="animation-delay:0.75s;">🏆</text>
+                </svg>
+                <h3 style="font-size:2rem; font-weight:900; color:#0369a1;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחקו שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // ניווט במקלדת (מותאם ל-RTL: שמאל = הבא, ימין = הקודם)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים עדינים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.18, type = 'triangle', vol = 0.09) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.13);
+                setTimeout(() => playFreq(659.25, 0.13), 80);
+                setTimeout(() => playFreq(783.99, 0.24), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        // --- שקף 1: שלושת מצבי הצבירה ---
+        const stateInfo = {
+            solid: {
+                title: '🧊 מוצק – קוביית קרח',
+                shape: '<strong>צורה ונפח:</strong> צורה קבועה ונפח קבוע (לא זורם!).',
+                particles: '<strong>החלקיקים:</strong> צמודים מאוד ומסודרים בשורות – רק רועדים קלות במקום.',
+                zoom: '🔍 בהגדלה: חלקיקי המוצק צפופים ומסודרים',
+                color: '#0891b2'
+            },
+            liquid: {
+                title: '💧 נוזל – כוס מים',
+                shape: '<strong>צורה ונפח:</strong> נפח קבוע, אבל הצורה משתנה לפי הכלי שבו הוא נמצא.',
+                particles: '<strong>החלקיקים:</strong> קרובים זה לזה אבל מחליקים בחופשיות אחד מעל השני.',
+                zoom: '🔍 בהגדלה: חלקיקי הנוזל מחליקים בחופשיות',
+                color: '#0284c7'
+            },
+            gas: {
+                title: '💨 גז – אדי קיטור',
+                shape: '<strong>צורה ונפח:</strong> אין צורה קבועה ואין נפח קבוע – מתפשט וממלא כל חלל!',
+                particles: '<strong>החלקיקים:</strong> רחוקים מאוד זה מזה ועפים מהר לכל הכיוונים.',
+                zoom: '🔍 בהגדלה: חלקיקי הגז עפים מהר בכל הכיוונים',
+                color: '#ea580c'
+            }
+        };
+
+        let activeZoomState = 'solid';
+
+        function selectState(state, btnEl) {
+            activeZoomState = state;
+            const info = stateInfo[state];
+            document.getElementById('stateTitle').textContent = info.title;
+            document.getElementById('stateShape').innerHTML = info.shape;
+            document.getElementById('stateParticles').innerHTML = info.particles;
+            document.getElementById('zoomLabel').textContent = info.zoom;
+
+            document.querySelectorAll('.clickable-state').forEach(el => el.classList.remove('selected'));
+            const svgEl = document.getElementById('svg-' + state);
+            if (svgEl) svgEl.classList.add('selected');
+
+            document.querySelectorAll('#stateBtns .part-btn').forEach((b, i) => {
+                b.classList.remove('active');
+                if ((state === 'solid' && i === 0) || (state === 'liquid' && i === 1) || (state === 'gas' && i === 2)) {
+                    b.classList.add('active');
+                }
+            });
+            if (btnEl) btnEl.classList.add('active');
+
+            buildZoomParticles(state);
+            playFreq(state === 'solid' ? 440 : (state === 'liquid' ? 540 : 660), 0.12);
+        }
+
+        // יצירת חלקיקי הגדלה בשקף 1
+        const zoomLayer = document.getElementById('zoomParticlesLayer');
+        let zoomDots = [];
+
+        function buildZoomParticles(state) {
+            zoomLayer.innerHTML = '';
+            zoomDots = [];
+            const color = state === 'solid' ? '#06b6d4' : (state === 'liquid' ? '#0284c7' : '#ea580c');
+            const count = state === 'gas' ? 10 : 18;
+            for (let i = 0; i < count; i++) {
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('r', '7');
+                c.setAttribute('fill', color);
+                zoomLayer.appendChild(c);
+
+                const col = i % 9;
+                const row = Math.floor(i / 9);
+                const bx = 122 + col * 27;
+                const by = 252 + row * 26;
+                zoomDots.push({
+                    el: c,
+                    bx, by,
+                    x: 90 + Math.random() * 280,
+                    y: 238 + Math.random() * 50,
+                    vx: (Math.random() - 0.5) * (state === 'gas' ? 4.2 : 1.4),
+                    vy: (Math.random() - 0.5) * (state === 'gas' ? 3.4 : 1.0)
+                });
+            }
+        }
+
+        // --- שקף 2: סימולציית חלקיקים לפי טמפרטורה ---
+        const beakerLayer = document.getElementById('beakerParticles');
+        let currentTemp = -5;
+        const beakerDots = [];
+        for (let i = 0; i < 20; i++) {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('r', '9');
+            c.setAttribute('fill', '#06b6d4');
+            c.setAttribute('stroke', '#fff');
+            c.setAttribute('stroke-width', '2');
+            beakerLayer.appendChild(c);
+            const col = i % 5;
+            const row = Math.floor(i / 5);
+            beakerDots.push({
+                el: c,
+                bx: 184 + col * 33,
+                by: 168 + row * 22,
+                x: 155 + Math.random() * 190,
+                y: 160 + Math.random() * 75,
+                vx: (Math.random() - 0.5) * 2.5,
+                vy: (Math.random() - 0.5) * 2.5
+            });
+        }
+
+        function setTempPreset(val) {
+            document.getElementById('tempSlider').value = val;
+            updateTempSimulation(val);
+            playFreq(val < 0 ? 360 : (val < 100 ? 520 : 700), 0.12);
+        }
+
+        function updateTempSimulation(val) {
+            currentTemp = Number(val);
+            document.getElementById('thermoText').textContent = `${currentTemp}°C`;
+
+            const pct = Math.max(0.08, Math.min(1, (currentTemp + 10) / 120));
+            const h = Math.round(pct * 184);
+            const bar = document.getElementById('thermoBar');
+            const bulb = document.getElementById('thermoBulb');
+            bar.setAttribute('y', 236 - h);
+            bar.setAttribute('height', h);
+
+            ['btnTempCold', 'btnTempRoom', 'btnTempBoil'].forEach(id => document.getElementById(id).className = 'ctrl-btn');
+            const bg = document.getElementById('heatBg');
+            const fill = document.getElementById('beakerFill');
+            const label = document.getElementById('beakerStateLabel');
+            const pill = document.getElementById('tempStatusPill');
+
+            if (currentTemp <= 0) {
+                document.getElementById('btnTempCold').classList.add('active-ice');
+                bar.setAttribute('fill', '#06b6d4'); bulb.setAttribute('fill', '#06b6d4');
+                bg.setAttribute('fill', '#ecfeff'); fill.setAttribute('fill', '#a5f3fc'); fill.setAttribute('opacity', '0.75');
+                label.textContent = 'מצב מוצק (קרח)'; label.setAttribute('fill', '#0e7490');
+                pill.style.background = '#0891b2';
+                pill.textContent = '🧊 מתחת ל־0°C: המים קופאים (הקפאה)! החלקיקים נעולים במקומם ורועדים קלות.';
+                beakerDots.forEach(d => d.el.setAttribute('fill', '#06b6d4'));
+            } else if (currentTemp < 100) {
+                document.getElementById('btnTempRoom').classList.add('active-sky');
+                bar.setAttribute('fill', '#0284c7'); bulb.setAttribute('fill', '#0284c7');
+                bg.setAttribute('fill', '#f0f9ff'); fill.setAttribute('fill', '#7dd3fc'); fill.setAttribute('opacity', '0.55');
+                label.textContent = 'מצב נוזל (מים)'; label.setAttribute('fill', '#0369a1');
+                pill.style.background = '#0284c7';
+                pill.textContent = '💧 בין 0°C ל־100°C: הקרח נמס (התכה) למים! החלקיקים מחליקים בחופשיות בתוך הכוס.';
+                beakerDots.forEach(d => d.el.setAttribute('fill', '#0284c7'));
+            } else {
+                document.getElementById('btnTempBoil').classList.add('active-orange');
+                bar.setAttribute('fill', '#ea580c'); bulb.setAttribute('fill', '#ea580c');
+                bg.setAttribute('fill', '#fff7ed'); fill.setAttribute('fill', '#fed7aa'); fill.setAttribute('opacity', '0.35');
+                label.textContent = 'מצב גז (אדי קיטור)'; label.setAttribute('fill', '#c2410c');
+                pill.style.background = '#ea580c';
+                pill.textContent = '💨 100°C ומעלה: המים רותחים ומתאדים (אידוי)! החלקיקים עפים מהר לכל הכיוונים!';
+                beakerDots.forEach(d => d.el.setAttribute('fill', '#ea580c'));
+            }
+        }
+
+        // לולאת אנימציה לחלקיקים בשקף 1 ו-2
+        function animateParticles() {
+            const t = Date.now() * 0.008;
+            // שקף 1
+            zoomDots.forEach((d, idx) => {
+                if (activeZoomState === 'solid') {
+                    d.el.setAttribute('cx', d.bx + Math.sin(t * 2 + idx) * 1.4);
+                    d.el.setAttribute('cy', d.by + Math.cos(t * 2 + idx) * 1.4);
+                } else {
+                    d.x += d.vx; d.y += d.vy;
+                    if (d.x < 82 || d.x > 378) d.vx *= -1;
+                    if (d.y < 238 || d.y > 286) d.vy *= -1;
+                    d.el.setAttribute('cx', d.x);
+                    d.el.setAttribute('cy', d.y);
+                }
+            });
+
+            // שקף 2
+            beakerDots.forEach((d, idx) => {
+                if (currentTemp <= 0) {
+                    d.el.setAttribute('cx', d.bx + Math.sin(t * 2.2 + idx) * 1.6);
+                    d.el.setAttribute('cy', d.by + Math.cos(t * 2.2 + idx) * 1.6);
+                } else if (currentTemp < 100) {
+                    d.x += d.vx * 0.65; d.y += d.vy * 0.55;
+                    if (d.x < 148 || d.x > 352) d.vx *= -1;
+                    if (d.y < 156 || d.y > 236) d.vy *= -1;
+                    d.el.setAttribute('cx', d.x);
+                    d.el.setAttribute('cy', d.y);
+                } else {
+                    d.x += d.vx * 1.9; d.y += d.vy * 1.9;
+                    if (d.x < 138 || d.x > 362) d.vx *= -1;
+                    if (d.y < 68 || d.y > 236) d.vy *= -1;
+                    d.el.setAttribute('cx', d.x);
+                    d.el.setAttribute('cy', d.y);
+                }
+            });
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // --- שקף 3: שינוי הפיך (שוקולד) ---
+        function setRevMode(mode) {
+            const btnHeat = document.getElementById('btnRevHeat');
+            const btnCool = document.getElementById('btnRevCool');
+            const liq = document.getElementById('chocoLiquid');
+            const sol = document.getElementById('chocoSolid');
+            const bg = document.getElementById('revBg');
+            const pill = document.getElementById('revStatusPill');
+
+            btnHeat.className = 'ctrl-btn';
+            btnCool.className = 'ctrl-btn';
+
+            if (mode === 'heat') {
+                btnHeat.classList.add('active-choco');
+                liq.setAttribute('opacity', '1');
+                sol.setAttribute('opacity', '0');
+                bg.setAttribute('fill', '#fffbeb');
+                pill.style.background = '#78350f';
+                pill.textContent = '🍫 כשמחממים שוקולד הוא נמס והופך לנוזל סמיך – אבל זה עדיין אותו שוקולד טעים!';
+                playFreq(580, 0.12);
+            } else {
+                btnCool.classList.add('active-ice');
+                liq.setAttribute('opacity', '0');
+                sol.setAttribute('opacity', '1');
+                bg.setAttribute('fill', '#ecfeff');
+                pill.style.background = '#0891b2';
+                pill.textContent = '❄️ כשמקררים את השוקולד הנוזלי – הוא מתקשה וחוזר להיות קוביות מוצקות!';
+                playTone(true);
+            }
+        }
+
+        // --- שקף 4: שינוי בלתי הפיך (עוגה) ---
+        let isBaked = false;
+        function toggleBake() {
+            isBaked = true;
+            document.getElementById('cakeBatter').setAttribute('opacity', '0');
+            document.getElementById('cakeBaked').setAttribute('opacity', '1');
+            document.getElementById('irrevStatusPill').style.background = '#059669';
+            document.getElementById('irrevStatusPill').textContent = '🎂 העוגה מוכנה! החום הפך את הבלילה לחומר חדש – עכשיו נסו ללחוץ על "נסו להחזיר לבלילה!"';
+            playTone(true);
+        }
+
+        function tryUndoCake() {
+            const cakeEl = document.getElementById('cakeBaked');
+            const pill = document.getElementById('irrevStatusPill');
+            if (!isBaked) {
+                toggleBake();
+                return;
+            }
+            cakeEl.classList.remove('shake-now');
+            void cakeEl.offsetWidth;
+            cakeEl.classList.add('shake-now');
+            pill.style.background = '#be123c';
+            pill.textContent = '🚫 אי אפשר! העוגה היא חומר חדש לגמרי – קירור לא יחזיר אותה להיות בלילה!';
+            playTone(false);
+        }
+
+        // --- שקף 5: אתגר מיון הפיך / בלתי הפיך ---
+        const sortItems = [
+            { emoji: '🧊', text: 'להקפיא מים לקרח', ans: 'rev', exp: 'הפיך! מחממים קצת והקרח חוזר להיות מים.' },
+            { emoji: '🧈', text: 'להמיס חמאה במחבת', ans: 'rev', exp: 'הפיך! כשמקררים את החמאה היא חוזרת להיות מוצקה.' },
+            { emoji: '📄', text: 'לשרוף נייר', ans: 'irrev', exp: 'בלתי הפיך! הנייר הפך לאפר ולעשן ואין דרך חזרה.' },
+            { emoji: '🍿', text: 'להכין פופקורן', ans: 'irrev', exp: 'בלתי הפיך! גרעין התירס התפוצץ והפך לחומר תפוח חדש.' },
+            { emoji: '🍬', text: 'לערבב סוכר במים', ans: 'rev', exp: 'הפיך! אם נאדה את המים, הסוכר יישאר בכוס.' },
+            { emoji: '🍞', text: 'לאפות לחם / לבשל פסטה', ans: 'irrev', exp: 'בלתי הפיך! החום יוצר שינוי בחומר שאי אפשר לבטל.' }
+        ];
+
+        function buildSortGrid() {
+            const grid = document.getElementById('sortGrid');
+            grid.innerHTML = '';
+            sortItems.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'sort-card';
+                card.id = `sort-card-${idx}`;
+                card.innerHTML = `
+                    <div class="sort-card-head"><span>${item.emoji}</span><div>${item.text}</div></div>
+                    <div class="sort-btns">
+                        <button type="button" class="sort-btn" onclick="checkSort(${idx}, 'rev', this)">↩️ הפיך</button>
+                        <button type="button" class="sort-btn" onclick="checkSort(${idx}, 'irrev', this)">🚫 בלתי הפיך</button>
+                    </div>
+                    <div class="sort-feedback" id="sort-fb-${idx}"></div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function checkSort(idx, guess, btnEl) {
+            const item = sortItems[idx];
+            const card = document.getElementById(`sort-card-${idx}`);
+            const fb = document.getElementById(`sort-fb-${idx}`);
+            const btns = card.querySelectorAll('.sort-btn');
+            btns.forEach(b => b.disabled = true);
+
+            const isRight = guess === item.ans;
+            btnEl.classList.add(guess === 'rev' ? 'picked-rev' : 'picked-irrev');
+            card.classList.add(isRight ? 'done-good' : 'done-bad');
+            fb.className = 'sort-feedback show';
+            fb.textContent = (isRight ? '✅ נכון! ' : '💡 לא נורא! ') + item.exp;
+            playTone(isRight);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'באיזה מצב צבירה החלקיקים צפופים מאוד ומסודרים בשורות?',
+                options: ['מוצק', 'נוזל', 'גז', 'אדים'],
+                correct: 0,
+                exp: 'מצוין! במוצק (כמו קרח) החלקיקים צמודים ורועדים קלות במקום.'
+            },
+            {
+                q: 'מה קורה לחלקיקי המים כשמחממים אותם ל־100°C?',
+                options: ['הם זזים מהר מאוד ועפים לכל הכיוונים (אידוי)', 'הם נצמדים והופכים לקרח', 'הם נעצרים לגמרי', 'הם נעלמים'],
+                correct: 0,
+                exp: 'כל הכבוד! חום נותן לחלקיקים אנרגיה והמים הופכים לאדי גז.'
+            },
+            {
+                q: 'למה המסת שוקולד נחשבת לשינוי הפיך?',
+                options: ['כי לא נוצר חומר חדש ואפשר לקרר אותו חזרה', 'כי שוקולד מתוק', 'כי הוא הופך לאפר', 'כי אי אפשר לקרר אותו'],
+                correct: 0,
+                exp: 'נכון מאוד! זה עדיין אותו שוקולד בדיוק, רק במצב צבירה נוזלי.'
+            },
+            {
+                q: 'מה קורה כשמנסים להחזיר עוגה אפויה חזרה לבלילה?',
+                options: ['אי אפשר – נוצר חומר חדש בשינוי בלתי הפיך', 'מכניסים למקרר וזה חוזר', 'מוסיפים מים קרים', 'מערבבים בכפית'],
+                correct: 0,
+                exp: 'אלופים! אפייה היא שינוי בלתי הפיך שבו נוצר חומר חדש.'
+            },
+            {
+                q: 'איזה מהתהליכים הבאים הוא שינוי הפיך?',
+                options: ['להקפיא מים לקרח', 'לשרוף נייר', 'לאפות עוגה', 'להכין פופקורן'],
+                correct: 0,
+                exp: 'בול! קרח נמס בחזרה למים – ולכן זה שינוי הפיך!'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי מצבי הצבירה והשינויים בחומר!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין במוצק, נוזל, גז והשינויים בחומר.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        buildZoomParticles('solid');
+        updateTempSimulation(-5);
+        buildSortGrid();
+        updateUI();
+        renderQuestion();
+        animateParticles();
+    </script>
+</body>
+</html>

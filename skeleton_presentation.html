@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>השלד – המסגרת החזקה של הגוף | מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #fefce8 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --blue: #2563eb;
+            --blue-light: #dbeafe;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bfdbfe;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #2563eb, #0d9488, #d97706);
+        }
+
+        .slide-counter {
+            background: var(--blue-light);
+            color: #1d4ed8;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #2563eb, #0d9488, #d97706, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bfdbfe;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-bone { border-color: #fde68a; }
+        .slide-shield { border-color: #99f6e4; }
+        .slide-spine { border-color: #c7d2fe; }
+        .slide-facts { border-color: #a7f3d0; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-blue { background: var(--blue-light); color: #1d4ed8; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-teal { background: var(--teal-light); color: #0f766e; }
+        .badge-indigo { background: var(--indigo-light); color: var(--indigo); }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.28vw, 1.08rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי חלקים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        .skel-part, .bone-layer {
+            cursor: pointer;
+            transition: filter 0.2s ease, opacity 0.2s ease;
+        }
+
+        .skel-part:hover, .bone-layer:hover {
+            filter: drop-shadow(0 0 8px #3b82f6) brightness(1.08);
+        }
+
+        .skel-part.selected {
+            filter: drop-shadow(0 0 10px #f59e0b) brightness(1.12);
+        }
+
+        .bone-layer.selected {
+            filter: drop-shadow(0 0 12px #e11d48) brightness(1.1);
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 115px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--teal); }
+        .ctrl-btn.active-teal {
+            background: var(--teal);
+            border-color: #0f766e;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-indigo {
+            background: var(--indigo);
+            border-color: #3730a3;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: #fff;
+            border: none;
+            padding: 12px 26px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        /* אנימציית עמוד שדרה */
+        .spine-group {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-origin: 210px 265px;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--emerald);
+            box-shadow: 0 10px 20px rgba(5, 150, 105, 0.14);
+        }
+
+        .flip-card.open {
+            background: #ecfdf5;
+            border-color: var(--emerald);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.16rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--emerald);
+            background: var(--emerald-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #6ee7b7;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #dbeafe, #ccfbf1);
+            border: 4px solid #93c5fd;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bfdbfe; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: #fff;
+            border-bottom: 4px solid #1e3a8a;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🦴</div>
+                <div>
+                    <h1>השלד – המסגרת החזקה של הגוף</h1>
+                    <p>מצגת מדעים אינטראקטיבית • כיתות יסודי</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> / <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- שקף 1: השלד - המסגרת החזקה של הגוף -->
+        <section class="slide active" data-title="השלד">
+            <div class="slide-content">
+                <div class="badge badge-blue">🦴 שקף 1 • הכירו את המסגרת</div>
+                <h2>השלד – המסגרת החזקה של הגוף</h2>
+                <p class="lead">
+                    השלד שלנו הוא כמו הפיגומים שמחזיקים בניין: בלעדיו היינו רכים כמו מדוזה ולא יכולנו לעמוד, ללכת או לרוץ!
+                </p>
+                <div class="part-btns" id="skelBtns">
+                    <button type="button" class="part-btn" onclick="selectSkelPart('skull', this)">💀 גולגולת</button>
+                    <button type="button" class="part-btn" onclick="selectSkelPart('ribs', this)">🛡️ כלוב הצלעות</button>
+                    <button type="button" class="part-btn" onclick="selectSkelPart('spine', this)">🧱 עמוד השדרה</button>
+                    <button type="button" class="part-btn" onclick="selectSkelPart('pelvis', this)">🥣 האגן</button>
+                    <button type="button" class="part-btn" onclick="selectSkelPart('limbs', this)">💪 ידיים ורגליים</button>
+                </div>
+                <div class="hint-pill" id="skelInfo" style="background:#1d4ed8;">
+                    👆 לחצו על כל חלק בשלד (או על הכפתורים) כדי לגלות מה הוא עושה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 380 370" role="img" aria-label="איור אינטראקטיבי של שלד אנושי">
+                    <rect width="380" height="370" fill="#0f172a"/>
+
+                    <!-- גולגולת -->
+                    <g id="skel-skull" class="skel-part" onclick="selectSkelPart('skull')">
+                        <circle cx="190" cy="52" r="28" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+                        <rect x="176" y="70" width="28" height="14" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                        <circle cx="179" cy="50" r="6" fill="#0f172a"/>
+                        <circle cx="201" cy="50" r="6" fill="#0f172a"/>
+                        <path d="M185,62 L190,56 L195,62 Z" fill="#0f172a"/>
+                    </g>
+
+                    <!-- עמוד השדרה -->
+                    <g id="skel-spine" class="skel-part" onclick="selectSkelPart('spine')">
+                        <rect x="182" y="84" width="16" height="114" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+                        <line x1="182" y1="100" x2="198" y2="100" stroke="#92400e" stroke-width="2"/>
+                        <line x1="182" y1="118" x2="198" y2="118" stroke="#92400e" stroke-width="2"/>
+                        <line x1="182" y1="136" x2="198" y2="136" stroke="#92400e" stroke-width="2"/>
+                        <line x1="182" y1="154" x2="198" y2="154" stroke="#92400e" stroke-width="2"/>
+                        <line x1="182" y1="172" x2="198" y2="172" stroke="#92400e" stroke-width="2"/>
+                    </g>
+
+                    <!-- כלוב הצלעות -->
+                    <g id="skel-ribs" class="skel-part" onclick="selectSkelPart('ribs')" fill="none" stroke="#f8fafc" stroke-width="7" stroke-linecap="round">
+                        <path d="M150,104 Q190,116 230,104"/>
+                        <path d="M144,122 Q190,136 236,122"/>
+                        <path d="M146,140 Q190,154 234,140"/>
+                        <path d="M152,158 Q190,170 228,158"/>
+                    </g>
+
+                    <!-- אגן -->
+                    <g id="skel-pelvis" class="skel-part" onclick="selectSkelPart('pelvis')">
+                        <path d="M154,192 Q190,180 226,192 Q232,218 208,222 L190,212 L172,222 Q148,218 154,192 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+                    </g>
+
+                    <!-- עצמות ידיים ורגליים -->
+                    <g id="skel-limbs" class="skel-part" onclick="selectSkelPart('limbs')" stroke="#f8fafc" stroke-width="11" stroke-linecap="round">
+                        <!-- עצמות בריח -->
+                        <line x1="138" y1="98" x2="242" y2="98" stroke-width="8"/>
+                        <!-- זרועות -->
+                        <line x1="138" y1="100" x2="108" y2="152"/>
+                        <line x1="108" y1="152" x2="86" y2="206"/>
+                        <line x1="242" y1="100" x2="272" y2="152"/>
+                        <line x1="272" y1="152" x2="294" y2="206"/>
+                        <!-- רגליים -->
+                        <line x1="168" y1="220" x2="158" y2="282"/>
+                        <line x1="158" y1="282" x2="150" y2="338"/>
+                        <line x1="212" y1="220" x2="222" y2="282"/>
+                        <line x1="222" y1="282" x2="230" y2="338"/>
+                    </g>
+
+                    <text x="190" y="360" text-anchor="middle" fill="#cbd5e1" font-size="13" font-weight="700">
+                        לחצו על העצמות באיור לגילוי התפקיד שלהן
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 2: עצם חיה - לא סתם מקל יבש -->
+        <section class="slide slide-bone" data-title="עצם חיה">
+            <div class="slide-content">
+                <div class="badge badge-amber">🔬 שקף 2 • מבט לתוך העצם</div>
+                <h2>עצם חיה – לא סתם מקל יבש!</h2>
+                <p class="lead">
+                    אולי נדמה שעצמות הן קשות ויבשות כמו ענפים, אבל בתוכן מסתתר <strong>מפעל חי ופעיל</strong> שמורכב משלוש שכבות!
+                </p>
+                <div class="part-btns" id="boneBtns">
+                    <button type="button" class="part-btn" onclick="selectBoneLayer('compact', this)">🦴 עצם צפופה (מעטפת)</button>
+                    <button type="button" class="part-btn" onclick="selectBoneLayer('spongy', this)">🧽 עצם ספוגית</button>
+                    <button type="button" class="part-btn" onclick="selectBoneLayer('marrow', this)">🩸 מח העצם</button>
+                </div>
+                <div class="hint-pill" id="boneInfo" style="background:#b45309;">
+                    👆 לחצו על כל שכבה בחתך העצם כדי לגלות מה היא עושה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="חתך רוחב של עצם עם שלוש שכבות">
+                    <rect width="460" height="280" fill="#fffbeb"/>
+
+                    <!-- שכבה חיצונית: עצם צפופה -->
+                    <g id="layer-compact" class="bone-layer" onclick="selectBoneLayer('compact')">
+                        <rect x="40" y="70" width="380" height="140" rx="50" fill="#fef3c7" stroke="#d97706" stroke-width="10"/>
+                        <text x="115" y="102" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">עצם צפופה</text>
+                    </g>
+
+                    <!-- שכבה אמצעית: עצם ספוגית -->
+                    <g id="layer-spongy" class="bone-layer" onclick="selectBoneLayer('spongy')">
+                        <rect x="64" y="96" width="332" height="88" rx="36" fill="#fde68a" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10 6"/>
+                        <g fill="#d97706" opacity="0.55">
+                            <circle cx="95" cy="122" r="6"/><circle cx="122" cy="154" r="5"/>
+                            <circle cx="345" cy="124" r="6"/><circle cx="368" cy="152" r="5"/>
+                            <circle cx="290" cy="112" r="4"/><circle cx="165" cy="168" r="4"/>
+                        </g>
+                    </g>
+
+                    <!-- שכבה פנימית: מח העצם -->
+                    <g id="layer-marrow" class="bone-layer" onclick="selectBoneLayer('marrow')">
+                        <rect x="112" y="118" width="236" height="44" rx="22" fill="#e11d48" stroke="#9f1239" stroke-width="4"/>
+                        <text x="230" y="146" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">מח העצם (ייצור תאי דם!)</text>
+                    </g>
+
+                    <text x="230" y="246" text-anchor="middle" fill="#78350f" font-size="14" font-weight="800">
+                        העצם גם חזקה מבחוץ וגם קלה ומלאת חיים מבפנים!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 3: המגן והבנק של הגוף -->
+        <section class="slide slide-shield" data-title="תפקידי השלד">
+            <div class="slide-content">
+                <div class="badge badge-teal">🛡️ שקף 3 • שלושה כוחות-על</div>
+                <h2>המגן והבנק של הגוף</h2>
+                <p class="lead">
+                    לשלד שלנו יש שלושה תפקידים מדהימים ששומרים עלינו בריאים וחזקים בכל יום!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-teal" id="roleProtect" onclick="setSkelRole('protect')">🛡️ הגנה על איברים</button>
+                        <button type="button" class="ctrl-btn" id="roleMove" onclick="setSkelRole('move')">🏃 תנועה ויציבה</button>
+                        <button type="button" class="ctrl-btn" id="roleBank" onclick="setSkelRole('bank')">🏦 בנק מינרלים</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="roleInfo" style="background:#0f766e;">
+                    🛡️ הגנה: הגולגולת שומרת על המוח כמו קסדה, וכלוב הצלעות מגן על הלב והריאות!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 440 280" role="img" aria-label="תפקידי השלד - הגנה, תנועה ובנק מינרלים">
+                    <rect id="roleBg" width="440" height="280" fill="#f0fdfa"/>
+
+                    <!-- מצב 1: הגנה על איברים -->
+                    <g id="viewProtect">
+                        <text x="220" y="36" text-anchor="middle" fill="#0f766e" font-size="18" font-weight="900">קסדה ושריון טבעיים!</text>
+                        <g transform="translate(80, 72)">
+                            <circle cx="55" cy="55" r="46" fill="#fef3c7" stroke="#d97706" stroke-width="7"/>
+                            <text x="55" y="68" text-anchor="middle" font-size="44">🧠</text>
+                            <text x="55" y="132" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">גולגולת מגנה על המוח</text>
+                        </g>
+                        <g transform="translate(240, 72)">
+                            <rect x="8" y="8" width="96" height="94" rx="28" fill="#e0f2fe" stroke="#0284c7" stroke-width="7" stroke-dasharray="16 8"/>
+                            <text x="56" y="68" text-anchor="middle" font-size="40">❤️🫁</text>
+                            <text x="56" y="132" text-anchor="middle" fill="#0369a1" font-size="15" font-weight="900">צלעות מגינות על לב וריאות</text>
+                        </g>
+                    </g>
+
+                    <!-- מצב 2: תנועה ויציבה -->
+                    <g id="viewMove" style="display:none;">
+                        <text x="220" y="36" text-anchor="middle" fill="#1d4ed8" font-size="18" font-weight="900">עבודה משותפת עם השרירים!</text>
+                        <text x="220" y="148" text-anchor="middle" font-size="96">🏃</text>
+                        <text x="220" y="218" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="900">השרירים מושכים את העצמות – וכך אנחנו זזים!</text>
+                    </g>
+
+                    <!-- מצב 3: בנק מינרלים -->
+                    <g id="viewBank" style="display:none;">
+                        <text x="220" y="36" text-anchor="middle" fill="#b45309" font-size="18" font-weight="900">העצם היא בנק של סידן!</text>
+                        <rect x="110" y="74" width="220" height="106" rx="24" fill="#fef3c7" stroke="#d97706" stroke-width="6"/>
+                        <text x="220" y="118" text-anchor="middle" fill="#92400e" font-size="28" font-weight="900">Ca • סידן</text>
+                        <text x="220" y="154" text-anchor="middle" fill="#b45309" font-size="15" font-weight="800">🥛 חלב • 🥦 ברוקולי • 🌰 שקדים</text>
+                        <text x="220" y="220" text-anchor="middle" fill="#78350f" font-size="15" font-weight="900">הסידן שומר על העצמות קשות וחזקות!</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 4: עמוד השדרה - גמיש וחזק -->
+        <section class="slide slide-spine" data-title="עמוד השדרה">
+            <div class="slide-content">
+                <div class="badge badge-indigo">🧱 שקף 4 • למה הוא לא עצם אחת?</div>
+                <h2>עמוד השדרה – גמיש וחזק!</h2>
+                <p class="lead">
+                    עמוד השדרה שלנו בנוי מעשרות עצמות קטנות שנקראות <strong>חוליות</strong>, וביניהן "כריות" רכות שנקראות <strong>דיסקים</strong>!
+                </p>
+                <ul class="info-list">
+                    <li>
+                        <span class="icon">🤸</span>
+                        <span><strong>גמישות:</strong> בזכות החוליות והדיסקים אנחנו יכולים להתכופף, להסתובב ולרקוד בלי שהעצם תישבר!</span>
+                    </li>
+                    <li>
+                        <span class="icon">🪵</span>
+                        <span><strong>אם הייתה עצם אחת ארוכה:</strong> היינו קשיחים כמו מקל מטאטא ולא יכולנו להתכופף אפילו כדי לשרוך נעליים!</span>
+                    </li>
+                </ul>
+                <button type="button" class="btn-primary" style="width:fit-content;" onclick="toggleSpineBend()">
+                    🤸 כופף / יישר את עמוד השדרה!
+                </button>
+                <div class="hint-pill" id="spineStatus" style="background:#312e81;">
+                    לחצו על הכפתור כדי לראות את החוליות מתכופפות בקלות!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 420 310" role="img" aria-label="איור מונפש של חוליות ודיסקים בעמוד השדרה">
+                    <rect width="420" height="310" fill="#eef2ff"/>
+
+                    <g id="spineBendGroup" class="spine-group">
+                        <!-- חוליות ודיסקים -->
+                        <rect x="172" y="46" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                        <rect x="180" y="72" width="60" height="10" rx="5" fill="#38bdf8"/>
+
+                        <rect x="172" y="84" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                        <rect x="180" y="110" width="60" height="10" rx="5" fill="#38bdf8"/>
+
+                        <rect x="172" y="122" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                        <rect x="180" y="148" width="60" height="10" rx="5" fill="#38bdf8"/>
+
+                        <rect x="172" y="160" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                        <rect x="180" y="186" width="60" height="10" rx="5" fill="#38bdf8"/>
+
+                        <rect x="172" y="198" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                        <rect x="180" y="224" width="60" height="10" rx="5" fill="#38bdf8"/>
+
+                        <rect x="172" y="236" width="76" height="24" rx="8" fill="#f8fafc" stroke="#4f46e5" stroke-width="3"/>
+                    </g>
+
+                    <!-- מקרא -->
+                    <text x="210" y="290" text-anchor="middle" fill="#312e81" font-size="14" font-weight="800">
+                        <tspan fill="#4f46e5">לבן = חוליות קשות</tspan> • <tspan fill="#0284c7">כחול = דיסקים רכים (בולמי זעזועים)</tspan>
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- שקף 5: עובדות מפתיעות על השלד -->
+        <section class="slide slide-facts column-layout" data-title="עובדות מפתיעות">
+            <div style="text-align:center;">
+                <div class="badge badge-emerald" style="margin:0 auto 8px;">✨ שקף 5 • עובדות מדהימות</div>
+                <h2>עובדות מפתיעות על השלד</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את התשובה!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">👶</div>
+                    <h3>300 עצמות לתינוק?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        תינוק נולד עם יותר מ־<strong>300 עצמות</strong>! ככל שגדלים, חלק מהעצמות מתאחות זו לזו – עד שבגוף של מבוגר נשארות <strong>206 עצמות</strong>.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🦵</div>
+                    <h3>העצם הכי חזקה וארוכה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>עצם הירך</strong> היא הארוכה והחזקה ביותר בגוף – היא חזקה יותר אפילו מבטון באותו משקל!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">👂</div>
+                    <h3>העצם הכי קטנה בגוף</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        העצם הקטנה ביותר בגוף נקראת <strong>"ארכוף"</strong> והיא נמצאת עמוק בתוך האוזן – היא קטנה יותר מגרגיר אורז!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🩹</div>
+                    <h3>עצם שמרפאת את עצמה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בגלל שהעצם היא רקמה חיה, כשהיא נשברת הגוף בונה בה <strong>רקמת עצם חדשה</strong> ומחבר את החלקים בחזרה!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- שקף 6: חידון סיכום אינטראקטיבי -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי השלד והעצמות!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#1e3a8a;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 נסו שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // ניווט במקלדת (מותאם ל-RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים עדינים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.2, type = 'triangle', vol = 0.1) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.14);
+                setTimeout(() => playFreq(659.25, 0.14), 85);
+                setTimeout(() => playFreq(783.99, 0.26), 170);
+            } else {
+                playFreq(240, 0.16, 'sine');
+                setTimeout(() => playFreq(190, 0.24, 'sine'), 120);
+            }
+        }
+
+        // --- שקף 1: חלקי השלד ---
+        const skelData = {
+            skull: { text: '💀 גולגולת: קסדת הגנה קשיחה ששומרת על המוח מפני מכות!', color: '#1d4ed8' },
+            ribs: { text: '🛡️ כלוב הצלעות: שריון שמגן על הלב והריאות ועוזר לנו לנשום!', color: '#0d9488' },
+            spine: { text: '🧱 עמוד השדרה: תומך בגוף כולו ומגן על חוט השדרה!', color: '#d97706' },
+            pelvis: { text: '🥣 האגן: מחבר בין הגב לרגליים ומחזיק את משקל הגוף כשאנחנו יושבים ועומדים!', color: '#4f46e5' },
+            limbs: { text: '💪 עצמות ידיים ורגליים: ארוכות וחזקות – מאפשרות לנו לרוץ, לקפוץ ולתפוס דברים!', color: '#059669' }
+        };
+
+        function selectSkelPart(part, btnEl) {
+            const info = skelData[part];
+            const box = document.getElementById('skelInfo');
+            box.textContent = info.text;
+            box.style.background = info.color;
+
+            document.querySelectorAll('.skel-part').forEach(el => el.classList.remove('selected'));
+            const svgPart = document.getElementById('skel-' + part);
+            if (svgPart) svgPart.classList.add('selected');
+
+            document.querySelectorAll('#skelBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(540, 0.12);
+        }
+
+        // --- שקף 2: שכבות העצם ---
+        const boneData = {
+            compact: { text: '🦴 עצם צפופה: השכבה החיצונית והקשיחה ביותר – נותנת לעצם את החוזק שלה!', color: '#b45309' },
+            spongy: { text: '🧽 עצם ספוגית: מלאה בחורים קטנים כמו ספוג – שומרת שהעצם תהיה גם קלה וגם חזקה!', color: '#d97706' },
+            marrow: { text: '🩸 מח העצם: נמצא במרכז העצם ומייצר בכל יום מיליוני תאי דם חדשים!', color: '#e11d48' }
+        };
+
+        function selectBoneLayer(layer, btnEl) {
+            const info = boneData[layer];
+            const box = document.getElementById('boneInfo');
+            box.textContent = info.text;
+            box.style.background = info.color;
+
+            document.querySelectorAll('.bone-layer').forEach(el => el.classList.remove('selected'));
+            const svgLayer = document.getElementById('layer-' + layer);
+            if (svgLayer) svgLayer.classList.add('selected');
+
+            document.querySelectorAll('#boneBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(layer === 'marrow' ? 660 : 480, 0.12);
+        }
+
+        // --- שקף 3: תפקידי השלד ---
+        function setSkelRole(role) {
+            ['roleProtect', 'roleMove', 'roleBank'].forEach(id => {
+                document.getElementById(id).className = 'ctrl-btn';
+            });
+            document.getElementById('viewProtect').style.display = role === 'protect' ? 'inline' : 'none';
+            document.getElementById('viewMove').style.display = role === 'move' ? 'inline' : 'none';
+            document.getElementById('viewBank').style.display = role === 'bank' ? 'inline' : 'none';
+
+            const bg = document.getElementById('roleBg');
+            const info = document.getElementById('roleInfo');
+
+            if (role === 'protect') {
+                document.getElementById('roleProtect').classList.add('active-teal');
+                bg.setAttribute('fill', '#f0fdfa');
+                info.style.background = '#0f766e';
+                info.textContent = '🛡️ הגנה: הגולגולת שומרת על המוח כמו קסדה, וכלוב הצלעות מגן על הלב והריאות!';
+            } else if (role === 'move') {
+                document.getElementById('roleMove').classList.add('active-teal');
+                bg.setAttribute('fill', '#eff6ff');
+                info.style.background = '#1d4ed8';
+                info.textContent = '🏃 תנועה ויציבה: השלד מחזיק את הגוף זקוף ועובד יחד עם השרירים כדי להזיז אותנו!';
+            } else {
+                document.getElementById('roleBank').classList.add('active-teal');
+                bg.setAttribute('fill', '#fffbeb');
+                info.style.background = '#b45309';
+                info.textContent = '🏦 בנק מינרלים: העצמות שומרות בתוכן סידן ומינרלים חשובים שהגוף צריך!';
+            }
+            playFreq(520, 0.12);
+        }
+
+        // --- שקף 4: כיפוף עמוד השדרה ---
+        let isBent = false;
+        function toggleSpineBend() {
+            isBent = !isBent;
+            const grp = document.getElementById('spineBendGroup');
+            const status = document.getElementById('spineStatus');
+            if (isBent) {
+                grp.style.transform = 'rotate(-18deg)';
+                status.textContent = '🤸 החוליות והדיסקים מאפשרים לעמוד השדרה להתכופף בגמישות בלי להישבר!';
+                playFreq(600, 0.14);
+            } else {
+                grp.style.transform = 'rotate(0deg)';
+                status.textContent = '🧍 עמוד השדרה זקוף ותומך בכל משקל הגוף!';
+                playFreq(420, 0.14);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(500, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איזה חלק בשלד מגן על המוח כמו קסדה?',
+                options: ['הגולגולת', 'עצם הירך', 'האגן', 'הכתף'],
+                correct: 0,
+                exp: 'מצוין! הגולגולת עוטפת ושומרת על המוח.'
+            },
+            {
+                q: 'מה מיוצר בתוך "מח העצם" שנמצא במרכז העצם?',
+                options: ['תאי דם חדשים', 'שיניים', 'שערות', 'אוויר'],
+                correct: 0,
+                exp: 'כל הכבוד! מח העצם הוא מפעל לייצור תאי דם.'
+            },
+            {
+                q: 'למה עמוד השדרה בנוי מהרבה חוליות קטנות ולא מעצם אחת ארוכה?',
+                options: ['כדי שנוכל להתכופף ולהסתובב בגמישות', 'כי לא היה מקום בגוף', 'כדי שיהיה קשה יותר לזוז', 'בגלל צבע העור'],
+                correct: 0,
+                exp: 'נכון מאוד! החוליות והדיסקים מעניקים לגב גם חוזק וגם גמישות.'
+            },
+            {
+                q: 'איזו עצם היא הארוכה והחזקה ביותר בגוף האדם?',
+                options: ['עצם הירך', 'עצם באוזן', 'עצם האצבע', 'הלשון'],
+                correct: 0,
+                exp: 'אלופים! עצם הירך היא הארוכה והחזקה ביותר.'
+            },
+            {
+                q: 'עם כמה עצמות בערך נולד תינוק?',
+                options: ['יותר מ־300 עצמות (שחלקן מתאחות ל־206)', 'רק 10 עצמות', 'בדיוק 50 עצמות', 'אין לתינוק עצמות'],
+                correct: 0,
+                exp: 'בול! ככל שגדלים, חלק מהעצמות מתאחות זו לזו.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🦴' : '💪✨');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי השלד והעצמות!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין בנושא השלד.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

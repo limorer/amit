@@ -1,123 +1,72 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>דברים שמעניינים את עמית</title>
-    <meta name="description" content="מקום לאסוף שאלות, רעיונות ודברים מגניבים לגלות וללמוד.">
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #fff8ec;
-        --card: #ffffff;
-        --text: #243044;
-        --muted: #5d6b82;
-        --accent: #6c4bd8;
-        --accent-soft: #efeaff;
-        --border: #eadfc9;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-        background: radial-gradient(circle at top right, #ffe9b8 0, transparent 34rem), var(--bg);
-        color: var(--text);
-        line-height: 1.65;
-      }
-      main {
-        width: min(960px, calc(100% - 2rem));
-        margin: 0 auto;
-        padding: 4.5rem 0 3rem;
-      }
-      .eyebrow {
-        display: inline-block;
-        padding: .25rem .75rem;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent);
-        font-weight: 700;
-        font-size: .95rem;
-      }
-      h1 {
-        margin: 1rem 0 .75rem;
-        font-size: clamp(2.4rem, 7vw, 4.5rem);
-        line-height: 1.12;
-        letter-spacing: -.02em;
-      }
-      .intro {
-        max-width: 42rem;
-        margin: 0;
-        color: var(--muted);
-        font-size: clamp(1.1rem, 2.6vw, 1.35rem);
-      }
-      h2 {
-        margin: 3rem 0 1rem;
-        font-size: clamp(1.5rem, 4vw, 2rem);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 1rem;
-      }
-      .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 1.25rem;
-        padding: 1.25rem;
-        box-shadow: 0 12px 30px rgba(96, 72, 20, .07);
-      }
-      .card .icon { font-size: 2rem; line-height: 1; }
-      .card h3 { margin: .75rem 0 .35rem; font-size: 1.2rem; }
-      .card p { margin: 0; color: var(--muted); }
-      .note {
-        margin-top: 2rem;
-        padding: 1.25rem;
-        border-radius: 1.25rem;
-        background: var(--accent-soft);
-      }
-      .note p { margin: 0; }
-      footer {
-        margin-top: 3rem;
-        color: var(--muted);
-        font-size: .95rem;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <span class="eyebrow">האתר של עמית</span>
-      <h1>דברים שמעניינים את עמית</h1>
-      <p class="intro">מקום קטן לאסוף שאלות, רעיונות ודברים מגניבים לגלות וללמוד — צעד אחר צעד, מתוך סקרנות.</p>
-
-      <h2>במה נתעניין היום?</h2>
-      <section class="grid" aria-label="נושאים להתחיל מהם">
-        <article class="card">
-          <div class="icon" aria-hidden="true">🔭</div>
-          <h3>חלל וכוכבים</h3>
-          <p>כוכבי לכת, ירחים, טלסקופים ומה מסתתר רחוק־רחוק מעלינו.</p>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🦁</div>
-          <h3>חיות וטבע</h3>
-          <p>יצורים מדהימים, מקומות פראיים והדרכים שבהן הטבע עובד.</p>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🧪</div>
-          <h3>ניסויים ומדע</h3>
-          <p>שאלות טובות, ניסויים פשוטים והסברים על איך דברים פועלים.</p>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">💡</div>
-          <h3>המצאות ורעיונות</h3>
-          <p>מכונות, בנייה, יצירה ורעיונות חדשים שאפשר לנסות בעצמנו.</p>
-        </article>
-      </section>
-
-      <section class="note">
-        <p><strong>זה רק העמוד הראשון.</strong> מכאן נוסיף עמודים, תמונות וקישורים על הדברים שעמית הכי אוהב.</p>
-      </section>
-
-      <footer>נבנה באהבה, בשביל הסקרנות של עמית.</footer>
-    </main>
-  </body>
-</html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דברים שמעניינים את עמית</title>
+<meta name="description" content="מצגות אינטראקטיביות במדעים, מאורגנות לפי תחומי עניין.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#fff8ec;color:#243044;line-height:1.6}
+main{width:min(980px,calc(100% - 2rem));margin:auto;padding:3.2rem 0}
+.badge{display:inline-block;background:#efeaff;color:#6c4bd8;font-weight:700;border-radius:999px;padding:.25rem .8rem}
+h1{font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.12;margin:1rem 0 .6rem}
+.intro{color:#5d6b82;font-size:1.2rem;max-width:44rem}
+.cubes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;margin-top:2rem}
+.cube{appearance:none;border:1px solid #eadfc9;background:#fff;border-radius:1.4rem;padding:1.6rem 1.2rem;text-align:right;cursor:pointer;box-shadow:0 12px 30px rgba(96,72,20,.08);font:inherit;color:inherit;min-height:190px}
+.cube:hover,.cube:focus-visible{outline:3px solid #6c4bd8;outline-offset:2px}
+.cube .icon{font-size:2.6rem}.cube h2{margin:.6rem 0 .25rem;font-size:1.45rem}.cube p{margin:0;color:#5d6b82}
+.count{display:inline-block;margin-top:.8rem;background:#efeaff;color:#6c4bd8;font-weight:700;border-radius:999px;padding:.12rem .65rem;font-size:.92rem}
+.back{appearance:none;border:0;background:#6c4bd8;color:#fff;border-radius:999px;padding:.55rem 1.1rem;font:inherit;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;margin-top:1.4rem}
+.card{display:block;background:#fff;border:1px solid #eadfc9;border-radius:1.15rem;padding:1.15rem;box-shadow:0 10px 26px rgba(96,72,20,.07);color:inherit;text-decoration:none}
+.card:hover,.card:focus-visible{outline:3px solid #6c4bd8;outline-offset:2px}
+.card .icon{font-size:1.9rem}.card h3{margin:.5rem 0 0;font-size:1.14rem}
+.hidden{display:none}footer{margin-top:3rem;color:#5d6b82}
+</style></head><body><main>
+<section id="home">
+<span class="badge">האתר של עמית</span>
+<h1>דברים שמעניינים את עמית</h1>
+<p class="intro">בוחרים קובייה של נושא ראשי, ואז מגלים את תתי־הנושאים שבתוכה.</p>
+<div class="cubes" id="cubes"></div>
+</section>
+<section id="category" class="hidden">
+<button class="back" id="back">→ חזרה לכל הנושאים</button>
+<h1 id="catTitle"></h1><p class="intro" id="catDesc"></p>
+<div class="grid" id="items"></div>
+</section>
+<footer>נבנה באהבה, בשביל הסקרנות של עמית.</footer>
+</main>
+<script>
+const cats=[{"id": "earth", "icon": "🌍", "title": "כדור הארץ", "desc": "מה יש מתחת לרגליים וסביבנו", "items": [{"icon": "🌋", "title": "שכבות כדור הארץ", "file": "earth_layers_presentation.html"}, {"icon": "🌐", "title": "הספירות של כדור הארץ", "file": "earth_spheres_presentation.html"}]}, {"id": "science", "icon": "🧪", "title": "מדע", "desc": "כוחות, אור, קול, חומרים וחלל", "items": [{"icon": "🧭", "title": "מגנטים ומצפנים", "file": "magnets_compasses_presentation.html"}, {"icon": "🔦", "title": "אור, צללים ומה שביניהם", "file": "light_shadows_presentation.html"}, {"icon": "🔊", "title": "קול וגלים", "file": "sound_waves_presentation.html"}, {"icon": "🧊", "title": "מצבי צבירה ושינויים בחומר", "file": "states_of_matter_changes_presentation.html"}, {"icon": "🏎️", "title": "כוחות, חיכוך ומהירות", "file": "forces_friction_speed_presentation.html"}, {"icon": "🛰️", "title": "לוויינים וטלסקופים", "file": "satellites_telescopes_presentation.html"}]}, {"id": "body", "icon": "🧠", "title": "גוף האדם", "desc": "איך הגוף שלנו עובד מבפנים", "items": [{"icon": "🧠", "title": "המוח כמרכז הבקרה", "file": "brain_control_center_presentation.html"}, {"icon": "⚡", "title": "מערכת העצבים והרפלקסים", "file": "nervous_system_reflexes_presentation.html"}, {"icon": "🫁", "title": "הריאות והנשימה", "file": "lungs_breathing_presentation.html"}, {"icon": "🍎", "title": "מסע האוכל במערכת העיכול", "file": "digestive_system_presentation.html"}, {"icon": "🦴", "title": "השלד", "file": "skeleton_presentation.html"}, {"icon": "💪", "title": "שרירים, גידים ומפרקים", "file": "muscles_tendons_joints_presentation.html"}, {"icon": "🛡️", "title": "מערכת החיסון", "file": "immune_system_presentation.html"}, {"icon": "✋", "title": "העור", "file": "skin_presentation.html"}, {"icon": "👂", "title": "האוזן הפנימית ושיווי משקל", "file": "inner_ear_balance_presentation.html"}, {"icon": "🦠", "title": "מיקרוביום", "file": "microbiome_presentation.html"}]}, {"id": "tech", "icon": "💡", "title": "טכנולוגיה", "desc": "רעיונות מהטבע ומכשירים חכמים", "items": [{"icon": "🦎", "title": "ביומימיקרי — להעתיק מהטבע", "file": "biomimicry_nature_inventions_presentation.html"}, {"icon": "📡", "title": "חיישנים סביבנו", "file": "sensors_around_us_presentation.html"}, {"icon": "🌐", "title": "רשתות, תקשורת ומידע", "file": "networks_communication_data_presentation.html"}]}];
+const cubes=document.getElementById('cubes');
+function show(c,push=true){
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('category').classList.remove('hidden');
+ document.getElementById('catTitle').textContent=c.icon+' '+c.title;
+ document.getElementById('catDesc').textContent=c.desc+' — בוחרים תת־נושא:';
+ const items=document.getElementById('items');items.innerHTML='';
+ c.items.forEach(i=>{
+  const a=document.createElement('a');a.className='card';a.href=i.file;
+  a.innerHTML=`<div class="icon">${i.icon}</div><h3>${i.title}</h3>`;
+  items.appendChild(a);
+ });
+ if(push) history.pushState(null,'','#'+c.id);
+ window.scrollTo(0,0);
+}
+function home(push=true){
+ document.getElementById('category').classList.add('hidden');
+ document.getElementById('home').classList.remove('hidden');
+ if(push) history.pushState(null,'','#');
+ window.scrollTo(0,0);
+}
+cats.forEach(c=>{
+ const b=document.createElement('button');b.className='cube';
+ b.innerHTML=`<div class="icon">${c.icon}</div><h2>${c.title}</h2><p>${c.desc}</p><span class="count">${c.items.length} תתי־נושאים</span>`;
+ b.onclick=()=>show(c);cubes.appendChild(b);
+});
+document.getElementById('back').onclick=()=>home();
+window.addEventListener('popstate',()=>{
+ const c=cats.find(x=>x.id===location.hash.slice(1));
+ if(c) show(c,false); else home(false);
+});
+const start=cats.find(x=>x.id===location.hash.slice(1));
+if(start) show(start,false);
+</script></body></html>

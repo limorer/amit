@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>חיישנים סביבנו | מדעים ליסודי</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #eef2ff 50%, #ecfdf5 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --blue: #2563eb;
+            --blue-light: #dbeafe;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --cyan: #06b6d4;
+            --cyan-light: #cffafe;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Arial Hebrew", "Varela Round", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* כיבוד הפחתת תנועה */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--sky);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #2563eb, #06b6d4, #059669);
+        }
+
+        .slide-counter {
+            background: var(--sky-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #2563eb, #06b6d4, #059669, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #bae6fd;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-phone { border-color: #c7d2fe; }
+        .slide-temp { border-color: #fed7aa; }
+        .slide-elev { border-color: #a7f3d0; }
+        .slide-more { border-color: #fde68a; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 530px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: var(--sky-light); color: #0369a1; }
+        .badge-indigo { background: var(--indigo-light); color: #3730a3; }
+        .badge-orange { background: var(--orange-light); color: #c2410c; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.6rem, 2.9vw, 2.25rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.4vw, 1.16rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #fff;
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--indigo); }
+        .ctrl-btn.active-indigo { background: var(--indigo); border-color: #3730a3; color: #fff; }
+        .ctrl-btn.active-emerald { background: var(--emerald); border-color: #047857; color: #fff; }
+        .ctrl-btn.active-orange { background: var(--orange); border-color: #c2410c; color: #fff; }
+        .ctrl-btn.active-rose { background: var(--rose); border-color: #9f1239; color: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .room-obj {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+        .room-obj:hover { filter: drop-shadow(0 0 10px rgba(2, 132, 199, 0.75)); }
+        .room-obj.selected { filter: drop-shadow(0 0 14px rgba(234, 88, 12, 0.9)); }
+
+        /* טבלת השוואה קצרה לחושים */
+        .sense-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .sense-chip {
+            background: #f0f9ff;
+            border: 2px solid #7dd3fc;
+            color: #0369a1;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        /* סליידר טמפרטורה */
+        .slider-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 900;
+            font-size: 1.05rem;
+            color: var(--navy);
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            background: linear-gradient(270deg, #ef4444, #f59e0b, #10b981, #0ea5e9);
+            outline: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid var(--navy);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        /* אנימציית זרימת חשמל במדחום */
+        @keyframes sparkFlow {
+            from { stroke-dashoffset: 36; }
+            to { stroke-dashoffset: 0; }
+        }
+        .elec-flow {
+            stroke-dasharray: 8 6;
+            animation: sparkFlow 0.8s linear infinite;
+        }
+
+        /* כרטיסיות נפתחות בשקף 5 */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--amber);
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.14);
+        }
+
+        .flip-card.open {
+            background: #fffbeb;
+            border-color: var(--amber);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #b45309;
+            background: var(--amber-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #fcd34d;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.18rem, 2vw, 1.44rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #d1fae5);
+            border: 4px solid #38bdf8;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bae6fd; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #2563eb, #06b6d4);
+            color: #fff;
+            border-bottom: 4px solid #1e3a8a;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.78);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">📡</div>
+                <div>
+                    <div class="brand-series">מדעים ליסודי</div>
+                    <h1>חיישנים סביבנו</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: החושים של המכונות
+        ==================================== -->
+        <section class="slide active" data-title="החושים של המכונות">
+            <div class="slide-content">
+                <div class="badge badge-sky">👀 שקף 1 • מבט כללי</div>
+                <h2>החושים של המכונות</h2>
+                <p class="lead">
+                    לנו יש <strong>חושים</strong> שעוזרים לנו להבין את העולם. גם למכשירים חכמים יש "חושים" אלקטרוניים שנקראים <strong>חיישנים</strong>!
+                </p>
+
+                <div class="sense-chips">
+                    <span class="sense-chip">👀 עין ⬅️ חיישן אור ומצלמה</span>
+                    <span class="sense-chip">👂 אוזן ⬅️ מיקרופון</span>
+                    <span class="sense-chip">✋ עור ⬅️ חיישן חום ומגע</span>
+                </div>
+
+                <div class="part-btns" id="roomBtns">
+                    <button type="button" class="part-btn" onclick="selectRoomObj('phone', this)">📱 טלפון חכם</button>
+                    <button type="button" class="part-btn" onclick="selectRoomObj('therm', this)">🌡️ מדחום דיגיטלי</button>
+                    <button type="button" class="part-btn" onclick="selectRoomObj('elev', this)">🛗 מעלית</button>
+                </div>
+
+                <div class="hint-pill" id="roomInfo" style="background:#0369a1;">
+                    👆 לחצו על כל מכשיר באיור (או על הכפתורים) כדי לגלות איזה חיישן מסתתר בתוכו!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="איור אינטראקטיבי של טלפון חכם, מדחום דיגיטלי ומעלית">
+                    <rect width="460" height="300" fill="#e0f2fe"/>
+                    <rect x="0" y="232" width="460" height="68" fill="#cbd5e1"/>
+                    <text x="230" y="34" text-anchor="middle" fill="#0369a1" font-size="16" font-weight="900">מצאו את החיישנים בחדר:</text>
+
+                    <!-- טלפון חכם (שמאל) -->
+                    <g id="room-phone" class="room-obj" onclick="selectRoomObj('phone')">
+                        <rect x="34" y="88" width="96" height="156" rx="18" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+                        <rect x="44" y="106" width="76" height="114" rx="8" fill="#dbeafe"/>
+                        <text x="82" y="168" text-anchor="middle" font-size="38">📱</text>
+                        <circle cx="82" cy="232" r="5" fill="#94a3b8"/>
+                        <text x="82" y="270" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">טלפון חכם</text>
+                    </g>
+
+                    <!-- מדחום דיגיטלי (מרכז) -->
+                    <g id="room-therm" class="room-obj" onclick="selectRoomObj('therm')">
+                        <rect x="190" y="72" width="80" height="172" rx="34" fill="#ffffff" stroke="#fb923c" stroke-width="4"/>
+                        <rect x="206" y="112" width="48" height="44" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+                        <text x="230" y="140" text-anchor="middle" fill="#065f46" font-size="14" font-weight="900">36.6°</text>
+                        <circle cx="230" cy="196" r="18" fill="#ef4444"/>
+                        <text x="230" y="270" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">מדחום דיגיטלי</text>
+                    </g>
+
+                    <!-- מעלית (ימין) -->
+                    <g id="room-elev" class="room-obj" onclick="selectRoomObj('elev')">
+                        <rect x="314" y="76" width="114" height="162" rx="12" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+                        <rect x="328" y="96" width="40" height="138" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <rect x="374" y="96" width="40" height="138" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+                        <rect x="348" y="80" width="46" height="12" rx="4" fill="#10b981"/>
+                        <text x="371" y="270" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="900">מעלית</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: איך טלפון יודע לסובב מסך?
+        ==================================== -->
+        <section class="slide slide-phone" data-title="איך טלפון מסובב מסך?">
+            <div class="slide-content">
+                <div class="badge badge-indigo">📱 שקף 2 • מד תאוצה (חיישן תנועה)</div>
+                <h2>איך טלפון יודע לסובב מסך?</h2>
+                <p class="lead">
+                    בתוך הטלפון מסתתר שבב זעיר בשם <strong>מד תאוצה</strong>. בתוכו יש משקולת קטנטנה בין קפיצים! כשמסובבים את הטלפון, <strong>כוח המשיכה</strong> מושך אותה למטה – והיא שולחת אות לסובב את המסך!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-indigo" id="btnPortrait" onclick="rotatePhone('portrait')">📱 אנכי (Portrait)</button>
+                        <button type="button" class="ctrl-btn" id="btnLandscape" onclick="rotatePhone('landscape')">📲 אופקי (Landscape)</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="phoneHint" style="background:#3730a3;">
+                    📱 מצב אנכי: כוח המשיכה מושך את המשקולת למטה – והטלפון מציג את התמונה לאורך!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="סימולציה של סיבוב טלפון חכם ותקריב של מד תאוצה עם משקולת וקפיצים">
+                    <rect width="460" height="300" fill="#eef2ff"/>
+
+                    <!-- טלפון חיצוני מסתובב -->
+                    <g id="phoneDevice" style="transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 120px 150px;" transform="rotate(0)">
+                        <rect x="70" y="64" width="100" height="172" rx="18" fill="#1e293b" stroke="#4f46e5" stroke-width="5"/>
+                        <rect x="80" y="80" width="80" height="134" rx="8" fill="#dbeafe"/>
+                        <text id="phoneScreenEmoji" x="120" y="152" text-anchor="middle" font-size="38">🖼️</text>
+                    </g>
+                    <text x="120" y="274" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="900">הטלפון שלכם</text>
+
+                    <!-- חץ קישור לשבב -->
+                    <path d="M188,150 L226,150" stroke="#4f46e5" stroke-width="4" stroke-dasharray="6 5"/>
+
+                    <!-- תקריב שבב מד תאוצה -->
+                    <rect x="234" y="48" width="202" height="202" rx="22" fill="#0f172a" stroke="#6366f1" stroke-width="5"/>
+                    <text x="335" y="76" text-anchor="middle" fill="#c7d2fe" font-size="13" font-weight="900">🔍 בתוך שבב מד התאוצה</text>
+
+                    <!-- קפיצים -->
+                    <line id="springTop" x1="335" y1="92" x2="335" y2="174" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4"/>
+                    <line id="springLeft" x1="256" y1="154" x2="335" y2="154" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6 4" opacity="0.35"/>
+
+                    <!-- כדור / משקולת זעירה -->
+                    <circle id="sensorBall" cx="335" cy="186" r="22" fill="#f59e0b" stroke="#fef3c7" stroke-width="4" style="transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);"/>
+                    <text id="sensorSignalText" x="335" y="234" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="800">אות חשמלי: מצב אנכי ⬇️</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: איך מדחום דיגיטלי מודד חום?
+        ==================================== -->
+        <section class="slide slide-temp" data-title="איך מדחום מודד חום?">
+            <div class="slide-content">
+                <div class="badge badge-orange">🌡️ שקף 3 • חיישן טמפרטורה</div>
+                <h2>איך מדחום דיגיטלי מודד חום?</h2>
+                <p class="lead">
+                    בקצה המדחום יש חיישן זעיר (<strong>תרמיסטור</strong>). כשהחיישן מתחמם או מתקרר, <strong>החשמל זורם דרכו אחרת</strong> – והמדחום הופך את השינוי למספר על המסך!
+                </p>
+
+                <div class="control-panel">
+                    <div class="slider-wrap">
+                        <div class="slider-header">
+                            <span>הזיזו כדי לשנות טמפרטורה:</span>
+                            <span id="tempValueText" style="color:#059669;">36.6°C</span>
+                        </div>
+                        <input type="range" id="tempSlider" min="35.0" max="41.0" step="0.1" value="36.6" oninput="updateTemp(this.value)">
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="tempHint" style="background:#059669;">
+                    😊 חום גוף תקין! זרם החשמל בחיישן מאוזן והמסך מראה ירוק.
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="סימולציה של מדחום דיגיטלי ותקריב חיישן טמפרטורה">
+                    <rect width="460" height="300" fill="#fff7ed"/>
+
+                    <!-- גוף המדחום -->
+                    <rect x="40" y="64" width="380" height="84" rx="42" fill="#ffffff" stroke="#cbd5e1" stroke-width="5"/>
+                    <!-- קצה מתכת (החיישן) -->
+                    <path d="M36,106 L82,80 L82,132 Z" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+                    <!-- צג דיגיטלי -->
+                    <rect id="thermScreenBg" x="150" y="78" width="166" height="56" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="4" style="transition: all 0.3s ease;"/>
+                    <text id="thermScreenNum" x="233" y="116" text-anchor="middle" fill="#065f46" font-size="28" font-weight="900">36.6°C</text>
+
+                    <!-- תקריב זרם חשמלי בקצה החיישן -->
+                    <rect x="52" y="176" width="356" height="98" rx="20" fill="#0f172a" stroke="#f97316" stroke-width="4"/>
+                    <text x="230" y="202" text-anchor="middle" fill="#fed7aa" font-size="13" font-weight="900">🔍 בתוך קצה החיישן: כך זורם החשמל</text>
+                    <path id="thermWire" d="M84,238 L376,238" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" class="elec-flow"/>
+                    <text id="thermFlowLabel" x="230" y="264" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="800">זרם בינוני ויציב – מצב תקין</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: איך מעלית עוצרת בקומה הנכונה?
+        ==================================== -->
+        <section class="slide slide-elev" data-title="איך מעלית עוצרת בקומה הנכונה?">
+            <div class="slide-content">
+                <div class="badge badge-emerald">🛗 שקף 4 • חיישני מיקום ואור</div>
+                <h2>איך מעלית עוצרת בקומה הנכונה?</h2>
+                <p class="lead">
+                    בפיר המעלית יש <strong>חיישני מיקום מגנטיים</strong> בכל קומה שמספרים למחשב איפה התא נמצא. ובדלתות יש <strong>קרן אור בלתי נראית</strong> ששומרת שהדלת לא תיסגר על אף אחד!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn" onclick="goToFloor(1)">קומה 1</button>
+                        <button type="button" class="ctrl-btn" onclick="goToFloor(2)">קומה 2</button>
+                        <button type="button" class="ctrl-btn" onclick="goToFloor(3)">קומה 3</button>
+                        <button type="button" class="ctrl-btn active-emerald" onclick="goToFloor(4)">קומה 4</button>
+                    </div>
+                    <button type="button" class="btn-primary" id="doorToggleBtn" onclick="toggleElevatorDoor()">🚪 דלת נפתחת / נסגרת (בדיקת קרן אור)</button>
+                </div>
+
+                <div class="hint-pill" id="elevHint" style="background:#047857;">
+                    🛗 המעלית בקומה 4! חיישן המיקום של קומה 4 נדלק בירוק.
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="פיר מעלית עם 4 קומות וחיישני מיקום ואור">
+                    <rect width="460" height="300" fill="#ecfdf5"/>
+
+                    <!-- פיר המעלית -->
+                    <rect x="130" y="18" width="200" height="264" rx="14" fill="#cbd5e1" stroke="#334155" stroke-width="5"/>
+
+                    <!-- סימוני קומות וחיישנים -->
+                    <g font-size="14" font-weight="900" fill="#0f172a">
+                        <text x="90" y="64" text-anchor="middle">קומה 4</text>
+                        <circle id="fSensor4" cx="352" cy="58" r="10" fill="#10b981" stroke="#065f46" stroke-width="3"/>
+
+                        <text x="90" y="126" text-anchor="middle">קומה 3</text>
+                        <circle id="fSensor3" cx="352" cy="120" r="10" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+
+                        <text x="90" y="188" text-anchor="middle">קומה 2</text>
+                        <circle id="fSensor2" cx="352" cy="182" r="10" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+
+                        <text x="90" y="250" text-anchor="middle">קומה 1</text>
+                        <circle id="fSensor1" cx="352" cy="244" r="10" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+                    </g>
+                    <text x="405" y="156" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">חיישני</text>
+                    <text x="405" y="172" text-anchor="middle" fill="#047857" font-size="12" font-weight="800">מיקום</text>
+
+                    <!-- תא המעלית -->
+                    <g id="elevCabin" style="transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)">
+                        <rect x="148" y="32" width="164" height="52" rx="10" fill="#0284c7" stroke="#075985" stroke-width="4"/>
+                        <!-- דלתות -->
+                        <rect id="doorLeft" x="156" y="40" width="70" height="36" rx="4" fill="#bae6fd" style="transition: width 0.4s ease;"/>
+                        <rect id="doorRight" x="234" y="40" width="70" height="36" rx="4" fill="#bae6fd" style="transition: all 0.4s ease;"/>
+                        <!-- קרן אור בטיחותית (מופיעה כשהדלת נפתחת) -->
+                        <line id="safetyBeam" x1="156" y1="68" x2="304" y2="68" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 4" opacity="0"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עוד חיישנים מפתיעים ביומיום
+        ==================================== -->
+        <section class="slide slide-more column-layout" data-title="עוד חיישנים מפתיעים">
+            <div style="text-align:center;">
+                <div class="badge badge-amber" style="margin:0 auto 8px;">✨ שקף 5 • חיישנים בכל מקום</div>
+                <h2>עוד חיישנים מפתיעים ביומיום</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות איך החיישן שבה עובד!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🚪</div>
+                    <h3>דלת אוטומטית בסופר</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>חיישן תנועה!</strong> הוא מזהה שמישהו מתקרב לדלת ושולח פקודה מהירה לפתוח אותה אוטומטית!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">💡</div>
+                    <h3>תאורת רחוב חכמה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>חיישן אור!</strong> כשהשמש שוקעת ונהיה חשוך, החיישן מרגיש שאין אור ומדליק את הפנסים ברחוב!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">⌚</div>
+                    <h3>שעון חכם וטלפון</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>חיישן דופק / קרבה!</strong> בשעון הוא מודד דופק עם אור, ובטלפון הוא מכבה את המסך כשמקרבים לאוזן!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🤖</div>
+                    <h3>רובוט שואב</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>חיישן מכשולים ומגע!</strong> הוא מזהה קירות, כיסאות ומדרגות – ומסתובב כדי לא להתנגש או ליפול!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי החיישנים!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#0369a1;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.18, type = 'triangle', vol = 0.09) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.13);
+                setTimeout(() => playFreq(659.25, 0.13), 80);
+                setTimeout(() => playFreq(783.99, 0.24), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        function playElevatorDing() {
+            if (!soundOn) return;
+            playFreq(880, 0.35, 'sine', 0.11);
+            setTimeout(() => playFreq(1174.66, 0.45, 'sine', 0.09), 180);
+        }
+
+        // --- שקף 1: בחירת מכשיר בחדר ---
+        const roomData = {
+            phone: { text: '📱 טלפון חכם: יש בו חיישני תנועה, אור וקרבה – הוא יודע לסובב מסך ולהתאים בהירות!', color: '#3730a3' },
+            therm: { text: '🌡️ מדחום דיגיטלי: יש בקצה שלו חיישן טמפרטורה שמזהה חום ומציג מספר מדויק!', color: '#c2410c' },
+            elev: { text: '🛗 מעלית: יש בה חיישני מיקום לעצירה מדויקת וקרן אור בטיחותית בדלתות!', color: '#047857' }
+        };
+
+        function selectRoomObj(key, btnEl) {
+            const info = roomData[key];
+            const pill = document.getElementById('roomInfo');
+            pill.textContent = info.text;
+            pill.style.background = info.color;
+
+            document.querySelectorAll('.room-obj').forEach(el => el.classList.remove('selected'));
+            document.getElementById('room-' + key).classList.add('selected');
+
+            document.querySelectorAll('#roomBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(580, 0.12);
+        }
+
+        // --- שקף 2: סיבוב טלפון ומד תאוצה ---
+        function rotatePhone(mode) {
+            const phone = document.getElementById('phoneDevice');
+            const ball = document.getElementById('sensorBall');
+            const sig = document.getElementById('sensorSignalText');
+            const hint = document.getElementById('phoneHint');
+            const sTop = document.getElementById('springTop');
+            const sLeft = document.getElementById('springLeft');
+
+            document.getElementById('btnPortrait').className = 'ctrl-btn' + (mode === 'portrait' ? ' active-indigo' : '');
+            document.getElementById('btnLandscape').className = 'ctrl-btn' + (mode === 'landscape' ? ' active-emerald' : '');
+
+            if (mode === 'portrait') {
+                phone.setAttribute('transform', 'rotate(0)');
+                ball.setAttribute('cx', '335');
+                ball.setAttribute('cy', '186');
+                sTop.setAttribute('opacity', '1');
+                sLeft.setAttribute('opacity', '0.35');
+                sig.textContent = 'אות חשמלי: מצב אנכי ⬇️';
+                hint.style.background = '#3730a3';
+                hint.textContent = '📱 מצב אנכי: כוח המשיכה מושך את המשקולת למטה – והטלפון מציג את התמונה לאורך!';
+                playFreq(480, 0.16, 'sine');
+            } else {
+                phone.setAttribute('transform', 'rotate(-90)');
+                ball.setAttribute('cx', '296');
+                ball.setAttribute('cy', '154');
+                sTop.setAttribute('opacity', '0.35');
+                sLeft.setAttribute('opacity', '1');
+                sig.textContent = 'אות חשמלי: מצב אופקי ⬅️';
+                hint.style.background = '#047857';
+                hint.textContent = '📲 מצב אופקי: כשסובבתם את הטלפון, המשקולת זזה הצידה ושלחה אות לסובב את המסך!';
+                playFreq(680, 0.16, 'sine');
+            }
+        }
+
+        // --- שקף 3: סליידר טמפרטורה ---
+        function updateTemp(val) {
+            const t = parseFloat(val);
+            const valText = document.getElementById('tempValueText');
+            const num = document.getElementById('thermScreenNum');
+            const bg = document.getElementById('thermScreenBg');
+            const wire = document.getElementById('thermWire');
+            const flow = document.getElementById('thermFlowLabel');
+            const hint = document.getElementById('tempHint');
+
+            const str = t.toFixed(1) + '°C';
+            valText.textContent = str;
+            num.textContent = str;
+
+            if (t < 36.1) {
+                valText.style.color = '#0284c7';
+                bg.setAttribute('fill', '#e0f2fe'); bg.setAttribute('stroke', '#0284c7');
+                num.setAttribute('fill', '#0369a1');
+                wire.setAttribute('stroke', '#38bdf8');
+                flow.textContent = 'זרם איטי יותר – טמפרטורה נמוכה/קרירה';
+                hint.style.background = '#0369a1';
+                hint.textContent = '🧊 קריר מהרגיל! השינוי בחום משנה את זרם החשמל בקצה החיישן.';
+            } else if (t <= 37.4) {
+                valText.style.color = '#059669';
+                bg.setAttribute('fill', '#d1fae5'); bg.setAttribute('stroke', '#059669');
+                num.setAttribute('fill', '#065f46');
+                wire.setAttribute('stroke', '#10b981');
+                flow.textContent = 'זרם בינוני ויציב – מצב תקין';
+                hint.style.background = '#059669';
+                hint.textContent = '😊 חום גוף תקין! זרם החשמל בחיישן מאוזן והמסך מראה ירוק.';
+            } else {
+                valText.style.color = '#e11d48';
+                bg.setAttribute('fill', '#ffe4e6'); bg.setAttribute('stroke', '#e11d48');
+                num.setAttribute('fill', '#9f1239');
+                wire.setAttribute('stroke', '#fb7185');
+                flow.textContent = 'זרם מהיר וחזק – החיישן זיהה חום!';
+                hint.style.background = '#be123c';
+                hint.textContent = '🤒 חום גבוה! כשהקצה מתחמם, זרימת החשמל משתנה והמסך מתריע באדום.';
+            }
+        }
+
+        // --- שקף 4: מעלית, חיישני מיקום וקרן אור ---
+        let doorOpen = false;
+        const floorY = { 4: 0, 3: 62, 2: 124, 1: 186 };
+
+        function goToFloor(floor) {
+            const cabin = document.getElementById('elevCabin');
+            cabin.setAttribute('transform', `translate(0, ${floorY[floor]})`);
+
+            for (let i = 1; i <= 4; i++) {
+                const s = document.getElementById('fSensor' + i);
+                s.setAttribute('fill', i === floor ? '#10b981' : '#94a3b8');
+                s.setAttribute('stroke', i === floor ? '#065f46' : '#475569');
+            }
+
+            const hint = document.getElementById('elevHint');
+            hint.style.background = '#047857';
+            hint.textContent = `🛗 המעלית בדרך... והנה עצרה בדיוק בקומה ${floor}! חיישן המיקום נדלק בירוק.`;
+            setTimeout(() => playElevatorDing(), 650);
+        }
+
+        function toggleElevatorDoor() {
+            doorOpen = !doorOpen;
+            const dL = document.getElementById('doorLeft');
+            const dR = document.getElementById('doorRight');
+            const beam = document.getElementById('safetyBeam');
+            const hint = document.getElementById('elevHint');
+
+            if (doorOpen) {
+                dL.setAttribute('width', '20');
+                dR.setAttribute('x', '284'); dR.setAttribute('width', '20');
+                beam.setAttribute('opacity', '1');
+                hint.style.background = '#c2410c';
+                hint.textContent = '🚨 הדלת פתוחה! קרן האור הבלתי נראית פועלת כדי שהדלת לא תיסגר על אף אחד.';
+                playFreq(620, 0.14);
+            } else {
+                dL.setAttribute('width', '70');
+                dR.setAttribute('x', '234'); dR.setAttribute('width', '70');
+                beam.setAttribute('opacity', '0');
+                hint.style.background = '#047857';
+                hint.textContent = '🚪 אף אחד לא חוסם את קרן האור – הדלתות נסגרו בבטחה!';
+                playFreq(420, 0.14);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(520, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'למה דומים החיישנים שיש במכשירים חכמים?',
+                options: ['לחושים שלנו (עין, אוזן, עור)', 'לגלגלים של מכונית', 'לדפים של מחברת', 'רק לסוללה'],
+                correct: 0,
+                exp: 'מצוין! חיישנים הם "החושים" שעוזרים למכונות להרגיש אור, חום, תנועה וקול.'
+            },
+            {
+                q: 'מה זז בתוך שבב מד התאוצה בטלפון כשמסובבים אותו?',
+                options: ['משקולת זעירה בין קפיצים', 'טיפת מים קרה', 'נורת לד צבעונית', 'מאוורר קטן'],
+                correct: 0,
+                exp: 'כל הכבוד! כוח המשיכה מזיז את המשקולת והיא שולחת אות לסובב את המסך.'
+            },
+            {
+                q: 'איך מדחום דיגיטלי יודע מה הטמפרטורה?',
+                options: ['זרם החשמל בקצה החיישן משתנה לפי החום', 'הוא שואל את המזגן', 'הוא מנחש לפי הצבע בחדר', 'הוא מודד את המשקל שלנו'],
+                correct: 0,
+                exp: 'נכון מאוד! התרמיסטור בקצה המדחום משנה את זרימת החשמל כשהוא מתחמם או מתקרר.'
+            },
+            {
+                q: 'מה תפקיד קרן האור הבלתי נראית בדלתות המעלית?',
+                options: ['למנוע מהדלת להיסגר על אדם שעובר בפתח', 'להדליק מוזיקה במעלית', 'לצבוע את הקירות', 'להוריד את המעלית מהר יותר'],
+                correct: 0,
+                exp: 'אלופים! אם מישהו חוסם את קרן האור, המעלית יודעת לעצור ולפתוח את הדלתות.'
+            },
+            {
+                q: 'איזה חיישן מדליק את תאורת הרחוב אוטומטית כשהשמש שוקעת?',
+                options: ['חיישן אור', 'חיישן חום', 'חיישן דופק', 'חיישן קול'],
+                correct: 0,
+                exp: 'בול! חיישן האור מרגיש שנהיה חשוך ומדליק את הפנסים.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏📡' : '💪⚡');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי החיישנים!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין בחיישני תנועה, חום, מיקום ואור.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

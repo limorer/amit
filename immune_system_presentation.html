@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת החיסון – צבא ההגנה של הגוף | מצגת מדעים אינטראקטיבית</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #eff6ff 0%, #f0fdfa 50%, #f5f3ff 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --blue: #2563eb;
+            --blue-light: #dbeafe;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --orange: #ea580c;
+            --orange-light: #ffedd5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Varela Round", "Arial Rounded MT Bold", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        /* סרגל עליון ופס התקדמות */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #99f6e4;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0d9488, #2563eb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.2;
+        }
+
+        .brand p {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--teal);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0d9488, #2563eb, #7c3aed);
+        }
+
+        .slide-counter {
+            background: var(--teal-light);
+            color: #0f766e;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #0d9488, #2563eb, #059669, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #99f6e4;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-wall { border-color: #bfdbfe; }
+        .slide-cells { border-color: #a7f3d0; }
+        .slide-memory { border-color: #ddd6fe; }
+        .slide-facts { border-color: #fde68a; }
+        .slide-quiz { border-color: #c4b5fd; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-teal { background: var(--teal-light); color: #0f766e; }
+        .badge-blue { background: var(--blue-light); color: #1d4ed8; }
+        .badge-emerald { background: var(--emerald-light); color: #047857; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+
+        .slide h2 {
+            font-size: clamp(1.65rem, 3vw, 2.35rem);
+            font-weight: 900;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.04rem, 1.45vw, 1.18rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: clamp(1rem, 1.28vw, 1.08rem);
+            border: 2px solid #e2e8f0;
+        }
+
+        .info-list .icon { font-size: 1.4rem; flex-shrink: 0; }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.96rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי חלקים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--teal);
+            border-color: var(--teal);
+            color: #fff;
+        }
+
+        .imm-part {
+            cursor: pointer;
+            transition: filter 0.2s ease;
+        }
+
+        .imm-part:hover {
+            filter: drop-shadow(0 0 8px #14b8a6) brightness(1.08);
+        }
+
+        .imm-part.selected {
+            filter: drop-shadow(0 0 12px #f59e0b) brightness(1.12);
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 125px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--purple); }
+        .ctrl-btn.active-purple {
+            background: var(--purple);
+            border-color: #6b21a8;
+            color: #ffffff;
+        }
+        .ctrl-btn.active-emerald {
+            background: var(--emerald);
+            border-color: #047857;
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d9488, #2563eb);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(13, 148, 136, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #ea580c, #e11d48);
+            box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+        }
+
+        /* אנימציות SVG */
+        .smooth-trans {
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* מד מהירות בשקף 4 */
+        .speed-box {
+            width: 100%;
+            background: #fff;
+            border: 2.5px solid #e9d5ff;
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .speed-track {
+            width: 100%;
+            height: 22px;
+            background: #f1f5f9;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #cbd5e1;
+        }
+
+        .speed-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.1s linear;
+        }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--amber);
+            box-shadow: 0 10px 20px rgba(217, 119, 6, 0.14);
+        }
+
+        .flip-card.open {
+            background: #fffbeb;
+            border-color: var(--amber);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.16rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #b45309;
+            background: var(--amber-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #fcd34d;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.2rem, 2vw, 1.48rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.02rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #ccfbf1, #dbeafe);
+            border: 4px solid #5eead4;
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #99f6e4; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0d9488, #2563eb);
+            color: #fff;
+            border-bottom: 4px solid #1e3a8a;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.75);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🛡️</div>
+                <div>
+                    <h1>מערכת החיסון – צבא ההגנה של הגוף</h1>
+                    <p>מצגת מדעים אינטראקטיבית • כיתות יסודי</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> / <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: מבט כללי על קווי ההגנה
+        ==================================== -->
+        <section class="slide active" data-title="צבא ההגנה של הגוף">
+            <div class="slide-content">
+                <div class="badge badge-teal">🛡️ שקף 1 • מבט כללי</div>
+                <h2>מערכת החיסון – צבא ההגנה שבתוך הגוף</h2>
+                <p class="lead">
+                    מסביבנו יש כל הזמן חיידקים ונגיפים (וירוסים) זעירים. למזלנו, בגוף שלנו פועל <strong>צבא הגנה חכם</strong> ששומר עלינו יום ולילה!
+                </p>
+                <div class="part-btns" id="immBtns">
+                    <button type="button" class="part-btn" onclick="selectImmPart('skin', this)">🧱 עור</button>
+                    <button type="button" class="part-btn" onclick="selectImmPart('tonsils', this)">👄 שקדים</button>
+                    <button type="button" class="part-btn" onclick="selectImmPart('lymph', this)">🟢 קשרי לימפה</button>
+                    <button type="button" class="part-btn" onclick="selectImmPart('marrow', this)">🦴 מח העצם</button>
+                    <button type="button" class="part-btn" onclick="selectImmPart('wbc', this)">⚪ תאי דם לבנים</button>
+                </div>
+                <div class="hint-pill" id="immInfo" style="background:#0f766e;">
+                    👆 לחצו על כל קו הגנה באיור (או על הכפתורים) כדי לגלות מה התפקיד שלו!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 380 360" role="img" aria-label="איור אינטראקטיבי של קווי ההגנה במערכת החיסון">
+                    <rect width="380" height="360" fill="#f0fdfa"/>
+
+                    <!-- דמות גוף האדם (עור = קו הגנה חיצוני) -->
+                    <g id="imm-skin" class="imm-part" onclick="selectImmPart('skin')">
+                        <circle cx="190" cy="56" r="32" fill="#fed7aa" stroke="#0d9488" stroke-width="6"/>
+                        <rect x="130" y="96" width="120" height="168" rx="42" fill="#ccfbf1" stroke="#0d9488" stroke-width="6"/>
+                        <text x="64" y="160" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="900">העור</text>
+                        <text x="64" y="178" text-anchor="middle" fill="#115e59" font-size="12" font-weight="700">(חומה חיצונית)</text>
+                    </g>
+
+                    <!-- שקדים (באזור הגרון) -->
+                    <g id="imm-tonsils" class="imm-part" onclick="selectImmPart('tonsils')">
+                        <ellipse cx="176" cy="84" rx="10" ry="7" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>
+                        <ellipse cx="204" cy="84" rx="10" ry="7" fill="#f43f5e" stroke="#9f1239" stroke-width="2.5"/>
+                        <text x="292" y="88" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="900">שקדים</text>
+                    </g>
+
+                    <!-- קשרי לימפה -->
+                    <g id="imm-lymph" class="imm-part" onclick="selectImmPart('lymph')">
+                        <circle cx="152" cy="126" r="10" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                        <circle cx="228" cy="126" r="10" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                        <circle cx="164" cy="212" r="9" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                        <circle cx="216" cy="212" r="9" fill="#10b981" stroke="#047857" stroke-width="3"/>
+                        <text x="312" y="132" text-anchor="middle" fill="#047857" font-size="14" font-weight="900">קשרי לימפה</text>
+                    </g>
+
+                    <!-- מח העצם (עצם ירך/גוף) -->
+                    <g id="imm-marrow" class="imm-part" onclick="selectImmPart('marrow')">
+                        <rect x="150" y="256" width="26" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <rect x="158" y="266" width="10" height="48" rx="5" fill="#e11d48"/>
+                        <rect x="204" y="256" width="26" height="68" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <rect x="212" y="266" width="10" height="48" rx="5" fill="#e11d48"/>
+                        <text x="296" y="295" text-anchor="middle" fill="#b45309" font-size="14" font-weight="900">מח העצם</text>
+                    </g>
+
+                    <!-- תאי דם לבנים (לוחמים נעים בדם) -->
+                    <g id="imm-wbc" class="imm-part" onclick="selectImmPart('wbc')">
+                        <circle cx="190" cy="158" r="18" fill="#ffffff" stroke="#2563eb" stroke-width="4"/>
+                        <text x="190" y="164" text-anchor="middle" font-size="16">🛡️</text>
+                        <circle cx="190" cy="196" r="11" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                        <text x="306" y="196" text-anchor="middle" fill="#1d4ed8" font-size="13" font-weight="900">תאי דם לבנים</text>
+                    </g>
+
+                    <text x="190" y="346" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="800">
+                        לחצו על האיברים כדי ללמוד על כל קו הגנה
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: קו ההגנה הראשון – החומות של הגוף
+        ==================================== -->
+        <section class="slide slide-wall" data-title="החומות של הגוף">
+            <div class="slide-content">
+                <div class="badge badge-blue">🧱 שקף 2 • קו ההגנה הראשון</div>
+                <h2>קו ההגנה הראשון: החומות של הגוף</h2>
+                <p class="lead">
+                    עוד לפני שהחיידקים והנגיפים נכנסים פנימה, הגוף מעמיד מולם <strong>חומות ומחסומים טבעיים</strong> שעוצרים את רובם!
+                </p>
+                <ul class="info-list">
+                    <li><span class="icon">🧱</span><span><strong>העור:</strong> עוטף את כל הגוף כמו חומת לבנים אטומה שלא נותנת לחיידקים לעבור.</span></li>
+                    <li><span class="icon">👃</span><span><strong>הרירית באף:</strong> "מלכודת דביקה" שלוכדת אבק וחיידקים לפני שהם מגיעים לריאות.</span></li>
+                    <li><span class="icon">💧</span><span><strong>הדמעות והרוק:</strong> שוטפים את העיניים והפה ומכילים חומרים שנלחמים בפולשים!</span></li>
+                </ul>
+                <button type="button" class="btn-primary btn-orange" style="width:fit-content;" onclick="launchInvader()">
+                    👾 פולש מנסה להיכנס!
+                </button>
+                <div class="hint-pill" id="wallStatus" style="background:#1d4ed8;">
+                    לחצו על הכפתור כדי לראות איך החומות של הגוף עוצרות את הפולש!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="סימולציית חומת עור שעוצרת פולש">
+                    <rect width="460" height="280" fill="#eff6ff"/>
+
+                    <!-- חומת ההגנה (העור, רירית, דמעות ורוק) -->
+                    <rect x="200" y="32" width="46" height="216" rx="14" fill="#0d9488" stroke="#0f766e" stroke-width="5"/>
+                    <text x="223" y="146" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900" transform="rotate(-90 223 146)">חומת ההגנה: עור • רירית • דמעות ורוק</text>
+
+                    <!-- צד הגוף הבטוח (שמאל) -->
+                    <rect x="24" y="32" width="160" height="216" rx="20" fill="#d1fae5" stroke="#10b981" stroke-width="3"/>
+                    <text x="104" y="132" text-anchor="middle" font-size="42">😊</text>
+                    <text x="104" y="176" text-anchor="middle" fill="#047857" font-size="16" font-weight="900">תוך הגוף</text>
+                    <text x="104" y="198" text-anchor="middle" fill="#065f46" font-size="13" font-weight="800">מוגן ובטוח!</text>
+
+                    <!-- פולש (חיידק/וירוס מימין) -->
+                    <g id="invaderSprite" class="smooth-trans" transform="translate(390, 140)">
+                        <circle cx="0" cy="0" r="24" fill="#ea580c" stroke="#9a3412" stroke-width="4"/>
+                        <text x="0" y="9" text-anchor="middle" font-size="26">👾</text>
+                    </g>
+
+                    <!-- ניצוץ עצירה -->
+                    <text id="blockSpark" x="260" y="110" font-size="30" opacity="0" class="smooth-trans">💥🛡️</text>
+
+                    <text x="355" y="242" text-anchor="middle" fill="#9a3412" font-size="14" font-weight="900">בחוץ: חיידקים ונגיפים</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: תאי הדם הלבנים והנוגדנים
+        ==================================== -->
+        <section class="slide slide-cells" data-title="תאי דם לבנים ונוגדנים">
+            <div class="slide-content">
+                <div class="badge badge-emerald">⚪ שקף 3 • קו ההגנה הפנימי</div>
+                <h2>תאי הדם הלבנים והנוגדנים</h2>
+                <p class="lead">
+                    ואם בכל זאת חיידק הצליח לעבור דרך שריטה או דרך הפה? כאן נכנסים לפעולה הלוחמים שבדם!
+                </p>
+                <ul class="info-list">
+                    <li><span class="icon">😋</span><span><strong>תא בלען:</strong> מזהה פולש, מקיף אותו בזרועותיו ו<strong>בולע ומפרק אותו</strong> לגמרי!</span></li>
+                    <li><span class="icon">🔑</span><span><strong>נוגדנים (בצורת Y):</strong> חלבונים חכמים שנצמדים לפולשים ומסמנים אותם כדי שייעצרו מיד!</span></li>
+                </ul>
+                <div class="toggle-row">
+                    <button type="button" class="btn-primary" onclick="runPhagoAnim()">😋 הפעל תא בלען</button>
+                    <button type="button" class="btn-primary" style="background:linear-gradient(135deg,#7c3aed,#2563eb);" onclick="runAntibodyAnim()">🔑 שגר נוגדני Y</button>
+                </div>
+                <div class="hint-pill" id="cellStatus" style="background:#047857;">
+                    לחצו על אחד הכפתורים כדי לראות את הלוחמים בפעולה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="אנימציית תא בלען ונוגדנים בצורת Y">
+                    <rect width="460" height="280" fill="#ecfdf5"/>
+
+                    <!-- אזור תא בלען (ימין) -->
+                    <g id="phagoZone">
+                        <circle id="macrophage" class="smooth-trans" cx="325" cy="138" r="54" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/>
+                        <circle cx="315" cy="126" r="6" fill="#1e3a8a"/>
+                        <circle cx="340" cy="126" r="6" fill="#1e3a8a"/>
+                        <text x="325" y="224" text-anchor="middle" fill="#1d4ed8" font-size="15" font-weight="900">תא בלען</text>
+                        <g id="bactTarget" class="smooth-trans" transform="translate(215, 138)">
+                            <circle cx="0" cy="0" r="20" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/>
+                            <text x="0" y="7" text-anchor="middle" font-size="20">🦠</text>
+                        </g>
+                    </g>
+
+                    <!-- אזור נוגדני Y (שמאל) -->
+                    <g id="antiZone">
+                        <rect x="24" y="42" width="128" height="190" rx="20" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="3"/>
+                        <text x="88" y="68" text-anchor="middle" fill="#6b21a8" font-size="14" font-weight="900">נוגדנים (Y)</text>
+                        <g id="yAntibody" class="smooth-trans" transform="translate(88, 175)">
+                            <path d="M0,22 L0,0 M0,0 L-16,-16 M0,0 L16,-16" stroke="#7c3aed" stroke-width="8" stroke-linecap="round" fill="none"/>
+                        </g>
+                        <text id="lockedVirus" x="88" y="114" text-anchor="middle" font-size="30">👾</text>
+                        <text x="88" y="218" text-anchor="middle" fill="#6b21a8" font-size="12" font-weight="800">נצמדים לפולש!</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: הזיכרון החיסוני
+        ==================================== -->
+        <section class="slide slide-memory" data-title="הזיכרון החיסוני">
+            <div class="slide-content">
+                <div class="badge badge-purple">🧠 שקף 4 • למה מחלות לא חוזרות?</div>
+                <h2>הזיכרון החיסוני</h2>
+                <p class="lead">
+                    למערכת החיסון יש <strong>זיכרון מעולה</strong>! אחרי שהיא מנצחת חיידק או נגיף, נשארים בגוף "תאי זיכרון" שזוכרים איך לחסל אותו במהירות.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-purple" id="btnFirstMeet" onclick="runMemoryRace('first')">🐢 מפגש ראשון (איטי)</button>
+                        <button type="button" class="ctrl-btn" id="btnSecondMeet" onclick="runMemoryRace('second')">⚡ מפגש שני (מהיר!)</button>
+                    </div>
+                </div>
+
+                <div class="speed-box">
+                    <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.98rem;">
+                        <span id="raceLabel">מהירות התגובה של הגוף:</span>
+                        <span id="raceTime" style="color:#6b21a8;">לחצו להפעלה</span>
+                    </div>
+                    <div class="speed-track">
+                        <div class="speed-bar" id="raceBar" style="background:linear-gradient(90deg,#7c3aed,#2563eb);"></div>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="memoryInfo" style="background:#6b21a8;">
+                    💉 גם <strong>חיסונים</strong> עובדים בדיוק ככה: הם מלמדים את תאי הזיכרון להכיר את הפולש מראש בלי שנחלה!
+                </div>
+            </div>
+
+            <div class="slide-visual" style="background:#f5f3ff; border-radius:20px; padding:28px 20px; border:3px solid #ddd6fe; text-align:center;">
+                <div style="font-size:4.2rem;" id="memoryEmoji">🧠🛡️</div>
+                <h3 style="font-size:1.35rem; font-weight:900; color:#5b21b6;" id="memoryTitle">תאי זיכרון בהיכון!</h3>
+                <p style="font-size:1.05rem; color:#475569; max-width:340px;" id="memorySub">
+                    בחרו למעלה בין "מפגש ראשון" ל"מפגש שני" כדי לראות את ההבדל במהירות התגובה!
+                </p>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עובדות מפתיעות על מערכת החיסון
+        ==================================== -->
+        <section class="slide slide-facts column-layout" data-title="עובדות מפתיעות">
+            <div style="text-align:center;">
+                <div class="badge badge-amber" style="margin:0 auto 8px;">✨ שקף 5 • עובדות מדהימות</div>
+                <h2>עובדות מפתיעות על מערכת החיסון</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את התשובה!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🌡️</div>
+                    <h3>למה עולה לנו החום?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        חום גבוה הוא לא תקלה – זהו <strong>כלי נשק של הגוף!</strong> הוא מקשה על חיידקים ונגיפים להתרבות ועוזר לתאי החיסון לעבוד מהר יותר.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🤧</div>
+                    <h3>מה זה אלרגיה?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        אלרגיה קורית כשמערכת החיסון <strong>טועה ונבהלת</strong> ממשהו לא מזיק כמו אבקני פרחים או בוטנים – ומגיבה אליהם כאילו היו פולש!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">😴</div>
+                    <h3>איך שינה טובה עוזרת?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בזמן שאנחנו ישנים, הגוף מייצר המון <strong>תאי חיסון ונוגדנים חדשים</strong> – לכן שינה מספיקה שומרת עלינו חזקים ובריאים!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🧼</div>
+                    <h3>למה שטיפת ידיים חשובה?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        סבון ומים <strong>שוטפים ומפרקים</strong> חיידקים ונגיפים מהעור עוד לפני שהם מצליחים להגיע לפה, לאף או לעיניים!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי מערכת החיסון!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#0f766e;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 נסו שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        // ניווט במקלדת (מותאם ל-RTL)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        // תמיכה בהחלקת אצבע
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים עדינים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.2, type = 'triangle', vol = 0.1) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.14);
+                setTimeout(() => playFreq(659.25, 0.14), 85);
+                setTimeout(() => playFreq(783.99, 0.26), 170);
+            } else {
+                playFreq(240, 0.16, 'sine');
+                setTimeout(() => playFreq(190, 0.24, 'sine'), 120);
+            }
+        }
+
+        // --- שקף 1: קווי ההגנה במערכת החיסון ---
+        const immData = {
+            skin: { text: '🧱 העור: קו ההגנה הראשון! עוטף את הגוף ומונע מחיידקים להיכנס פנימה.', color: '#0f766e' },
+            tonsils: { text: '👄 שקדים: "שומרי סף" בגרון שלוכדים חיידקים ונגיפים שנכנסים דרך הפה והאף!', color: '#be123c' },
+            lymph: { text: '🟢 קשרי לימפה: תחנות ביקורת קטנות בגוף שבהן תאי החיסון נלחמים בפולשים!', color: '#047857' },
+            marrow: { text: '🦴 מח העצם: נמצא בתוך העצמות ומייצר את תאי הדם הלבנים – החיילים של הגוף!', color: '#b45309' },
+            wbc: { text: '⚪ תאי דם לבנים: הלוחמים שנעים בדם, מזהים פולשים, בולעים אותם ומייצרים נוגדנים!', color: '#1d4ed8' }
+        };
+
+        function selectImmPart(part, btnEl) {
+            const info = immData[part];
+            const box = document.getElementById('immInfo');
+            box.textContent = info.text;
+            box.style.background = info.color;
+
+            document.querySelectorAll('.imm-part').forEach(el => el.classList.remove('selected'));
+            const svgPart = document.getElementById('imm-' + part);
+            if (svgPart) svgPart.classList.add('selected');
+
+            document.querySelectorAll('#immBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(540, 0.12);
+        }
+
+        // --- שקף 2: סימולציית חומת ההגנה ---
+        let wallBusy = false;
+        function launchInvader() {
+            if (wallBusy) return;
+            wallBusy = true;
+            const invader = document.getElementById('invaderSprite');
+            const spark = document.getElementById('blockSpark');
+            const status = document.getElementById('wallStatus');
+
+            status.textContent = '👾 פולש מתקרב לחומת ההגנה...';
+            invader.setAttribute('transform', 'translate(274, 140)');
+            playFreq(320, 0.14);
+
+            setTimeout(() => {
+                spark.setAttribute('opacity', '1');
+                status.textContent = '🛡️ בום! החומה עצרה את הפולש – תוך הגוף נשאר בטוח!';
+                playTone(true);
+                invader.setAttribute('transform', 'translate(395, 110)');
+            }, 650);
+
+            setTimeout(() => {
+                spark.setAttribute('opacity', '0');
+                invader.setAttribute('transform', 'translate(390, 140)');
+                wallBusy = false;
+            }, 2200);
+        }
+
+        // --- שקף 3: תא בלען ונוגדני Y ---
+        let phagoBusy = false;
+        function runPhagoAnim() {
+            if (phagoBusy) return;
+            phagoBusy = true;
+            const bact = document.getElementById('bactTarget');
+            const mac = document.getElementById('macrophage');
+            const status = document.getElementById('cellStatus');
+
+            status.textContent = '😋 תא הבלען תופס ובולע את החיידק!';
+            bact.setAttribute('transform', 'translate(325, 138) scale(0.3)');
+            mac.setAttribute('r', '62');
+            playFreq(480, 0.16);
+
+            setTimeout(() => {
+                status.textContent = '✅ החיידק פורק ונעלם! כל הכבוד לתא הבלען!';
+                playTone(true);
+                mac.setAttribute('r', '54');
+            }, 750);
+
+            setTimeout(() => {
+                bact.setAttribute('transform', 'translate(215, 138) scale(1)');
+                phagoBusy = false;
+            }, 2100);
+        }
+
+        let antiBusy = false;
+        function runAntibodyAnim() {
+            if (antiBusy) return;
+            antiBusy = true;
+            const yAb = document.getElementById('yAntibody');
+            const status = document.getElementById('cellStatus');
+
+            status.textContent = '🔑 נוגדן ה-Y טס ונצמד אל הפולש כדי לסמן אותו!';
+            yAb.setAttribute('transform', 'translate(88, 134)');
+            playFreq(640, 0.14);
+
+            setTimeout(() => {
+                status.textContent = '✅ הפולש נלכד וסומן על ידי נוגדן Y!';
+                playTone(true);
+            }, 700);
+
+            setTimeout(() => {
+                yAb.setAttribute('transform', 'translate(88, 175)');
+                antiBusy = false;
+            }, 2100);
+        }
+
+        // --- שקף 4: מירוץ הזיכרון החיסוני ---
+        let raceTimer = null;
+        function runMemoryRace(mode) {
+            clearInterval(raceTimer);
+            const btn1 = document.getElementById('btnFirstMeet');
+            const btn2 = document.getElementById('btnSecondMeet');
+            const bar = document.getElementById('raceBar');
+            const timeEl = document.getElementById('raceTime');
+            const emoji = document.getElementById('memoryEmoji');
+            const title = document.getElementById('memoryTitle');
+            const sub = document.getElementById('memorySub');
+
+            btn1.className = 'ctrl-btn';
+            btn2.className = 'ctrl-btn';
+            bar.style.width = '0%';
+
+            if (mode === 'first') {
+                btn1.classList.add('active-purple');
+                emoji.textContent = '🐢🔍';
+                title.textContent = 'מפגש ראשון: לומדים להכיר את הפולש';
+                sub.textContent = 'הגוף עוד לא מכיר את החיידק ולכן לוקח לו כמה ימים לייצר נוגדנים מתאימים!';
+                timeEl.textContent = 'איטי (מספר ימים)';
+                let pct = 0;
+                raceTimer = setInterval(() => {
+                    pct += 2.5;
+                    bar.style.width = Math.min(pct, 100) + '%';
+                    if (pct >= 100) {
+                        clearInterval(raceTimer);
+                        playFreq(420, 0.15);
+                    }
+                }, 60);
+            } else {
+                btn2.classList.add('active-emerald');
+                emoji.textContent = '⚡🛡️';
+                title.textContent = 'מפגש שני: תאי הזיכרון מוכנים!';
+                sub.textContent = 'בזכות תאי הזיכרון (או חיסון!), הגוף מזהה את הפולש ומחסל אותו במהירות שיא!';
+                timeEl.textContent = 'מהיר במיוחד! (שעות ספורות)';
+                let pct = 0;
+                raceTimer = setInterval(() => {
+                    pct += 12;
+                    bar.style.width = Math.min(pct, 100) + '%';
+                    if (pct >= 100) {
+                        clearInterval(raceTimer);
+                        playTone(true);
+                    }
+                }, 40);
+            }
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(500, 0.12);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'מהו קו ההגנה הראשון שעוטף את כל הגוף ומונע מחיידקים להיכנס?',
+                options: ['העור (יחד עם רירית, דמעות ורוק)', 'השלד', 'המוח', 'השרירים'],
+                correct: 0,
+                exp: 'מצוין! העור משמש כמו חומה חיצונית ששומרת עלינו.'
+            },
+            {
+                q: 'מה עושה "תא בלען" כשהוא פוגש חיידק בתוך הגוף?',
+                options: ['בולע ומפרק אותו', 'נותן לו אוכל', 'ישן לידו', 'מדבר איתו'],
+                correct: 0,
+                exp: 'כל הכבוד! תאי הבלען מנקים את הגוף מפולשים.'
+            },
+            {
+                q: 'באיזו צורה נראים הנוגדנים שנצמדים לפולשים?',
+                options: ['בצורת האות Y', 'בצורת משולש', 'בצורת ריבוע', 'בצורת עיגול ריק'],
+                correct: 0,
+                exp: 'נכון מאוד! לנוגדנים יש צורת Y שמסייעת להם להיצמד לפולשים.'
+            },
+            {
+                q: 'למה מחלות מסוימות לא חוזרות אלינו פעמיים?',
+                options: ['בזכות תאי הזיכרון שזוכרים את הפולש', 'כי החיידקים שוכחים את הדרך', 'כי הגוף קטן יותר', 'בגלל צבע השיער'],
+                correct: 0,
+                exp: 'אלופים! תאי הזיכרון מאפשרים תגובה מהירה במיוחד במפגש השני.'
+            },
+            {
+                q: 'למה עולה לנו החום כשאנחנו חולים?',
+                options: ['ככלי נשק שמקשה על החיידקים להתרבות', 'כי לבשנו יותר מדי גרביים', 'בגלל שתיית מים קרים', 'כי המערכת נכבתה'],
+                correct: 0,
+                exp: 'בול! החום עוזר לגוף להילחם בפולשים ביעילות רבה יותר.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🛡️' : '💪✨');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי מערכת החיסון!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין בצבא ההגנה של הגוף.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>

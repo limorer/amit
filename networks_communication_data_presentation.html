@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>רשתות, תקשורת ומידע | מדעים וטכנולוגיה כיתה ד׳</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 45%, #fefce8 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --sky: #0284c7;
+            --sky-light: #e0f2fe;
+            --sky-dark: #0369a1;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --teal-dark: #0f766e;
+            --cyan: #06b6d4;
+            --cyan-light: #cffafe;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --purple: #7c3aed;
+            --purple-light: #f3e8ff;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Arial Hebrew", "Varela Round", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #7dd3fc;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 68px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.32);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--teal);
+            line-height: 1.15;
+        }
+
+        .brand h1 {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0284c7, #0d9488, #f59e0b);
+        }
+
+        .slide-counter {
+            background: var(--sky-light);
+            color: var(--sky-dark);
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #0284c7, #0d9488, #f59e0b, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            gap: 28px;
+            align-items: center;
+            border: 4px solid #7dd3fc;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-wifi { border-color: #a5f3fc; }
+        .slide-cable { border-color: #5eead4; }
+        .slide-pack { border-color: #fde68a; }
+        .slide-facts { border-color: #bae6fd; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.16);
+            display: block;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-sky { background: var(--sky-light); color: var(--sky-dark); }
+        .badge-teal { background: var(--teal-light); color: var(--teal-dark); }
+        .badge-amber { background: var(--amber-light); color: #b45309; }
+        .badge-purple { background: var(--purple-light); color: #6b21a8; }
+
+        .slide h2 {
+            font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.02rem, 1.38vw, 1.15rem);
+            color: var(--slate);
+            line-height: 1.6;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 13px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            transform: translateY(-2px);
+            background: var(--sky);
+            border-color: var(--sky);
+            color: #fff;
+        }
+
+        .control-panel {
+            width: 100%;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .ctrl-btn:hover { border-color: var(--sky); }
+        .ctrl-btn.active-emerald { background: var(--emerald); border-color: #047857; color: #fff; }
+        .ctrl-btn.active-amber { background: var(--amber); border-color: #92400e; color: #fff; }
+        .ctrl-btn.active-rose { background: var(--rose); border-color: #9f1239; color: #fff; }
+        .ctrl-btn.active-sky { background: var(--sky); border-color: #0369a1; color: #fff; }
+        .ctrl-btn.active-teal { background: var(--teal); border-color: #0f766e; color: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #0d9488);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .btn-amber {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            box-shadow: 0 6px 14px rgba(217, 119, 6, 0.28);
+        }
+
+        /* איור לחיץ שקף 1 */
+        .map-node {
+            cursor: pointer;
+            transition: filter 0.2s ease, transform 0.2s ease;
+        }
+        .map-node:hover { filter: drop-shadow(0 0 8px rgba(2, 132, 199, 0.75)); }
+        .map-node.selected { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.95)); }
+
+        /* מדידים */
+        .meter-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .meter-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--slate);
+        }
+
+        .meter-track {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.45s ease, background 0.3s ease;
+        }
+
+        /* אנימציית גלי Wi-Fi */
+        @keyframes wavePulse {
+            0% { transform: scale(0.75); opacity: 0.9; }
+            100% { transform: scale(1.32); opacity: 0; }
+        }
+        .wifi-ring {
+            transform-origin: 96px 156px;
+            animation: wavePulse 1.6s ease-out infinite;
+        }
+        .wifi-ring-2 { animation-delay: 0.5s; }
+        .wifi-ring-3 { animation-delay: 1s; }
+
+        /* שקף 5: כרטיסיות נפתחות */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--sky);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.14);
+        }
+
+        .flip-card.open {
+            background: #f0f9ff;
+            border-color: var(--sky);
+        }
+
+        .flip-card .card-emoji { font-size: 3rem; }
+        .flip-card h3 { font-size: 1.12rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--sky-dark);
+            background: var(--sky-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #7dd3fc;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.16rem, 2vw, 1.42rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #ccfbf1, #fef3c7);
+            border: 4px solid #38bdf8;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #7dd3fc; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0284c7, #0d9488);
+            color: #fff;
+            border-bottom: 4px solid #0f766e;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 22px 18px; }
+            .slide-visual { max-width: 100%; }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🌐</div>
+                <div>
+                    <div class="brand-series">מדעים וטכנולוגיה | כיתה ד׳</div>
+                    <h1>רשתות, תקשורת ומידע</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: המסע של הודעה מסביב לעולם
+        ==================================== -->
+        <section class="slide active" data-title="המסע של הודעה">
+            <div class="slide-content">
+                <div class="badge badge-sky">🌍 שקף 1 • מבט כללי</div>
+                <h2>המסע של הודעה מסביב לעולם</h2>
+                <p class="lead">
+                    כשאתם שולחים <strong>"היי!"</strong> או תמונה לחבר בצד השני של העולם, ההודעה יוצאת למסע מדהים ועוברת כמעט ב<strong>מהירות האור</strong>!
+                </p>
+
+                <div class="part-btns" id="mapBtns">
+                    <button type="button" class="part-btn" onclick="selectMapNode('il', this)">📱 טלפון בישראל</button>
+                    <button type="button" class="part-btn" onclick="selectMapNode('router', this)">📶 נתב Wi-Fi</button>
+                    <button type="button" class="part-btn" onclick="selectMapNode('tower', this)">🗼 מגדל תקשורת</button>
+                    <button type="button" class="part-btn" onclick="selectMapNode('cable', this)">🌊 כבל תת-ימי</button>
+                    <button type="button" class="part-btn" onclick="selectMapNode('friend', this)">📲 חבר מעבר לים</button>
+                </div>
+
+                <div class="hint-pill" id="mapInfo" style="background:#0369a1;">
+                    👆 לחצו על כל תחנה במפה (או על הכפתורים) כדי לגלות איך ההודעה עוברת דרכה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 480 300" role="img" aria-label="מפה אינטראקטיבית של מסע הודעה מישראל מעבר לאוקיינוס">
+                    <!-- שמיים וים -->
+                    <rect width="480" height="190" fill="#e0f2fe"/>
+                    <rect x="0" y="190" width="480" height="110" fill="#0284c7"/>
+                    <path d="M0,190 Q60,178 120,190 T240,190 T360,190 T480,190" fill="none" stroke="#bae6fd" stroke-width="4"/>
+
+                    <!-- יבשת ישראל (ימין) -->
+                    <path d="M350,150 Q415,138 480,152 L480,210 L345,210 Z" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+                    <text x="415" y="176" text-anchor="middle" fill="#92400e" font-size="13" font-weight="900">ישראל</text>
+
+                    <!-- יבשת רחוקה (שמאל) -->
+                    <path d="M0,152 Q70,136 130,152 L135,210 L0,210 Z" fill="#a7f3d0" stroke="#059669" stroke-width="3"/>
+                    <text x="64" y="176" text-anchor="middle" fill="#065f46" font-size="13" font-weight="900">מעבר לים</text>
+
+                    <!-- קווי חיבור -->
+                    <path d="M420,118 L372,118" stroke="#0d9488" stroke-width="3" stroke-dasharray="6 5"/>
+                    <path d="M342,118 L314,158" stroke="#0d9488" stroke-width="3" stroke-dasharray="6 5"/>
+                    <!-- כבל תת-ימי באוקיינוס -->
+                    <path id="underseaPath" d="M316,192 Q240,268 134,192" fill="none" stroke="#fbbf24" stroke-width="7" stroke-linecap="round"/>
+
+                    <!-- תחנה 1: טלפון בישראל -->
+                    <g id="node-il" class="map-node" onclick="selectMapNode('il')">
+                        <circle cx="430" cy="112" r="24" fill="#fff" stroke="#0284c7" stroke-width="3.5"/>
+                        <text x="430" y="120" text-anchor="middle" font-size="22">📱</text>
+                    </g>
+
+                    <!-- תחנה 2: נתב Wi-Fi -->
+                    <g id="node-router" class="map-node" onclick="selectMapNode('router')">
+                        <circle cx="366" cy="112" r="24" fill="#fff" stroke="#0d9488" stroke-width="3.5"/>
+                        <text x="366" y="120" text-anchor="middle" font-size="22">📶</text>
+                    </g>
+
+                    <!-- תחנה 3: מגדל תקשורת -->
+                    <g id="node-tower" class="map-node" onclick="selectMapNode('tower')">
+                        <circle cx="318" cy="158" r="24" fill="#fff" stroke="#4f46e5" stroke-width="3.5"/>
+                        <text x="318" y="166" text-anchor="middle" font-size="22">🗼</text>
+                    </g>
+
+                    <!-- תחנה 4: כבל תת-ימי -->
+                    <g id="node-cable" class="map-node" onclick="selectMapNode('cable')">
+                        <circle cx="226" cy="232" r="26" fill="#0f172a" stroke="#fbbf24" stroke-width="3.5"/>
+                        <text x="226" y="240" text-anchor="middle" font-size="22">🌊</text>
+                        <text x="226" y="278" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="900">כבל סיבים אופטיים</text>
+                    </g>
+
+                    <!-- תחנה 5: חבר מעבר לים -->
+                    <g id="node-friend" class="map-node" onclick="selectMapNode('friend')">
+                        <circle cx="64" cy="118" r="26" fill="#fff" stroke="#059669" stroke-width="3.5"/>
+                        <text x="64" y="126" text-anchor="middle" font-size="24">📲</text>
+                    </g>
+                    <path d="M126,184 L86,134" stroke="#059669" stroke-width="3" stroke-dasharray="6 5"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: גלי רדיו ו-Wi-Fi – תקשורת באוויר
+        ==================================== -->
+        <section class="slide slide-wifi" data-title="גלי רדיו ו-Wi-Fi">
+            <div class="slide-content">
+                <div class="badge badge-teal">📶 שקף 2 • תקשורת אלחוטית</div>
+                <h2>גלי רדיו ו-Wi-Fi – תקשורת באוויר</h2>
+                <p class="lead">
+                    מכשירים אלחוטיים כמו טלפון ונתב (ראוטר) מדברים זה עם זה בעזרת <strong>גלי רדיו בלתי נראים</strong> שטסים באוויר! אבל מרחק וקירות יכולים להחליש אותם.
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-emerald" id="btnWifiNear" onclick="setWifiState('near')">📱 מכשיר קרוב (קליטה מעולה)</button>
+                        <button type="button" class="ctrl-btn" id="btnWifiWall" onclick="setWifiState('wall')">🧱 קיר בדרך (קליטה בינונית)</button>
+                        <button type="button" class="ctrl-btn" id="btnWifiFar" onclick="setWifiState('far')">🏃 מרוחק (קליטה חלשה)</button>
+                    </div>
+                </div>
+
+                <div class="meter-box">
+                    <div class="meter-label"><span>עוצמת קליטה ומהירות:</span><span id="wifiQualityText">מעולה (98%)</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="wifiQualityFill" style="width:98%; background:#059669;"></div></div>
+                </div>
+
+                <div class="hint-pill" id="wifiHint" style="background:#047857;">
+                    📶 המכשיר קרוב לנתב! גלי הרדיו מגיעים ישר ונקי – והאינטרנט טס!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="סימולציית גלי רדיו ו-Wi-Fi עם קליטה משתנה">
+                    <rect width="460" height="300" fill="#ecfeff"/>
+
+                    <!-- נתב Wi-Fi -->
+                    <g transform="translate(0, 0)">
+                        <circle id="wave1" class="wifi-ring" cx="96" cy="156" r="46" fill="none" stroke="#0d9488" stroke-width="5"/>
+                        <circle id="wave2" class="wifi-ring wifi-ring-2" cx="96" cy="156" r="76" fill="none" stroke="#06b6d4" stroke-width="4"/>
+                        <circle id="wave3" class="wifi-ring wifi-ring-3" cx="96" cy="156" r="106" fill="none" stroke="#0284c7" stroke-width="3"/>
+                        <rect x="64" y="138" width="64" height="36" rx="8" fill="#0f172a"/>
+                        <line x1="78" y1="138" x2="72" y2="108" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="114" y1="138" x2="120" y2="108" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                        <text x="96" y="198" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="900">נתב Wi-Fi</text>
+                    </g>
+
+                    <!-- קיר בטון (מוצג במצב קיר) -->
+                    <rect id="wifiWallBlock" x="234" y="54" width="24" height="190" rx="6" fill="#64748b" stroke="#334155" stroke-width="3" opacity="0" style="transition: opacity 0.3s ease;"/>
+
+                    <!-- טלפון שזז לפי המרחק -->
+                    <g id="wifiPhone" style="transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)">
+                        <rect x="172" y="122" width="52" height="78" rx="10" fill="#1e293b" stroke="#0284c7" stroke-width="3"/>
+                        <rect x="179" y="132" width="38" height="54" rx="4" fill="#dbeafe"/>
+                        <!-- פסי קליטה -->
+                        <rect id="bar1" x="184" y="170" width="6" height="10" rx="2" fill="#059669"/>
+                        <rect id="bar2" x="193" y="162" width="6" height="18" rx="2" fill="#059669"/>
+                        <rect id="bar3" x="202" y="152" width="6" height="28" rx="2" fill="#059669"/>
+                        <rect id="bar4" x="211" y="142" width="6" height="38" rx="2" fill="#059669"/>
+                    </g>
+
+                    <text id="wifiStatusCap" x="230" y="276" text-anchor="middle" fill="#047857" font-size="15" font-weight="900">
+                        4/4 פסי קליטה – מהירות מלאה!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: כבלים תת-ימיים – כבישים של אור
+        ==================================== -->
+        <section class="slide slide-cable" data-title="כבלים תת-ימיים">
+            <div class="slide-content">
+                <div class="badge badge-teal">🌊 שקף 3 • סיבים אופטיים</div>
+                <h2>כבלים תת-ימיים – כבישים של אור</h2>
+                <p class="lead">
+                    הפתעה! רוב האינטרנט בעולם לא עובר בלוויינים, אלא דרך <strong>כבלים של סיבים אופטיים</strong> שמונחים על קרקעית האוקיינוס. בתוכם טסים <strong>פולסים של אור</strong>!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="btn-primary" onclick="sendLightPulse()">💡 שלחו פולס של אור!</button>
+                        <button type="button" class="ctrl-btn" id="btnHazards" onclick="toggleHazards()">🦈 סכנות בקרקעית</button>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="cableHint" style="background:#0f766e;">
+                    💡 לחצו "שלחו פולס של אור!" כדי לראות את האור קופץ בתוך ליבת הזכוכית הדקיקה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="חתך רוחב של כבל סיב אופטי תת-ימי עם פולס אור">
+                    <rect width="460" height="300" fill="#0c4a6e"/>
+                    <text x="230" y="28" text-anchor="middle" fill="#bae6fd" font-size="15" font-weight="900">חתך רוחב: כך נראה כבל תת-ימי</text>
+
+                    <!-- שכבות הגנה חיצוניות -->
+                    <rect x="24" y="80" width="412" height="122" rx="18" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+                    <text x="230" y="102" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="800">שריון פלדה ופלסטיק להגנה</text>
+
+                    <rect x="34" y="110" width="392" height="64" rx="12" fill="#d97706"/>
+                    <text x="230" y="128" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="800">שכבת נחושת ובידוד</text>
+
+                    <!-- ליבת זכוכית דקיקה -->
+                    <rect x="44" y="136" width="372" height="22" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                    <text x="230" y="192" text-anchor="middle" fill="#7dd3fc" font-size="12" font-weight="900">ליבת זכוכית דקה כמו שערה (כאן עובר האור!)</text>
+
+                    <!-- פולס אור מונפש -->
+                    <circle id="lightPulse" cx="62" cy="147" r="9" fill="#fef08a" opacity="0"/>
+
+                    <!-- שכבת סכנות בקרקעית (מוצגת בכפתור) -->
+                    <g id="hazardLayer" opacity="0" style="transition: opacity 0.35s ease;">
+                        <text x="108" y="64" text-anchor="middle" font-size="30">⚓</text>
+                        <text x="108" y="226" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="900">עוגן של אונייה</text>
+                        <text x="344" y="64" text-anchor="middle" font-size="30">🦈</text>
+                        <text x="344" y="226" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="900">כריש סקרן</text>
+                    </g>
+
+                    <text x="230" y="274" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="800">
+                        יותר מ-95% מהמידע בעולם עובר כאן מתחת לים!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: דחיסה וחבילות מידע
+        ==================================== -->
+        <section class="slide slide-pack" data-title="דחיסה וחבילות מידע">
+            <div class="slide-content">
+                <div class="badge badge-amber">📦 שקף 4 • קובץ דחוס וחבילות</div>
+                <h2>דחיסה וחבילות מידע</h2>
+                <p class="lead">
+                    איך שולחים תמונה ענקית במהירות? קודם עושים <strong>דחיסה</strong> (אורזים כמו מזוודה), ואז מפרקים ל<strong>חבילות מידע קטנות</strong> עם מספרים שמרכיבות את התמונה בסוף!
+                </p>
+
+                <div class="control-panel">
+                    <div class="toggle-row">
+                        <button type="button" class="ctrl-btn active-rose" id="btnUncomp" onclick="setCompression(false)">📁 קובץ כבד: 100%</button>
+                        <button type="button" class="ctrl-btn" id="btnComp" onclick="setCompression(true)">🗜️ קובץ דחוס: 25%</button>
+                    </div>
+                    <button type="button" class="btn-primary btn-amber" onclick="sendPackets()">🚀 שלחו חבילות!</button>
+                </div>
+
+                <div class="meter-box">
+                    <div class="meter-label"><span>גודל הקובץ:</span><span id="fileSizeLabel">כבד – 100%</span></div>
+                    <div class="meter-track"><div class="meter-fill" id="fileSizeFill" style="width:100%; background:#e11d48;"></div></div>
+                </div>
+
+                <div class="hint-pill" id="packHint" style="background:#b45309;">
+                    לחצו "קובץ דחוס" כדי לכווץ את התמונה, ואז לחצו "שלחו חבילות!" לראות אותה טסה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 300" role="img" aria-label="הדמיית שליחת 4 חבילות מידע ממוספרות במסלולים שונים">
+                    <rect width="460" height="300" fill="#fffbeb"/>
+
+                    <!-- מסלולים שונים ברשת -->
+                    <path d="M90,150 Q230,52 370,150" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 6"/>
+                    <path d="M90,150 L370,150" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 6"/>
+                    <path d="M90,150 Q230,248 370,150" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="8 6"/>
+
+                    <!-- טלפון שולח (ימין) -->
+                    <rect x="352" y="108" width="84" height="84" rx="18" fill="#0284c7" stroke="#0369a1" stroke-width="4"/>
+                    <text x="394" y="152" text-anchor="middle" font-size="32">🖼️</text>
+                    <text x="394" y="178" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">שולח</text>
+
+                    <!-- יעד (שמאל) -->
+                    <rect x="24" y="108" width="84" height="84" rx="18" fill="#059669" stroke="#047857" stroke-width="4"/>
+                    <text id="destEmoji" x="66" y="152" text-anchor="middle" font-size="32">⏳</text>
+                    <text x="66" y="178" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">יעד</text>
+
+                    <!-- 4 חבילות מידע ממוספרות -->
+                    <g id="pkt1" opacity="0"><rect x="-18" y="-14" width="36" height="28" rx="8" fill="#0284c7"/><text x="0" y="6" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">1</text></g>
+                    <g id="pkt2" opacity="0"><rect x="-18" y="-14" width="36" height="28" rx="8" fill="#0d9488"/><text x="0" y="6" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">2</text></g>
+                    <g id="pkt3" opacity="0"><rect x="-18" y="-14" width="36" height="28" rx="8" fill="#d97706"/><text x="0" y="6" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">3</text></g>
+                    <g id="pkt4" opacity="0"><rect x="-18" y="-14" width="36" height="28" rx="8" fill="#7c3aed"/><text x="0" y="6" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">4</text></g>
+
+                    <text id="packStatusText" x="230" y="274" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">
+                        4 חבילות מוכנות לשליחה: 1️⃣ 2️⃣ 3️⃣ 4️⃣
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עובדות מפתיעות על רשת האינטרנט
+        ==================================== -->
+        <section class="slide slide-facts column-layout" data-title="עובדות מפתיעות">
+            <div style="text-align:center;">
+                <div class="badge badge-sky" style="margin:0 auto 8px;">✨ שקף 5 • סודות האינטרנט</div>
+                <h2>עובדות מפתיעות על רשת האינטרנט</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את התשובה!</p>
+            </div>
+
+            <div class="cards-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🌊</div>
+                    <h3>יותר מ-95% מהמידע</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כמעט כל האינטרנט בעולם עובר ב<strong>כבלים תת-ימיים</strong> מתחת לאוקיינוס – ולא דרך לוויינים בחלל!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">0️⃣1️⃣</div>
+                    <h3>שפת האפסים והאחדים</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        הכול ברשת – טקסט, אימוג׳י, תמונות וסרטונים – הופך לרצף ענק של <strong>0 ו-1</strong> (שפה בינארית)!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">💡</div>
+                    <h3>אור בתוך זכוכית</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        סיבים אופטיים משתמשים ב<strong>פולסים של אור</strong> בתוך זכוכית – הרבה יותר מהיר מחשמל בכבל נחושת!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">⚡</div>
+                    <h3>מסע של פחות משנייה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בגלל מהירות האור, הודעה יכולה להקיף את כדור הארץ <strong>בפחות משנייה</strong> – מהר יותר ממצמוץ!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי הרשתות והמידע!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#0369a1;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) {
+            goToSlide(currentSlide + delta);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.16, type = 'triangle', vol = 0.08) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.12);
+                setTimeout(() => playFreq(659.25, 0.12), 80);
+                setTimeout(() => playFreq(783.99, 0.22), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        // --- שקף 1: מפת מסע הודעה ---
+        const mapData = {
+            il: { text: '📱 טלפון בישראל: אתם לוחצים "שלח" – והטלפון הופך את ההודעה לרצף של 0 ו-1!', color: '#0369a1' },
+            router: { text: '📶 נתב Wi-Fi: קולט את ההודעה בגלי רדיו בלתי נראים ומעביר אותה לרשת הביתית.', color: '#0f766e' },
+            tower: { text: '🗼 מגדל תקשורת: מנתב את המידע במהירות אל תחנת הסיבים הקרובה לחוף הים.', color: '#4338ca' },
+            cable: { text: '🌊 כבל תת-ימי: ההודעה הופכת לפולסים של אור וטסה מתחת לאוקיינוס!', color: '#b45309' },
+            friend: { text: '📲 חבר מעבר לים: בפחות משנייה הטלפון של החבר מרכיב את ההודעה ומציג "היי!"!', color: '#047857' }
+        };
+
+        function selectMapNode(key, btnEl) {
+            const info = mapData[key];
+            const pill = document.getElementById('mapInfo');
+            pill.textContent = info.text;
+            pill.style.background = info.color;
+
+            document.querySelectorAll('.map-node').forEach(el => el.classList.remove('selected'));
+            document.getElementById('node-' + key).classList.add('selected');
+
+            document.querySelectorAll('#mapBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            playFreq(580, 0.11);
+        }
+
+        // --- שקף 2: סימולציית Wi-Fi וגלי רדיו ---
+        function setWifiState(mode) {
+            ['btnWifiNear', 'btnWifiWall', 'btnWifiFar'].forEach(id => document.getElementById(id).className = 'ctrl-btn');
+            const phone = document.getElementById('wifiPhone');
+            const wall = document.getElementById('wifiWallBlock');
+            const fill = document.getElementById('wifiQualityFill');
+            const qText = document.getElementById('wifiQualityText');
+            const hint = document.getElementById('wifiHint');
+            const cap = document.getElementById('wifiStatusCap');
+            const bars = ['bar1', 'bar2', 'bar3', 'bar4'].map(id => document.getElementById(id));
+
+            if (mode === 'near') {
+                document.getElementById('btnWifiNear').classList.add('active-emerald');
+                phone.setAttribute('transform', 'translate(0, 0)');
+                wall.setAttribute('opacity', '0');
+                fill.style.width = '98%'; fill.style.background = '#059669';
+                qText.textContent = 'מעולה (98%)';
+                bars.forEach(b => b.setAttribute('fill', '#059669'));
+                hint.style.background = '#047857';
+                hint.textContent = '📶 המכשיר קרוב לנתב! גלי הרדיו מגיעים ישר ונקי – והאינטרנט טס!';
+                cap.textContent = '4/4 פסי קליטה – מהירות מלאה!'; cap.setAttribute('fill', '#047857');
+                playFreq(660, 0.12);
+            } else if (mode === 'wall') {
+                document.getElementById('btnWifiWall').classList.add('active-amber');
+                phone.setAttribute('transform', 'translate(108, 0)');
+                wall.setAttribute('opacity', '1');
+                fill.style.width = '58%'; fill.style.background = '#d97706';
+                qText.textContent = 'בינונית (58%)';
+                bars[0].setAttribute('fill', '#d97706'); bars[1].setAttribute('fill', '#d97706');
+                bars[2].setAttribute('fill', '#cbd5e1'); bars[3].setAttribute('fill', '#cbd5e1');
+                hint.style.background = '#b45309';
+                hint.textContent = '🧱 יש קיר בדרך! חלק מגלי הרדיו נבלעים או מוחזרים – ולכן הקליטה יורדת.';
+                cap.textContent = '2/4 פסי קליטה – מהירות בינונית'; cap.setAttribute('fill', '#b45309');
+                playFreq(480, 0.12);
+            } else {
+                document.getElementById('btnWifiFar').classList.add('active-rose');
+                phone.setAttribute('transform', 'translate(198, 0)');
+                wall.setAttribute('opacity', '0');
+                fill.style.width = '24%'; fill.style.background = '#e11d48';
+                qText.textContent = 'חלשה (24%)';
+                bars[0].setAttribute('fill', '#e11d48');
+                bars[1].setAttribute('fill', '#cbd5e1'); bars[2].setAttribute('fill', '#cbd5e1'); bars[3].setAttribute('fill', '#cbd5e1');
+                hint.style.background = '#be123c';
+                hint.textContent = '🏃 המכשיר רחוק מדי! ככל שמתרחקים, גלי הרדיו נחלשים והסרטונים נטענים לאט.';
+                cap.textContent = '1/4 פס קליטה – קליטה חלשה!'; cap.setAttribute('fill', '#be123c');
+                playFreq(340, 0.14);
+            }
+        }
+
+        // --- שקף 3: כבל תת-ימי ופולס אור ---
+        let hazardsOn = false;
+        let pulseAnimId = null;
+
+        function sendLightPulse() {
+            const p = document.getElementById('lightPulse');
+            if (pulseAnimId) cancelAnimationFrame(pulseAnimId);
+            p.setAttribute('opacity', '1');
+            playFreq(880, 0.12, 'sine', 0.07);
+            setTimeout(() => playFreq(1174, 0.16, 'sine', 0.06), 90);
+
+            const start = performance.now();
+            const duration = 900;
+            function step(now) {
+                const t = Math.min((now - start) / duration, 1);
+                const x = 62 + t * 336;
+                const y = 147 + Math.sin(t * Math.PI * 6) * 5;
+                p.setAttribute('cx', x);
+                p.setAttribute('cy', y);
+                if (t < 1) {
+                    pulseAnimId = requestAnimationFrame(step);
+                } else {
+                    p.setAttribute('opacity', '0');
+                }
+            }
+            pulseAnimId = requestAnimationFrame(step);
+            document.getElementById('cableHint').textContent = '✨ פולס האור טס מצד לצד בתוך ליבת הזכוכית במהירות עצומה!';
+        }
+
+        function toggleHazards() {
+            hazardsOn = !hazardsOn;
+            document.getElementById('hazardLayer').setAttribute('opacity', hazardsOn ? '1' : '0');
+            const btn = document.getElementById('btnHazards');
+            btn.className = 'ctrl-btn' + (hazardsOn ? ' active-amber' : '');
+            document.getElementById('cableHint').textContent = hazardsOn
+                ? '🦈 עוגנים של אוניות וכרישים עלולים לפגוע בכבל – לכן הוא עטוף בשריון פלדה עבה!'
+                : '💡 לחצו "שלחו פולס של אור!" כדי לראות את האור קופץ בתוך ליבת הזכוכית הדקיקה!';
+            playFreq(hazardsOn ? 420 : 560, 0.1);
+        }
+
+        // --- שקף 4: דחיסה וחבילות מידע ---
+        let isCompressed = false;
+
+        function setCompression(comp) {
+            isCompressed = comp;
+            document.getElementById('btnUncomp').className = 'ctrl-btn' + (!comp ? ' active-rose' : '');
+            document.getElementById('btnComp').className = 'ctrl-btn' + (comp ? ' active-emerald' : '');
+            const fill = document.getElementById('fileSizeFill');
+            const label = document.getElementById('fileSizeLabel');
+            const hint = document.getElementById('packHint');
+            if (comp) {
+                fill.style.width = '25%'; fill.style.background = '#059669';
+                label.textContent = 'דחוס – 25% (מהיר פי 4!)';
+                hint.style.background = '#047857';
+                hint.textContent = '🗜️ מעולה! הדחיסה ארזה את הקובץ קטן וקל – עכשיו הוא יעבור פי 4 יותר מהר!';
+                playTone(true);
+            } else {
+                fill.style.width = '100%'; fill.style.background = '#e11d48';
+                label.textContent = 'כבד – 100%';
+                hint.style.background = '#b45309';
+                hint.textContent = '📁 קובץ כבד ולא דחוס לוקח יותר זמן להעברה ברשת.';
+                playFreq(360, 0.12);
+            }
+        }
+
+        function sendPackets() {
+            const pkts = [
+                { id: 'pkt1', curve: -88, delay: 0 },
+                { id: 'pkt2', curve: 0, delay: 110 },
+                { id: 'pkt3', curve: 88, delay: 220 },
+                { id: 'pkt4', curve: -42, delay: 330 }
+            ];
+            const duration = isCompressed ? 700 : 1250;
+            const dest = document.getElementById('destEmoji');
+            const status = document.getElementById('packStatusText');
+            dest.textContent = '⏳';
+            status.textContent = 'החבילות בדרך במסלולים שונים...';
+
+            let doneCount = 0;
+            pkts.forEach((cfg) => {
+                setTimeout(() => {
+                    const el = document.getElementById(cfg.id);
+                    el.setAttribute('opacity', '1');
+                    playFreq(500 + cfg.delay, 0.08, 'sine', 0.05);
+                    const start = performance.now();
+                    function move(now) {
+                        const t = Math.min((now - start) / duration, 1);
+                        const x = 394 - t * 328;
+                        const y = 150 + Math.sin(t * Math.PI) * cfg.curve;
+                        el.setAttribute('transform', `translate(${x}, ${y})`);
+                        if (t < 1) {
+                            requestAnimationFrame(move);
+                        } else {
+                            el.setAttribute('opacity', '0');
+                            doneCount++;
+                            if (doneCount === 4) {
+                                dest.textContent = '🖼️';
+                                status.textContent = '✅ כל 4 החבילות הגיעו והורכבו מחדש לתמונה שלמה!';
+                                playTone(true);
+                            }
+                        }
+                    }
+                    requestAnimationFrame(move);
+                }, cfg.delay);
+            });
+        }
+
+        // --- שקף 5: כרטיסיות נפתחות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(520, 0.11);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איך מכשירים אלחוטיים כמו טלפון ונתב Wi-Fi מתקשרים דרך האוויר?',
+                options: ['באמצעות גלי רדיו בלתי נראים', 'באמצעות קולות גבוהים שאנחנו שומעים', 'באמצעות רוח ומים', 'באמצעות חוטים נסתרים'],
+                correct: 0,
+                exp: 'מצוין! Wi-Fi משתמש בגלי רדיו בלתי נראים שטסים באוויר.'
+            },
+            {
+                q: 'איפה עובר יותר מ-95% מכל מידע האינטרנט בעולם?',
+                options: ['בכבלים של סיבים אופטיים מתחת לאוקיינוס', 'רק דרך לוויינים בחלל', 'דרך ענני גשם', 'דרך מטוסים'],
+                correct: 0,
+                exp: 'כל הכבוד! רשת ענקית של כבלים תת-ימיים מחברת בין היבשות.'
+            },
+            {
+                q: 'מה זורם בתוך ליבת הזכוכית של סיב אופטי?',
+                options: ['פולסים של אור', 'זרם מים קרים', 'אוויר דחוס', 'חול דק'],
+                correct: 0,
+                exp: 'נכון מאוד! אור בתוך זכוכית הוא מהיר במיוחד ומעביר המון מידע.'
+            },
+            {
+                q: 'מה היתרון של "דחיסת מידע" לפני ששולחים תמונה?',
+                options: ['הקובץ נעשה קטן יותר ועובר הרבה יותר מהר', 'התמונה נמחקת לגמרי', 'היא הופכת לשחור-לבן תמיד', 'היא נשלחת רק בלילה'],
+                correct: 0,
+                exp: 'אלופים! דחיסה דומה לאריזה צפופה של מזוודה כדי לחסוך מקום וזמן.'
+            },
+            {
+                q: 'באיזו שפה המחשב והאינטרנט כותבים את כל המידע (טקסט, אימוג׳י, סרטונים)?',
+                options: ['שפת האפסים והאחדים (0 ו-1)', 'רק בעברית', 'בציורים בלבד', 'במספרים מ-1 עד 10'],
+                correct: 0,
+                exp: 'בול! הכול הופך לרצף של 0 ו-1 שטס ברחבי העולם.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🌐' : '💪📶');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי הרשתות, התקשורת והמידע!' :
+                    (score >= 3 ? 'עבודה נהדרת! שלטתם מצוין בגלי רדיו, כבלים תת-ימיים ודחיסה.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>
