@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אקדמיית הפייתון של עמית האסטרונאוט</title>
+  <style>
+    :root {
+      --bg: #0b1021;
+      --panel: #141c38;
+      --panel-2: #1b264a;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #fb7185;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #2a3763;
+      --mono: "Consolas", "Fira Code", "Courier New", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at top, #18234a 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: rgba(11, 16, 33, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #fff;
+    }
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .progress-bar {
+      width: 160px;
+      height: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      transition: width 0.3s ease;
+    }
+    .btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); color: #fff; }
+    .btn-primary {
+      background: var(--accent);
+      color: #082032;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.08); color: #082032; }
+    .btn-ok {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+    .btn-warn {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr 370px;
+      gap: 14px;
+      padding: 14px;
+      flex: 1;
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+    .lesson-item {
+      text-align: right;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .lesson-item:hover { background: var(--panel-2); }
+    .lesson-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    .lesson-item.done .badge {
+      background: var(--ok);
+      color: #052e16;
+    }
+    .badge {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .section-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .section-box h3 {
+      margin: 0 0 8px 0;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+    .section-box p, .section-box li {
+      margin: 4px 0;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+    .section-box ul { margin: 6px 0 0; padding-right: 18px; }
+    code.inline {
+      font-family: var(--mono);
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #7dd3fc;
+      font-size: 0.88em;
+    }
+    pre.example {
+      margin: 8px 0 0;
+      background: #0a0f1f;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: var(--mono);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .editor-shell {
+      display: flex;
+      background: #0a0f1f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 230px;
+      direction: ltr;
+    }
+    .line-numbers {
+      width: 40px;
+      padding: 12px 6px;
+      background: #0f172a;
+      color: #64748b;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    textarea#codeEditor {
+      flex: 1;
+      background: transparent;
+      color: #f8fafc;
+      border: none;
+      outline: none;
+      resize: vertical;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      tab-size: 4;
+      direction: ltr;
+      text-align: left;
+      min-height: 230px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toolbar-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hint-box {
+      display: none;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+    .hint-box.show { display: block; }
+    .status-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .status-banner.ok {
+      display: block;
+      background: rgba(52, 211, 153, 0.15);
+      border: 1px solid var(--ok);
+      color: var(--ok);
+    }
+    .status-banner.err {
+      display: block;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid var(--err);
+      color: #fda4af;
+    }
+    /* Amit & Small Screen */
+    .amit-stage {
+      background: radial-gradient(circle at 50% 25%, #203165, #0a1024 75%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .amit-screen {
+      width: 100%;
+      background: #03121a;
+      border: 2px solid #0ea5e9;
+      box-shadow: 0 0 18px rgba(14, 165, 233, 0.25) inset;
+      border-radius: 10px;
+      padding: 10px 12px;
+      min-height: 150px;
+      max-height: 240px;
+      overflow-y: auto;
+      font-family: var(--mono);
+      direction: ltr;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #7dd3fc;
+      white-space: pre-wrap;
+    }
+    .screen-label {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .input-prompt {
+      display: none;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .input-prompt.show { display: flex; }
+    .input-row { display: flex; gap: 6px; }
+    .input-row input {
+      flex: 1;
+      background: #020617;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: var(--mono);
+      direction: ltr;
+    }
+    .vars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+    .var-chip {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      direction: ltr;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+    }
+    .var-chip .vname { color: #c4b5fd; font-weight: 700; }
+    .var-chip .vtype { color: #64748b; font-size: 0.72rem; float: right; }
+    .var-chip .vval { color: #34d399; word-break: break-word; margin-top: 3px; }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <circle cx="32" cy="24" r="12" fill="#e2e8f0"/>
+        <rect x="23" y="19" width="18" height="10" rx="5" fill="#0ea5e9"/>
+        <rect x="20" y="36" width="24" height="18" rx="8" fill="#f8fafc"/>
+        <rect x="26" y="41" width="12" height="7" rx="2" fill="#020617" stroke="#38bdf8"/>
+      </svg>
+      <div>
+        <h1>אקדמיית הפייתון של עמית האסטרונאוט</h1>
+        <span>11 שלבים לפי W3Schools • פקודות באנגלית, הסברים בעברית</span>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progressText">0 / 11 שלבים</span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="btn" id="soundToggle" title="השתקה/צלילים">🔊 צלילים: פעיל</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Sidebar -->
+    <aside class="card">
+      <h3 style="margin:0;font-size:1rem;color:#fff;">מפת המסע (11 שלבים)</h3>
+      <div class="lesson-list" id="lessonList"></div>
+    </aside>
+
+    <!-- Main Lesson + Code Editor -->
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 id="lessonTitle" style="margin:0;font-size:1.25rem;color:#fff;"></h2>
+        <span id="lessonTag" style="font-size:0.8rem;color:var(--accent);background:rgba(56,189,248,0.12);padding:3px 9px;border-radius:999px;border:1px solid rgba(56,189,248,0.35);"></span>
+      </div>
+
+      <div class="section-box">
+        <h3>הסבר קצר</h3>
+        <div id="lessonExplain"></div>
+      </div>
+
+      <div class="section-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <h3 style="margin:0;">דוגמא</h3>
+          <button class="btn" id="loadExampleBtn">טען דוגמא לעורך</button>
+        </div>
+        <pre class="example" id="lessonExample"></pre>
+        <p id="lessonExampleNote" style="color:var(--muted);font-size:0.85rem;margin-top:6px;"></p>
+      </div>
+
+      <div class="section-box">
+        <h3>יציאה למסע — המשימה שלך</h3>
+        <div id="lessonTask"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button class="btn btn-primary" id="runBtn">▶ הרץ את הקוד</button>
+          <button class="btn" id="resetBtn">↺ איפוס לשלב ההתחלתי</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-warn" id="hint1Btn">💡 רמז 1</button>
+          <button class="btn btn-warn" id="hint2Btn">🧩 רמז 2</button>
+        </div>
+      </div>
+
+      <div class="editor-shell">
+        <div class="line-numbers" id="lineNumbers">1</div>
+        <textarea id="codeEditor" spellcheck="false" placeholder="# Write Python code for Amit here..."></textarea>
+      </div>
+
+      <div class="hint-box" id="hint1Box"></div>
+      <div class="hint-box" id="hint2Box"></div>
+      <div class="status-banner" id="statusBanner"></div>
+
+      <div class="nav-footer">
+        <button class="btn" id="prevBtn">→ שלב קודם</button>
+        <button class="btn btn-ok" id="nextBtn">שלב הבא ←</button>
+      </div>
+    </section>
+
+    <!-- Amit's Screen & Live Variables -->
+    <aside class="card">
+      <div class="amit-stage">
+        <svg width="110" height="95" viewBox="0 0 120 105" aria-label="עמית האסטרונאוט">
+          <ellipse cx="60" cy="96" rx="34" ry="6" fill="rgba(0,0,0,0.45)"/>
+          <circle cx="60" cy="34" r="24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="43" y="23" width="34" height="19" rx="9" fill="#0ea5e9"/>
+          <rect x="48" y="27" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
+          <rect x="36" y="58" width="48" height="33" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <rect x="46" y="66" width="28" height="14" rx="3" fill="#03121a" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="50" y1="73" x2="70" y2="73" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="30" cy="69" r="7" fill="#e2e8f0"/>
+          <circle cx="90" cy="69" r="7" fill="#e2e8f0"/>
+        </svg>
+        <div class="screen-label">
+          <span>המסך הקטן של עמית (<code class="inline">print</code>)</span>
+          <button class="btn" id="clearScreenBtn" style="padding:2px 8px;font-size:0.74rem;">נקה</button>
+        </div>
+        <div class="amit-screen" id="amitScreen">מוכן לשיגור! לחץ "הרץ את הקוד"...</div>
+
+        <div class="input-prompt" id="inputPrompt">
+          <div id="inputQuestion" style="font-size:0.86rem;color:#7dd3fc;"></div>
+          <div class="input-row">
+            <input type="text" id="inputField" placeholder="הקלד תשובה לעמית..." />
+            <button class="btn btn-primary" id="inputSubmitBtn">שלח</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>מצב החללית — משתנים חיים</h3>
+        <div class="vars-grid" id="varsGrid">
+          <span style="font-size:0.82rem;color:var(--muted);">אין משתנים עדיין. הרץ קוד כדי לראות אותם כאן.</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const LESSONS = [
+      {
+        id: 1,
+        tag: "print()",
+        title: "שלב 1: פקודת ההדפסה print",
+        explain: `<p>בפייתון, הפקודה <code class="inline">print()</code> אומרת <strong>הדפסה</strong> — היא מציגה הודעה על <strong>המסך הקטן של עמית</strong>.</p>
+                  <p>טקסט רגיל חייב להיות בתוך <strong>גרשיים</strong> (<code class="inline">"</code> או <code class="inline">'</code>). מספרים לא חייבים גרשיים.</p>`,
+        example: `print("Hello Amit")\nprint('Space mission started!')\nprint(42)`,
+        exampleNote: "שתי השורות הראשונות מדפיסות טקסט (עם גרשיים כפולים או בודדים), והשלישית מדפיסה מספר.",
+        task: `<ul><li>הדפס ברכת שלום באנגלית למסך הקטן של עמית.</li><li>הדפס מספר משימה (למשל <code class="inline">1</code>).</li></ul>`,
+        starter: `# Print your first message to Amit's screen\n`,
+        hint1: `כתוב print("...") עם גרשיים סביב הטקסט, ובשורה נוספת print(1).`,
+        hint2: `print("Hello from orbit!")\nprint(1)`,
+        check: (ctx) => ctx.outputs.length >= 2
+      },
+      {
+        id: 2,
+        tag: "Syntax & #",
+        title: "שלב 2: תחביר, הערות והזחה",
+        explain: `<p><strong>הערה (<code class="inline">#</code>):</strong> שורה שמתחילה ב-<code class="inline">#</code> היא פתק לעצמך — פייתון מתעלם ממנה.</p>
+                  <p><strong>הזחה (Indentation):</strong> בפייתון רווחים בתחילת שורה הם חלק מהקוד! בפקודות רגילות לא שמים רווחים מיותרים בהתחלה.</p>`,
+        example: `# Orbit check before opening the hatch\nprint("Systems ready")\nprint("Oxygen nominal")`,
+        exampleNote: "השורה הראשונה היא הערה ולא תופיע על המסך הקטן של עמית.",
+        task: `<ul><li>כתוב הערה בתחילת הקוד עם <code class="inline">#</code>.</li><li>הדפס שתי שורות למסך של עמית בלי רווחים מיותרים בהתחלה.</li></ul>`,
+        starter: `# Mission 2: Check\n`,
+        hint1: `וודא שיש שורה אחת שמתחילה ב-# ושתי פקודות print מיושרות לגמרי לשמאל.`,
+        hint2: `# Mission 2: Check\nprint("Systems ready")\nprint("Oxygen nominal")`,
+        check: (ctx, code) => /^\s*#/m.test(code) && ctx.outputs.length >= 2
+      },
+      {
+        id: 3,
+        tag: "Variables",
+        title: "שלב 3: משתנים (Variables)",
+        explain: `<p>משתנה הוא כמו <strong>קופסה עם תווית</strong> בחללית של עמית. יוצרים אותו עם סימן <code class="inline">=</code>.</p>
+                  <p>שימו לב: שם המשתנה רגיש לאותיות גדולות וקטנות (<code class="inline">planet</code> שונה מ-<code class="inline">Planet</code>).</p>`,
+        example: `astronaut = "Amit"\nfuel = 85\nplanet = "Mars"\n\nprint(astronaut)\nprint(fuel)\nprint("Next stop:", planet)`,
+        exampleNote: "בלי גרשיים ב-print(astronaut), פייתון מדפיס את מה שבתוך הקופסה.",
+        task: `<ul><li>צור משתנה <code class="inline">ship_name</code> (טקסט) ומשתנה <code class="inline">oxygen</code> (מספר).</li><li>הדפס את שניהם למסך הקטן של עמית.</li></ul>`,
+        starter: `ship_name = "Orion"\noxygen = 95\n`,
+        hint1: `השתמש ב-print(ship_name) וב-print(oxygen) בלי גרשיים סביב שם המשתנה.`,
+        hint2: `ship_name = "Orion"\noxygen = 95\nprint(ship_name)\nprint(oxygen)`,
+        check: (ctx) => "ship_name" in ctx.vars && "oxygen" in ctx.vars && ctx.outputs.length >= 2
+      },
+      {
+        id: 4,
+        tag: "Data Types",
+        title: "שלב 4: סוגי נתונים בסיסיים",
+        explain: `<p>נתמקד ב-5 הסוגים הבסיסיים: <code class="inline">str</code> (טקסט), <code class="inline">int</code> (מספר שלם), <code class="inline">list</code> (רשימה), <code class="inline">bool</code> (<code class="inline">True</code>/<code class="inline">False</code>), ו-<code class="inline">dict</code> (מילון מפתח:ערך).</p>`,
+        example: `planet = "Mars"\nfuel = 85\ntools = ["helmet", "laser"]\nshield_on = True\nship = {"name": "Orion", "crew": 1}\n\nprint(tools[0])\nprint(ship["name"])`,
+        exampleNote: "הספירה ברשימה (list) מתחילה מאפס, לכן tools[0] הוא הפריט הראשון.",
+        task: `<ul><li>צור רשימה <code class="inline">samples</code> עם לפחות 2 פריטים.</li><li>צור משתנה <code class="inline">oxygen_ok = True</code> ומילון <code class="inline">probe</code>.</li><li>הדפס את <code class="inline">samples[0]</code>.</li></ul>`,
+        starter: `samples = ["rock", "dust"]\noxygen_ok = True\nprobe = {"id": "A1", "battery": 100}\n`,
+        hint1: `הוסף שורת print(samples[0]) כדי להדפיס את הדגימה הראשונה.`,
+        hint2: `samples = ["rock", "dust"]\noxygen_ok = True\nprobe = {"id": "A1", "battery": 100}\nprint(samples[0])\nprint(probe["battery"])`,
+        check: (ctx) => Array.isArray(ctx.vars.samples) && typeof ctx.vars.oxygen_ok === "boolean" && ctx.vars.probe && typeof ctx.vars.probe === "object" && ctx.outputs.length >= 1
+      },
+      {
+        id: 5,
+        tag: "Operators",
+        title: "שלב 5: אופרטורים בסיסיים",
+        explain: `<p><strong>חשבון:</strong> <code class="inline">+</code> חיבור, <code class="inline">-</code> חיסור, <code class="inline">*</code> כפל, <code class="inline">/</code> חילוק, <code class="inline">%</code> מודולו (שארית).</p>
+                  <p><strong>השמה (<code class="inline">=</code>)</strong> שומרת ערך במשתנה. <strong>השוואה</strong> (<code class="inline">==</code>, <code class="inline">!=</code>, <code class="inline">&gt;</code>, <code class="inline">&lt;</code>) מחזירה <code class="inline">True</code> או <code class="inline">False</code>.</p>`,
+        example: `x = 3\ny = 2\nz = x + y\nprint(z)\nprint(10 % 3)\nprint(x > y)`,
+        exampleNote: "x = 3 שם את המספר 3 בתוך x. x == 3 שואל האם x שווה ל-3.",
+        task: `<ul><li>הגדר <code class="inline">x = 3</code>, <code class="inline">y = 2</code>, ו-<code class="inline">z = x + y</code> והדפס את <code class="inline">z</code>.</li><li>הדפס השוואה (למשל <code class="inline">x &gt; y</code>) ואת השארית <code class="inline">7 % 3</code>.</li></ul>`,
+        starter: `x = 3\ny = 2\n`,
+        hint1: `חשב z = x + y והשתמש בשלוש שורות print.`,
+        hint2: `x = 3\ny = 2\nz = x + y\nprint(z)\nprint(7 % 3)\nprint(x > y)`,
+        check: (ctx) => ctx.vars.z === 5 && ctx.outputs.length >= 2
+      },
+      {
+        id: 6,
+        tag: "input()",
+        title: "שלב 6: קלט מהמשתמש input",
+        explain: `<p>הפקודה <code class="inline">input("...")</code> עוצרת את התוכנית ומחכה שהמשתמש יקליד תשובה.</p>
+                  <p><strong>חשוב:</strong> <code class="inline">input()</code> תמיד מחזיר טקסט (<code class="inline">str</code>). כדי לעשות חשבון עם מספר, עוטפים ב-<code class="inline">int(input("..."))</code>.</p>`,
+        example: `planet = input("Which planet? ")\nprint("Course set to:", planet)\n\nextra = int(input("Fuel to add: "))\nprint("Total:", 50 + extra)`,
+        exampleNote: "כשתריץ, תופיע תיבת הקלדה מתחת למסך של עמית.",
+        task: `<ul><li>קלוט שם עם <code class="inline">input()</code> למשתנה <code class="inline">name</code>.</li><li>הדפס ברכת שלום עם <code class="inline">name</code>.</li></ul>`,
+        starter: `name = input("What is your name? ")\n`,
+        hint1: `הוסף שורת print("Hello", name) מתחת לשורת הקלט.`,
+        hint2: `name = input("What is your name? ")\nprint("Hello", name)`,
+        check: (ctx) => "name" in ctx.vars && ctx.outputs.length >= 1
+      },
+      {
+        id: 7,
+        tag: "if / elif / else",
+        title: "שלב 7: תנאים if, elif, else",
+        explain: `<p>תנאים מאפשרים לחללית לבחור <strong>נתיב אחד</strong> לפי מצב הדלק או החמצן.</p>
+                  <p>שני כללי זהב: <strong>נקודתיים (<code class="inline">:</code>)</strong> בסוף שורת התנאי, ו<strong>הזחה פנימה</strong> (4 רווחים / Tab) מתחתיה.</p>`,
+        example: `fuel = 40\n\nif fuel >= 70:\n    print("Ready for takeoff!")\nelif fuel >= 30:\n    print("Low fuel, careful!")\nelse:\n    print("Danger! Refuel now!")`,
+        exampleNote: "פייתון בודק מלמעלה למטה ונכנס רק לנתיב הראשון שמתקיים.",
+        task: `<ul><li>שנה או הוסף בדיקת <code class="inline">if / elif / else</code> על משתנה <code class="inline">fuel</code> והדפס הודעה למסך.</li></ul>`,
+        starter: `fuel = 40\n\nif fuel >= 70:\n    print("Ready!")\n`,
+        hint1: `הוסף elif fuel >= 30: ו-else: עם הזחה של 4 רווחים מתחת לכל אחד.`,
+        hint2: `fuel = 40\n\nif fuel >= 70:\n    print("Ready!")\nelif fuel >= 30:\n    print("Low fuel!")\nelse:\n    print("Danger!")`,
+        check: (ctx, code) => /if\s+.+:/.test(code) && /else\s*:/.test(code) && ctx.outputs.length >= 1
+      },
+      {
+        id: 8,
+        tag: "and / or / not",
+        title: "שלב 8: אופרטורים לוגיים",
+        explain: `<p>מחברים כמה תנאים יחד:</p>
+                  <ul><li><code class="inline">and</code> — נכון רק אם <strong>שני</strong> התנאים נכונים.</li>
+                  <li><code class="inline">or</code> — נכון אם <strong>לפחות אחד</strong> מהתנאים נכון.</li>
+                  <li><code class="inline">not</code> — הופך <code class="inline">True</code> ל-<code class="inline">False</code> ולהפך.</li></ul>`,
+        example: `oxygen_ok = True\nfuel = 80\n\nif oxygen_ok and fuel >= 50:\n    print("Safe to launch!")`,
+        exampleNote: "אפשר להשתמש ב-and/or/not בתוך כל שורת if.",
+        task: `<ul><li>בדוק עם <code class="inline">and</code> האם גם <code class="inline">helmet_on</code> וגם <code class="inline">oxygen &gt;= 80</code> מתקיימים, והדפס הודעה מתאימה.</li></ul>`,
+        starter: `helmet_on = True\noxygen = 90\n\n`,
+        hint1: `כתוב if helmet_on and oxygen >= 80: ואחריו print מוזח.`,
+        hint2: `helmet_on = True\noxygen = 90\n\nif helmet_on and oxygen >= 80:\n    print("Spacewalk approved!")`,
+        check: (ctx, code) => /\b(and|or|not)\b/.test(code) && ctx.outputs.length >= 1
+      },
+      {
+        id: 9,
+        tag: "for Loop",
+        title: "שלב 9: מה זו לולאה ולולאת for",
+        explain: `<p>לולאה חוזרת על אותם צעדים שוב ושוב בלי להעתיק קוד. בלולאת <code class="inline">for</code> יודעים מראש <strong>על מה</strong> או <strong>כמה פעמים</strong> לעבור.</p>`,
+        example: `planets = ["Mars", "Jupiter", "Saturn"]\nfor planet in planets:\n    print("Scanning:", planet)\n\nfor count in range(3, 0, -1):\n    print("Countdown:", count)`,
+        exampleNote: "range(3, 0, -1) סופרת לאחור: 3, 2, 1.",
+        task: `<ul><li>עבור עם לולאת <code class="inline">for</code> על הרשימה <code class="inline">tools</code> והדפס כל פריט למסך של עמית.</li></ul>`,
+        starter: `tools = ["helmet", "laser", "radio"]\n\n`,
+        hint1: `התחל ב-for tool in tools: ובשורה הבאה הזח פנימה print(tool).`,
+        hint2: `tools = ["helmet", "laser", "radio"]\nfor tool in tools:\n    print("Tool:", tool)`,
+        check: (ctx, code) => /for\s+\w+\s+in\s+/.test(code) && ctx.outputs.length >= 3
+      },
+      {
+        id: 10,
+        tag: "def Function",
+        title: "שלב 10: פונקציות בסיסיות (def)",
+        explain: `<p>פונקציה היא "מתכון שמור" של קוד תחת שם אחד. מגדירים עם <code class="inline">def name():</code> ומפעילים (קוראים) לה בעזרת <code class="inline">name()</code>.</p>
+                  <p>הגדרה לבד לא מריצה את הקוד — חייבים לקרוא לפונקציה!</p>`,
+        example: `def greet_amit():\n    print("Hello Amit!")\n    print("Sensors online")\n\ngreet_amit()\ngreet_amit()`,
+        exampleNote: "הקוד שבתוך greet_amit רץ פעמיים כי קראנו לה פעמיים.",
+        task: `<ul><li>הגדר פונקציה <code class="inline">status_check()</code> שמדפיסה שורה אחת לפחות.</li><li>קרא לה פעמיים ברצף.</li></ul>`,
+        starter: `def status_check():\n    print("All systems OK")\n\n`,
+        hint1: `מתחת להגדרה (בלי הזחה!), כתוב status_check() פעמיים.`,
+        hint2: `def status_check():\n    print("All systems OK")\n\nstatus_check()\nstatus_check()`,
+        check: (ctx, code) => /def\s+\w+\s*\(/.test(code) && ctx.outputs.length >= 2
+      },
+      {
+        id: 11,
+        tag: "args & return",
+        title: "שלב 11: פונקציות עם ארגומנטים ו-return",
+        explain: `<p>אפשר להעביר לפונקציה ערכים בתוך הסוגריים (<strong>ארגומנטים</strong>), ולהחזיר תוצאה החוצה עם <code class="inline">return</code> — כמו מחשבון חיבור פשוט.</p>`,
+        example: `def add_numbers(a, b):\n    result = a + b\n    return result\n\ntotal = add_numbers(3, 2)\nprint("Sum:", total)`,
+        exampleNote: "return מחזיר ערך למשתנה total, ו-print מציג אותו על המסך של עמית.",
+        task: `<ul><li>כתוב פונקציה <code class="inline">add_numbers(a, b)</code> שמחזירה <code class="inline">a + b</code> עם <code class="inline">return</code>.</li><li>שמור את התוצאה של <code class="inline">add_numbers(3, 2)</code> במשתנה והדפס אותה.</li></ul>`,
+        starter: `def add_numbers(a, b):\n    return a + b\n\n`,
+        hint1: `קרא לפונקציה עם total = add_numbers(3, 2) ואז הדפס את total.`,
+        hint2: `def add_numbers(a, b):\n    return a + b\n\ntotal = add_numbers(3, 2)\nprint("Sum:", total)`,
+        check: (ctx, code) => /return\s+/.test(code) && ctx.outputs.length >= 1
+      }
+    ];
+
+    const STORAGE_KEY = "amit_python_academy_progress_v1";
+    let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let currentIdx = 0;
+    let soundOn = true;
+
+    const el = (id) => document.getElementById(id);
+    const editor = el("codeEditor");
+    const lineNumbers = el("lineNumbers");
+    const screen = el("amitScreen");
+
+    function playBeep(freq = 520, dur = 0.08) {
+      if (!soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.06;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, dur * 1000);
+      } catch {}
+    }
+
+    function updateLineNumbers() {
+      const count = editor.value.split("\n").length;
+      lineNumbers.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br>");
+    }
+
+    editor.addEventListener("input", updateLineNumbers);
+    editor.addEventListener("scroll", () => { lineNumbers.scrollTop = editor.scrollTop; });
+    editor.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") {
+        e.preventDefault();
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        editor.value = editor.value.slice(0, start) + "    " + editor.value.slice(end);
+        editor.selectionStart = editor.selectionEnd = start + 4;
+        updateLineNumbers();
+      } else if (e.key === "Enter") {
+        const start = editor.selectionStart;
+        const before = editor.value.slice(0, start);
+        const currentLine = before.split("\n").pop();
+        const indentMatch = currentLine.match(/^\s*/);
+        let indent = indentMatch ? indentMatch[0] : "";
+        if (currentLine.trim().endsWith(":")) indent += "    ";
+        if (indent) {
+          e.preventDefault();
+          const after = editor.value.slice(editor.selectionEnd);
+          editor.value = before + "\n" + indent + after;
+          editor.selectionStart = editor.selectionEnd = start + 1 + indent.length;
+          updateLineNumbers();
+        }
+      }
+    });
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed]));
+      const pct = Math.round((completed.size / LESSONS.length) * 100);
+      el("progressText").textContent = `${completed.size} / ${LESSONS.length} שלבים`;
+      el("progressFill").style.width = pct + "%";
+      renderLessonList();
+    }
+
+    function renderLessonList() {
+      const list = el("lessonList");
+      list.innerHTML = "";
+      LESSONS.forEach((l, i) => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-item" + (i === currentIdx ? " active" : "") + (completed.has(l.id) ? " done" : "");
+        btn.innerHTML = `<span>${l.id}. ${l.tag}</span><span class="badge">${completed.has(l.id) ? "✓" : l.id}</span>`;
+        btn.onclick = () => selectLesson(i);
+        list.appendChild(btn);
+      });
+    }
+
+    function selectLesson(idx) {
+      currentIdx = Math.max(0, Math.min(LESSONS.length - 1, idx));
+      const l = LESSONS[currentIdx];
+      el("lessonTitle").textContent = l.title;
+      el("lessonTag").textContent = l.tag;
+      el("lessonExplain").innerHTML = l.explain;
+      el("lessonExample").textContent = l.example;
+      el("lessonExampleNote").textContent = l.exampleNote;
+      el("lessonTask").innerHTML = l.task;
+      editor.value = l.starter;
+      updateLineNumbers();
+      el("hint1Box").className = "hint-box";
+      el("hint2Box").className = "hint-box";
+      el("hint1Box").textContent = "רמז 1: " + l.hint1;
+      el("hint2Box").innerHTML = `רמז 2:<pre class="example" style="margin-top:6px;">${l.hint2}</pre>`;
+      el("statusBanner").className = "status-banner";
+      el("inputPrompt").className = "input-prompt";
+      renderLessonList();
+    }
+
+    function pyType(val) {
+      if (typeof val === "boolean") return "bool";
+      if (typeof val === "number") return Number.isInteger(val) ? "int" : "float";
+      if (typeof val === "string") return "str";
+      if (Array.isArray(val)) return "list";
+      if (val && typeof val === "object") return "dict";
+      return typeof val;
+    }
+
+    function formatPy(val) {
+      if (val === true) return "True";
+      if (val === false) return "False";
+      if (Array.isArray(val) || (val && typeof val === "object")) return JSON.stringify(val);
+      return String(val);
+    }
+
+    function renderVars(vars) {
+      const grid = el("varsGrid");
+      const keys = Object.keys(vars);
+      if (!keys.length) {
+        grid.innerHTML = `<span style="font-size:0.82rem;color:var(--muted);">אין משתנים עדיין. הרץ קוד כדי לראות אותם כאן.</span>`;
+        return;
+      }
+      grid.innerHTML = keys.map(k => {
+        const v = vars[k];
+        return `<div class="var-chip"><span class="vtype">${pyType(v)}</span><div class="vname">${k}</div><div class="vval">${pyType(v) === "str" ? '"' + v + '"' : formatPy(v)}</div></div>`;
+      }).join("");
+    }
+
+    function askInput(question) {
+      return new Promise((resolve) => {
+        const box = el("inputPrompt");
+        const q = el("inputQuestion");
+        const field = el("inputField");
+        const submit = el("inputSubmitBtn");
+        q.textContent = question || "הקלד קלט לעמית:";
+        field.value = "";
+        box.className = "input-prompt show";
+        field.focus();
+
+        const done = () => {
+          box.className = "input-prompt";
+          submit.removeEventListener("click", done);
+          field.removeEventListener("keydown", onKey);
+          resolve(field.value);
+        };
+        const onKey = (e) => { if (e.key === "Enter") done(); };
+        submit.addEventListener("click", done);
+        field.addEventListener("keydown", onKey);
+      });
+    }
+
+    function translateExpr(expr) {
+      return expr
+        .replace(/\bTrue\b/g, "true")
+        .replace(/\bFalse\b/g, "false")
+        .replace(/\band\b/g, "&&")
+        .replace(/\bor\b/g, "||")
+        .replace(/\bnot\s+/g, "!")
+        .replace(/range\(([^)]+)\)/g, "pyRange($1)");
+    }
+
+    async function evalExpr(expr, ctx) {
+      let e = expr.trim();
+      if (!e) return undefined;
+      if (/^int\(\s*input\((.*)\)\s*\)$/.test(e)) {
+        const qRaw = e.match(/^int\(\s*input\((.*)\)\s*\)$/)[1].trim();
+        const q = qRaw ? await evalExpr(qRaw, ctx) : "";
+        const ans = await askInput(String(q));
+        const n = parseInt(ans, 10);
+        if (Number.isNaN(n)) throw { msg: `הקלט "${ans}" אינו מספר שלם (ValueError).` };
+        return n;
+      }
+      if (/^input\((.*)\)$/.test(e)) {
+        const qRaw = e.match(/^input\((.*)\)$/)[1].trim();
+        const q = qRaw ? await evalExpr(qRaw, ctx) : "";
+        return await askInput(String(q));
+      }
+      const jsExpr = translateExpr(e);
+      const keys = Object.keys(ctx.vars);
+      const vals = keys.map(k => ctx.vars[k]);
+      const fnNames = Object.keys(ctx.funcs);
+      const pyRange = (a, b, s = 1) => {
+        if (b === undefined) { b = a; a = 0; }
+        const out = [];
+        if (s > 0) for (let i = a; i < b; i += s) out.push(i);
+        else for (let i = a; i > b; i += s) out.push(i);
+        return out;
+      };
+      // Check simple function call with return
+      const callMatch = e.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+      if (callMatch && fnNames.includes(callMatch[1])) {
+        const argsRaw = callMatch[2].trim() ? callMatch[2].split(",").map(x => x.trim()) : [];
+        const args = [];
+        for (const a of argsRaw) args.push(await evalExpr(a, ctx));
+        return await callFunc(callMatch[1], args, ctx);
+      }
+      try {
+        const fn = new Function(...keys, "pyRange", `return (${jsExpr});`);
+        return fn(...vals, pyRange);
+      } catch (err) {
+        if (err instanceof ReferenceError) {
+          const m = err.message.match(/(\w+) is not defined/);
+          const name = m ? m[1] : "";
+          throw { msg: `NameError: עמית חיפש "${name}" אבל לא מצא משתנה כזה (בדוק גרשיים או אותיות גדולות/קטנות).` };
+        }
+        throw { msg: `SyntaxError: לא הצלחתי להבין את הביטוי: ${e}` };
+      }
+    }
+
+    async function callFunc(name, args, ctx) {
+      const def = ctx.funcs[name];
+      const localVars = { ...ctx.vars };
+      def.params.forEach((p, i) => { localVars[p] = args[i]; });
+      const subCtx = { vars: localVars, funcs: ctx.funcs, outputs: ctx.outputs, returned: undefined, hasReturned: false };
+      await runBlock(def.body, subCtx, 0);
+      return subCtx.returned;
+    }
+
+    async function runBlock(lines, ctx, startLineNo) {
+      let i = 0;
+      while (i < lines.length) {
+        const raw = lines[i];
+        const lineNo = startLineNo + i + 1;
+        const trimmed = raw.trim();
+        if (!trimmed || trimmed.startsWith("#")) { i++; continue; }
+
+        if (/^def\s+([a-zA-Z_]\w*)\(([^)]*)\)\s*:$/.test(trimmed)) {
+          const m = trimmed.match(/^def\s+([a-zA-Z_]\w*)\(([^)]*)\)\s*:$/);
+          const fnName = m[1];
+          const params = m[2].trim() ? m[2].split(",").map(p => p.trim()) : [];
+          const baseIndent = raw.match(/^\s*/)[0].length;
+          const body = [];
+          i++;
+          while (i < lines.length && (!lines[i].trim() || lines[i].match(/^\s*/)[0].length > baseIndent)) {
+            body.push(lines[i]);
+            i++;
+          }
+          ctx.funcs[fnName] = { params, body };
+          continue;
+        }
+
+        if (/^if\s+/.test(trimmed)) {
+          if (!trimmed.endsWith(":")) throw { msg: `בשורה ${lineNo}: שכחת נקודתיים (:) בסוף שורת if (SyntaxError).` };
+          const branches = [];
+          const baseIndent = raw.match(/^\s*/)[0].length;
+          let cond = trimmed.slice(2, -1).trim();
+          i++;
+          let body = [];
+          while (i < lines.length && (!lines[i].trim() || lines[i].match(/^\s*/)[0].length > baseIndent)) {
+            body.push(lines[i]); i++;
+          }
+          branches.push({ cond, body });
+          while (i < lines.length) {
+            const nxt = lines[i].trim();
+            if (/^elif\s+/.test(nxt)) {
+              if (!nxt.endsWith(":")) throw { msg: `בשורה ${startLineNo + i + 1}: שכחת נקודתיים (:) בסוף elif.` };
+              const c = nxt.slice(4, -1).trim();
+              i++;
+              const b = [];
+              while (i < lines.length && (!lines[i].trim() || lines[i].match(/^\s*/)[0].length > baseIndent)) {
+                b.push(lines[i]); i++;
+              }
+              branches.push({ cond: c, body: b });
+            } else if (/^else\s*:$/.test(nxt)) {
+              i++;
+              const b = [];
+              while (i < lines.length && (!lines[i].trim() || lines[i].match(/^\s*/)[0].length > baseIndent)) {
+                b.push(lines[i]); i++;
+              }
+              branches.push({ cond: null, body: b });
+              break;
+            } else break;
+          }
+          for (const br of branches) {
+            if (br.cond === null || await evalExpr(br.cond, ctx)) {
+              await runBlock(br.body, ctx, lineNo);
+              break;
+            }
+          }
+          continue;
+        }
+
+        if (/^for\s+/.test(trimmed)) {
+          if (!trimmed.endsWith(":")) throw { msg: `בשורה ${lineNo}: שכחת נקודתיים (:) בסוף שורת for (SyntaxError).` };
+          const m = trimmed.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+):$/);
+          if (!m) throw { msg: `בשורה ${lineNo}: תחביר לולאת for לא תקין.` };
+          const varName = m[1];
+          const iterable = await evalExpr(m[2], ctx);
+          const baseIndent = raw.match(/^\s*/)[0].length;
+          const body = [];
+          i++;
+          while (i < lines.length && (!lines[i].trim() || lines[i].match(/^\s*/)[0].length > baseIndent)) {
+            body.push(lines[i]); i++;
+          }
+          if (!body.length) throw { msg: `בשורה ${lineNo}: חסרה שורה מוזחת בתוך לולאת for (IndentationError).` };
+          for (const item of iterable) {
+            ctx.vars[varName] = item;
+            await runBlock(body, ctx, lineNo);
+          }
+          continue;
+        }
+
+        if (/^return\b/.test(trimmed)) {
+          const valExpr = trimmed.replace(/^return\s*/, "");
+          ctx.returned = valExpr ? await evalExpr(valExpr, ctx) : undefined;
+          ctx.hasReturned = true;
+          return;
+        }
+
+        if (/^print\((.*)\)$/.test(trimmed)) {
+          const inner = trimmed.slice(6, -1).trim();
+          if (!inner) { ctx.outputs.push(""); i++; continue; }
+          const parts = inner.match(/(?:[^,"']+|"[^"]*"|'[^']*')+/g) || [inner];
+          const outParts = [];
+          for (const p of parts) {
+            outParts.push(formatPy(await evalExpr(p.trim(), ctx)));
+          }
+          ctx.outputs.push(outParts.join(" "));
+          i++;
+          continue;
+        }
+
+        const assignMatch = trimmed.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+        if (assignMatch && !trimmed.includes("==")) {
+          ctx.vars[assignMatch[1]] = await evalExpr(assignMatch[2], ctx);
+          i++;
+          continue;
+        }
+
+        const soloCall = trimmed.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+        if (soloCall && ctx.funcs[soloCall[1]]) {
+          const argsRaw = soloCall[2].trim() ? soloCall[2].split(",").map(x => x.trim()) : [];
+          const args = [];
+          for (const a of argsRaw) args.push(await evalExpr(a, ctx));
+          await callFunc(soloCall[1], args, ctx);
+          i++;
+          continue;
+        }
+
+        throw { msg: `בשורה ${lineNo}: פקודה לא מוכרת (${trimmed}).` };
+      }
+    }
+
+    async function runCode() {
+      const code = editor.value;
+      const lines = code.split("\n");
+      const banner = el("statusBanner");
+      banner.className = "status-banner";
+      screen.textContent = "";
+
+      // Check accidental top-level leading indentation
+      const firstNonEmpty = lines.findIndex(l => l.trim() && !l.trim().startsWith("#"));
+      if (firstNonEmpty >= 0 && /^\s+/.test(lines[firstNonEmpty])) {
+        banner.className = "status-banner err";
+        banner.textContent = `בשורה ${firstNonEmpty + 1}: יש רווח מיותר בתחילת השורה — נסה ליישר לשמאל (IndentationError).`;
+        playBeep(220, 0.14);
+        return;
+      }
+
+      const ctx = { vars: {}, funcs: {}, outputs: [] };
+      try {
+        await runBlock(lines, ctx, 0);
+        screen.textContent = ctx.outputs.length ? ctx.outputs.join("\n") : "(אין פלט — הוסף print כדי להציג על המסך של עמית)";
+        renderVars(ctx.vars);
+
+        const lesson = LESSONS[currentIdx];
+        if (lesson.check(ctx, code)) {
+          completed.add(lesson.id);
+          saveProgress();
+          banner.className = "status-banner ok";
+          banner.textContent = `🎉 מעולה! השלמת את ${lesson.title}. אפשר לעבור לשלב הבא!`;
+          playBeep(700, 0.09);
+        } else {
+          banner.className = "status-banner";
+          playBeep(520, 0.05);
+        }
+      } catch (e) {
+        banner.className = "status-banner err";
+        banner.textContent = e.msg || "שגיאה בהרצת הקוד. בדוק גרשיים, סוגריים ונקודתיים.";
+        renderVars(ctx.vars);
+        playBeep(220, 0.14);
+      }
+    }
+
+    el("runBtn").onclick = runCode;
+    el("resetBtn").onclick = () => {
+      editor.value = LESSONS[currentIdx].starter;
+      updateLineNumbers();
+      el("statusBanner").className = "status-banner";
+    };
+    el("loadExampleBtn").onclick = () => {
+      editor.value = LESSONS[currentIdx].example;
+      updateLineNumbers();
+    };
+    el("hint1Btn").onclick = () => el("hint1Box").classList.toggle("show");
+    el("hint2Btn").onclick = () => el("hint2Box").classList.toggle("show");
+    el("clearScreenBtn").onclick = () => { screen.textContent = ""; };
+    el("prevBtn").onclick = () => selectLesson(currentIdx - 1);
+    el("nextBtn").onclick = () => selectLesson(currentIdx + 1);
+    el("soundToggle").onclick = () => {
+      soundOn = !soundOn;
+      el("soundToggle").textContent = soundOn ? "🔊 צלילים: פעיל" : "🔇 צלילים: כבוי";
+    };
+
+    saveProgress();
+    selectLesson(0);
+  </script>
+</body>
+</html>
