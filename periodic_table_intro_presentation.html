@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכירו את הטבלה המחזורית – המפה של היסודות | מדעים ליסודי</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #f5f3ff 50%, #ecfdf5 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --muted: #64748b;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --metal: #2563eb;
+            --metal-light: #dbeafe;
+            --nonmetal: #10b981;
+            --nonmetal-light: #d1fae5;
+            --metalloid: #f59e0b;
+            --metalloid-light: #fef3c7;
+            --noble: #8b5cf6;
+            --noble-light: #ede9fe;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", "Arial Hebrew", "Varela Round", system-ui, -apple-system, Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #c7d2fe;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #2563eb, #10b981, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--indigo);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #2563eb, #10b981, #f59e0b, #8b5cf6);
+        }
+
+        .slide-counter {
+            background: var(--indigo-light);
+            color: #3730a3;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #2563eb, #10b981, #f59e0b, #8b5cf6);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 26px 30px;
+            gap: 24px;
+            align-items: center;
+            border: 4px solid #c7d2fe;
+            animation: slideIn 0.38s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-map { border-color: #93c5fd; }
+        .slide-families { border-color: #6ee7b7; }
+        .slide-tile { border-color: #fcd34d; }
+        .slide-grid { border-color: #a5b4fc; }
+        .slide-facts { border-color: #fdba74; }
+        .slide-quiz { border-color: #ddd6fe; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.1;
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+            display: block;
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-blue { background: var(--metal-light); color: #1d4ed8; }
+        .badge-green { background: var(--nonmetal-light); color: #047857; }
+        .badge-amber { background: var(--metalloid-light); color: #b45309; }
+        .badge-indigo { background: var(--indigo-light); color: #3730a3; }
+        .badge-purple { background: var(--noble-light); color: #6d28d9; }
+
+        .slide h2 {
+            font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+            color: var(--slate);
+            line-height: 1.55;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורי מקרא צבעים בשקף 1 */
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .legend-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 3px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .legend-btn:hover { transform: translateY(-2px); }
+        .legend-btn .swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 5px;
+            display: inline-block;
+        }
+
+        .legend-btn.active-all { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .legend-btn.active-metal { background: var(--metal-light); border-color: var(--metal); color: #1e3a8a; }
+        .legend-btn.active-nonmetal { background: var(--nonmetal-light); border-color: var(--nonmetal); color: #064e3b; }
+        .legend-btn.active-metalloid { background: var(--metalloid-light); border-color: var(--metalloid); color: #78350f; }
+        .legend-btn.active-noble { background: var(--noble-light); border-color: var(--noble); color: #4c1d95; }
+
+        .pt-cell {
+            transition: opacity 0.28s ease, transform 0.2s ease;
+            cursor: pointer;
+        }
+        .pt-cell.dimmed { opacity: 0.18; }
+        .pt-cell.lit { opacity: 1; }
+
+        /* טאבים בשקף 2 */
+        .tabs-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .tab-btn {
+            padding: 12px 10px;
+            border-radius: var(--radius-md);
+            border: 3px solid #cbd5e1;
+            background: #fff;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: var(--navy);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn:hover { transform: translateY(-2px); }
+        .tab-btn.active-metal { background: var(--metal); border-color: #1e3a8a; color: #fff; }
+        .tab-btn.active-nonmetal { background: var(--nonmetal); border-color: #047857; color: #fff; }
+        .tab-btn.active-metalloid { background: var(--metalloid); border-color: #b45309; color: #fff; }
+        .tab-btn.active-noble { background: var(--noble); border-color: #5b21b6; color: #fff; }
+
+        .family-card {
+            width: 100%;
+            background: #f8fafc;
+            border: 3px solid #93c5fd;
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .family-icon-box {
+            width: 130px;
+            height: 130px;
+            flex-shrink: 0;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: var(--metal-light);
+            border: 3px solid var(--metal);
+        }
+
+        .family-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .prop-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .prop-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--slate);
+        }
+
+        .prop-label { min-width: 135px; }
+        .prop-track {
+            flex: 1;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .prop-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.45s ease, background 0.3s ease;
+        }
+
+        /* כפתורי שקף 3 (משבצת בטבלה) */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover, .part-btn.active {
+            background: var(--indigo);
+            border-color: var(--indigo);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .tile-zoom {
+            width: 240px;
+            height: 264px;
+            border-radius: 26px;
+            background: var(--nonmetal-light);
+            border: 6px solid var(--nonmetal);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tile-part {
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 4px 10px;
+            transition: all 0.18s ease;
+        }
+
+        .tile-part:hover, .tile-part.selected {
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px var(--indigo);
+            transform: scale(1.06);
+        }
+
+        .tile-num {
+            align-self: flex-end;
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .tile-sym {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1;
+            color: var(--navy);
+        }
+
+        .tile-name {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .tile-fam {
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: var(--nonmetal);
+            color: #fff;
+        }
+
+        /* כרטיסיות שקף 5 */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 18px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--metalloid);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.14);
+        }
+
+        .flip-card.open {
+            background: #fffbeb;
+            border-color: var(--metalloid);
+        }
+
+        .flip-card .card-emoji { font-size: 2.9rem; }
+        .flip-card h3 { font-size: 1.12rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #b45309;
+            background: var(--metalloid-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #fcd34d;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+
+        .quiz-question {
+            font-size: clamp(1.16rem, 2vw, 1.42rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            background: #f3e8ff;
+            border-color: #9333ea;
+        }
+
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.26);
+        }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #dbeafe, #d1fae5, #fef3c7);
+            border: 4px solid #60a5fa;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #c7d2fe; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            color: #fff;
+            border-bottom: 4px solid #1e3a8a;
+        }
+
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 20px 16px; }
+            .family-card { flex-direction: column; text-align: center; }
+            .tabs-row { grid-template-columns: repeat(2, 1fr); }
+            .kbd-hint { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🗺️</div>
+                <div>
+                    <div class="brand-series">מדעים ליסודי</div>
+                    <h1>הכירו את הטבלה המחזורית</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: המפה הגדולה של כל היסודות
+        ==================================== -->
+        <section class="slide slide-map column-layout active" data-title="המפה הגדולה של היסודות">
+            <div style="text-align:center;">
+                <div class="badge badge-blue" style="margin:0 auto 8px;">🗺️ שקף 1 • הכרות עם הטבלה</div>
+                <h2>המפה הגדולה של כל היסודות</h2>
+                <p class="lead">בטבלה המחזורית מסודרים כל <strong>118 היסודות</strong> לפי משפחות צבעים! לחצו על כל צבע במקרא כדי להאיר את המשפחה שלו במפה:</p>
+            </div>
+
+            <!-- כפתורי מקרא צבעים -->
+            <div class="legend-row" id="legendRow">
+                <button type="button" class="legend-btn active-all" onclick="highlightFamily('all', this)">🌈 הצג הכול</button>
+                <button type="button" class="legend-btn" onclick="highlightFamily('metal', this)"><span class="swatch" style="background:#2563eb;"></span> מתכות (כחול)</button>
+                <button type="button" class="legend-btn" onclick="highlightFamily('nonmetal', this)"><span class="swatch" style="background:#10b981;"></span> אל-מתכות (ירוק)</button>
+                <button type="button" class="legend-btn" onclick="highlightFamily('metalloid', this)"><span class="swatch" style="background:#f59e0b;"></span> מתכות למחצה (כתום)</button>
+                <button type="button" class="legend-btn" onclick="highlightFamily('noble', this)"><span class="swatch" style="background:#8b5cf6;"></span> גזים אצילים (סגול)</button>
+            </div>
+
+            <!-- מפת הטבלה המחזורית (18 עמודות × 7 שורות מפושטת ויזואלית) -->
+            <div style="width:100%; max-width:960px;">
+                <svg id="ptMapSvg" viewBox="0 0 720 296" role="img" aria-label="איור צבעוני של הטבלה המחזורית עם חלוקה לפי צבעים" style="width:100%; height:auto; border-radius:20px; background:#f8fafc; border:3px solid #cbd5e1; padding:8px;"></svg>
+            </div>
+
+            <div class="hint-pill" id="mapFamilyHint" style="background:#1e3a8a; max-width:860px;">
+                🌈 הטבלה המחזורית היא כמו מפה ענקית! לחצו על אחד מארבעת הצבעים למעלה כדי לראות איפה נמצאת כל משפחה.
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: מה אומר כל צבע? משפחות היסודות
+        ==================================== -->
+        <section class="slide slide-families column-layout" data-title="מה אומר כל צבע?">
+            <div style="text-align:center;">
+                <div class="badge badge-green" style="margin:0 auto 8px;">🎨 שקף 2 • משפחות לפי צבע</div>
+                <h2>מה אומר כל צבע? משפחות היסודות</h2>
+                <p class="lead">לחצו על כל משפחה כדי להכיר את התכונות המיוחדות שלה:</p>
+            </div>
+
+            <div class="tabs-row">
+                <button type="button" class="tab-btn active-metal" id="tab-metal" onclick="selectFamilyTab('metal')">🔵 מתכות</button>
+                <button type="button" class="tab-btn" id="tab-nonmetal" onclick="selectFamilyTab('nonmetal')">🟢 אל-מתכות</button>
+                <button type="button" class="tab-btn" id="tab-metalloid" onclick="selectFamilyTab('metalloid')">🟠 מתכות למחצה</button>
+                <button type="button" class="tab-btn" id="tab-noble" onclick="selectFamilyTab('noble')">🟣 גזים אצילים</button>
+            </div>
+
+            <div class="family-card" id="familyCard">
+                <div class="family-icon-box" id="familyIcon">⚙️</div>
+                <div class="family-info">
+                    <h3 id="familyTitle" style="font-size:1.65rem; font-weight:900; color:#1d4ed8;">מתכות (כחול)</h3>
+                    <p id="familyDesc" style="font-size:1.1rem; color:var(--slate); line-height:1.55;">
+                        רוב היסודות בטבלה הם מתכות! הן <strong>מבריקות</strong>, רובן <strong>מוצקות</strong> וחזקות, ומעבירות היטב <strong>חום וחשמל</strong>.
+                    </p>
+                    <p id="familyExamples" style="font-size:0.98rem; font-weight:800; color:var(--navy);">
+                        דוגמאות מוכרות: ברזל (Fe), זהב (Au), אלומיניום (Al), נחושת (Cu).
+                    </p>
+                    <div class="prop-bars">
+                        <div class="prop-row">
+                            <span class="prop-label">הולכת חשמל וחום:</span>
+                            <div class="prop-track"><div class="prop-fill" id="barConduct" style="width:94%; background:#2563eb;"></div></div>
+                        </div>
+                        <div class="prop-row">
+                            <span class="prop-label">נטייה להתחבר לאחרים:</span>
+                            <div class="prop-track"><div class="prop-fill" id="barReact" style="width:72%; background:#3b82f6;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: איך קוראים משבצת בטבלה?
+        ==================================== -->
+        <section class="slide slide-tile" data-title="איך קוראים משבצת?">
+            <div class="slide-content">
+                <div class="badge badge-amber">🔍 שקף 3 • תקריב של משבצת</div>
+                <h2>איך קוראים משבצת בטבלה?</h2>
+                <p class="lead">
+                    לכל יסוד יש "כרטיס ביקור" משלו! לחצו על החלקים בתוך המשבצת משמאל – וגם החליפו בין יסודות שונים:
+                </p>
+
+                <div class="part-btns" id="switchElBtns">
+                    <button type="button" class="part-btn active" onclick="switchTile('H', this)">H מימן (1)</button>
+                    <button type="button" class="part-btn" onclick="switchTile('C', this)">C פחמן (6)</button>
+                    <button type="button" class="part-btn" onclick="switchTile('O', this)">O חמצן (8)</button>
+                    <button type="button" class="part-btn" onclick="switchTile('Fe', this)">Fe ברזל (26)</button>
+                </div>
+
+                <div class="hint-pill" id="tilePartHint" style="background:#b45309;">
+                    👆 לחצו על המספר, הסמל האנגלי, השם או תווית המשפחה בתוך המשבצת הגדולה!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <div class="tile-zoom" id="tileZoomBox">
+                    <div class="tile-part tile-num" id="tp-num" onclick="explainTilePart('num')">1</div>
+                    <div class="tile-part tile-sym" id="tp-sym" onclick="explainTilePart('sym')">H</div>
+                    <div class="tile-part tile-name" id="tp-name" onclick="explainTilePart('name')">מימן</div>
+                    <div class="tile-part tile-fam" id="tp-fam" onclick="explainTilePart('fam')">אל-מתכת</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: שורות ועמודות – כמו רחובות בעיר
+        ==================================== -->
+        <section class="slide slide-grid" data-title="שורות ועמודות">
+            <div class="slide-content">
+                <div class="badge badge-indigo">🏙️ שקף 4 • מבנה הטבלה</div>
+                <h2>שורות ועמודות – כמו רחובות בעיר</h2>
+                <p class="lead">
+                    בדיוק כמו כתובות בעיר, לטבלה המחזורית יש <strong>שורות (מחזורים)</strong> ו<strong>עמודות (משפחות)</strong> שעוזרות למדענים למצוא כל יסוד בקלות!
+                </p>
+
+                <div class="part-btns">
+                    <button type="button" class="part-btn active" id="btnShowRows" onclick="setGridMode('rows')">↔️ שורות (מחזורים)</button>
+                    <button type="button" class="part-btn" id="btnShowCols" onclick="setGridMode('cols')">↕️ עמודות (משפחות)</button>
+                </div>
+
+                <div class="hint-pill" id="gridHint" style="background:#3730a3;">
+                    ↔️ שורות (מחזורים): המספר האטומי עולה ברצף משמאל לימין – 1, 2, 3, 4...
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg id="miniGridSvg" viewBox="0 0 420 260" role="img" aria-label="מיני רשת להסבר שורות ועמודות בטבלה המחזורית">
+                    <rect width="420" height="260" fill="#f8fafc"/>
+                    <text id="gridTitle" x="210" y="28" text-anchor="middle" fill="#3730a3" font-size="15" font-weight="900">שורות (מחזורים): מספר עולה משמאל לימין ➡️</text>
+
+                    <!-- מסגרת הדגשה שורה / עמודה -->
+                    <rect id="rowHighlight" x="28" y="48" width="364" height="58" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4" opacity="1" style="transition: all 0.35s ease;"/>
+                    <rect id="colHighlight" x="308" y="42" width="84" height="196" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="4" opacity="0" style="transition: all 0.35s ease;"/>
+
+                    <!-- תאי מיני-טבלה -->
+                    <g font-weight="900" text-anchor="middle">
+                        <!-- שורה 1 -->
+                        <rect x="38" y="56" width="70" height="42" rx="8" fill="#10b981"/><text x="73" y="83" fill="#fff" font-size="14">1 H</text>
+                        <rect x="128" y="56" width="70" height="42" rx="8" fill="#cbd5e1"/><text x="163" y="83" fill="#334155" font-size="12">•••</text>
+                        <rect x="218" y="56" width="70" height="42" rx="8" fill="#cbd5e1"/><text x="253" y="83" fill="#334155" font-size="12">•••</text>
+                        <rect x="316" y="56" width="68" height="42" rx="8" fill="#8b5cf6"/><text x="350" y="83" fill="#fff" font-size="14">2 He</text>
+
+                        <!-- שורה 2 -->
+                        <rect x="38" y="118" width="70" height="42" rx="8" fill="#2563eb"/><text x="73" y="145" fill="#fff" font-size="14">3 Li</text>
+                        <rect x="128" y="118" width="70" height="42" rx="8" fill="#10b981"/><text x="163" y="145" fill="#fff" font-size="14">6 C</text>
+                        <rect x="218" y="118" width="70" height="42" rx="8" fill="#10b981"/><text x="253" y="145" fill="#fff" font-size="14">8 O</text>
+                        <rect x="316" y="118" width="68" height="42" rx="8" fill="#8b5cf6"/><text x="350" y="145" fill="#fff" font-size="14">10 Ne</text>
+
+                        <!-- שורה 3 -->
+                        <rect x="38" y="180" width="70" height="42" rx="8" fill="#2563eb"/><text x="73" y="207" fill="#fff" font-size="14">11 Na</text>
+                        <rect x="128" y="180" width="70" height="42" rx="8" fill="#f59e0b"/><text x="163" y="207" fill="#fff" font-size="14">14 Si</text>
+                        <rect x="218" y="180" width="70" height="42" rx="8" fill="#10b981"/><text x="253" y="207" fill="#fff" font-size="14">17 Cl</text>
+                        <rect x="316" y="180" width="68" height="42" rx="8" fill="#8b5cf6"/><text x="350" y="207" fill="#fff" font-size="14">18 Ar</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: 4 סודות מפתיעים על הטבלה
+        ==================================== -->
+        <section class="slide slide-facts column-layout" data-title="4 סודות מפתיעים">
+            <div style="text-align:center;">
+                <div class="badge badge-amber" style="margin:0 auto 8px;">✨ שקף 5 • עובדות מדהימות</div>
+                <h2>4 סודות מפתיעים על הטבלה</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לפתוח סוד חדש על הטבלה המחזורית!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🧩</div>
+                    <h3>המקומות הריקים של מנדלייב</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        דמיטרי מנדלייב סידר את הטבלה והשאיר <strong>מקומות ריקים</strong> ליסודות שעוד לא התגלו – והמדענים גילו אותם בדיוק שם!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🔵</div>
+                    <h3>למה רוב הטבלה כחולה?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        כ-<strong>75% מכל היסודות</strong> בטבלה המחזורית הם <strong>מתכות</strong>! לכן הצבע הכחול תופס את רוב המפה.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">💧</div>
+                    <h3>רק שני נוזלים!</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בטמפרטורת החדר רוב היסודות מוצקים או גזים – ורק <strong>כספית (Hg)</strong> ו<strong>ברום (Br)</strong> הם נוזלים!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div class="card-emoji">🪐</div>
+                    <h3>מאיפה השמות מגיעים?</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        יסודות נקראים על שם <strong>כוכבים</strong> (הליום – השמש), <strong>מקומות</strong> (קליפורניום) ואפילו <strong>מדענים</strong> (איינשטייניום)!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי המפה המחזורית!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#1d4ed8;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.16, type = 'triangle', vol = 0.08) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.12);
+                setTimeout(() => playFreq(659.25, 0.12), 80);
+                setTimeout(() => playFreq(783.99, 0.22), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        // --- שקף 1: בניית איור SVG של הטבלה המחזורית (18 עמודות × 7 שורות) ---
+        const familyColors = {
+            metal: '#2563eb',
+            nonmetal: '#10b981',
+            metalloid: '#f59e0b',
+            noble: '#8b5cf6'
+        };
+
+        const ptLayout = [
+            // [col(0-17), row(0-6), symbol, family]
+            [0,0,'H','nonmetal'], [17,0,'He','noble'],
+            [0,1,'Li','metal'], [1,1,'Be','metal'], [12,1,'B','metalloid'], [13,1,'C','nonmetal'], [14,1,'N','nonmetal'], [15,1,'O','nonmetal'], [16,1,'F','nonmetal'], [17,1,'Ne','noble'],
+            [0,2,'Na','metal'], [1,2,'Mg','metal'], [12,2,'Al','metal'], [13,2,'Si','metalloid'], [14,2,'P','nonmetal'], [15,2,'S','nonmetal'], [16,2,'Cl','nonmetal'], [17,2,'Ar','noble'],
+            [0,3,'K','metal'],[1,3,'Ca','metal'],[2,3,'Sc','metal'],[3,3,'Ti','metal'],[4,3,'V','metal'],[5,3,'Cr','metal'],[6,3,'Mn','metal'],[7,3,'Fe','metal'],[8,3,'Co','metal'],[9,3,'Ni','metal'],[10,3,'Cu','metal'],[11,3,'Zn','metal'],[12,3,'Ga','metal'],[13,3,'Ge','metalloid'],[14,3,'As','metalloid'],[15,3,'Se','nonmetal'],[16,3,'Br','nonmetal'],[17,3,'Kr','noble'],
+            [0,4,'Rb','metal'],[1,4,'Sr','metal'],[2,4,'Y','metal'],[3,4,'Zr','metal'],[4,4,'Nb','metal'],[5,4,'Mo','metal'],[6,4,'Tc','metal'],[7,4,'Ru','metal'],[8,4,'Rh','metal'],[9,4,'Pd','metal'],[10,4,'Ag','metal'],[11,4,'Cd','metal'],[12,4,'In','metal'],[13,4,'Sn','metal'],[14,4,'Sb','metalloid'],[15,4,'Te','metalloid'],[16,4,'I','nonmetal'],[17,4,'Xe','noble'],
+            [0,5,'Cs','metal'],[1,5,'Ba','metal'],[2,5,'*','metal'],[3,5,'Hf','metal'],[4,5,'Ta','metal'],[5,5,'W','metal'],[6,5,'Re','metal'],[7,5,'Os','metal'],[8,5,'Ir','metal'],[9,5,'Pt','metal'],[10,5,'Au','metal'],[11,5,'Hg','metal'],[12,5,'Tl','metal'],[13,5,'Pb','metal'],[14,5,'Bi','metal'],[15,5,'Po','metalloid'],[16,5,'At','metalloid'],[17,5,'Rn','noble'],
+            [0,6,'Fr','metal'],[1,6,'Ra','metal'],[2,6,'**','metal'],[3,6,'Rf','metal'],[4,6,'Db','metal'],[5,6,'Sg','metal'],[6,6,'Bh','metal'],[7,6,'Hs','metal'],[8,6,'Mt','metal'],[9,6,'Ds','metal'],[10,6,'Rg','metal'],[11,6,'Cn','metal'],[12,6,'Nh','metal'],[13,6,'Fl','metal'],[14,6,'Mc','metal'],[15,6,'Lv','metal'],[16,6,'Ts','metalloid'],[17,6,'Og','noble']
+        ];
+
+        function buildPeriodicSvg() {
+            const svg = document.getElementById('ptMapSvg');
+            const ns = 'http://www.w3.org/2000/svg';
+            const cw = 36, ch = 36, gap = 3, ox = 10, oy = 14;
+
+            ptLayout.forEach(([c, r, sym, fam]) => {
+                const g = document.createElementNS(ns, 'g');
+                g.setAttribute('class', 'pt-cell lit');
+                g.setAttribute('data-fam', fam);
+                g.addEventListener('click', () => highlightFamily(fam));
+
+                const rect = document.createElementNS(ns, 'rect');
+                rect.setAttribute('x', ox + c * (cw + gap));
+                rect.setAttribute('y', oy + r * (ch + gap));
+                rect.setAttribute('width', cw);
+                rect.setAttribute('height', ch);
+                rect.setAttribute('rx', 6);
+                rect.setAttribute('fill', familyColors[fam]);
+
+                const text = document.createElementNS(ns, 'text');
+                text.setAttribute('x', ox + c * (cw + gap) + cw / 2);
+                text.setAttribute('y', oy + r * (ch + gap) + 23);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('fill', '#ffffff');
+                text.setAttribute('font-size', sym.length > 2 ? '10' : '12');
+                text.setAttribute('font-weight', '900');
+                text.textContent = sym;
+
+                g.appendChild(rect);
+                g.appendChild(text);
+                svg.appendChild(g);
+            });
+        }
+
+        const familyHints = {
+            all: { text: '🌈 הטבלה המחזורית היא כמו מפה ענקית! לחצו על אחד מארבעת הצבעים למעלה כדי לראות איפה נמצאת כל משפחה.', color: '#1e3a8a' },
+            metal: { text: '🔵 מתכות (כחול): תופסות את רוב הטבלה משמאל ובמרכז! מבריקות, חזקות ומוליכות חום וחשמל.', color: '#1d4ed8' },
+            nonmetal: { text: '🟢 אל-מתכות (ירוק): נמצאות בצד ימין (ועם מימן H משמאל)! כוללות חמצן, פחמן וחנקן.', color: '#047857' },
+            metalloid: { text: '🟠 מתכות למחצה (כתום): יוצרות מדרגות אלכסוניות בין המתכות לאל-מתכות – חשובות למחשבים!', color: '#b45309' },
+            noble: { text: '🟣 גזים אצילים (סגול): יושבים בעמודה הימנית ביותר! ביישנים וכמעט לא מתחברים לאחרים.', color: '#6d28d9' }
+        };
+
+        function highlightFamily(fam, btnEl) {
+            document.querySelectorAll('#ptMapSvg .pt-cell').forEach(cell => {
+                if (fam === 'all' || cell.getAttribute('data-fam') === fam) {
+                    cell.classList.remove('dimmed');
+                    cell.classList.add('lit');
+                } else {
+                    cell.classList.add('dimmed');
+                    cell.classList.remove('lit');
+                }
+            });
+
+            document.querySelectorAll('#legendRow .legend-btn').forEach(b => {
+                b.className = 'legend-btn';
+            });
+            if (btnEl) {
+                btnEl.classList.add('active-' + fam);
+            }
+
+            const h = familyHints[fam];
+            const pill = document.getElementById('mapFamilyHint');
+            pill.textContent = h.text;
+            pill.style.background = h.color;
+            playFreq(fam === 'all' ? 520 : 620, 0.12);
+        }
+
+        // --- שקף 2: משפחות היסודות לפי צבע ---
+        const familyTabData = {
+            metal: {
+                icon: '⚙️', title: 'מתכות (כחול)', color: '#1d4ed8', bg: '#dbeafe', border: '#2563eb',
+                desc: 'רוב היסודות בטבלה הם מתכות! הן <strong>מבריקות</strong>, רובן <strong>מוצקות</strong> וחזקות, ומעבירות היטב <strong>חום וחשמל</strong>.',
+                examples: 'דוגמאות מוכרות: ברזל (Fe), זהב (Au), אלומיניום (Al), נחושת (Cu).',
+                conduct: '94%', react: '72%'
+            },
+            nonmetal: {
+                icon: '💨', title: 'אל-מתכות (ירוק)', color: '#047857', bg: '#d1fae5', border: '#10b981',
+                desc: 'רבות מהן <strong>גזים</strong> (כמו חמצן) או מוצקים שבירים (כמו פחם). הן <strong>לא מוליכות</strong> חום וחשמל טוב.',
+                examples: 'דוגמאות מוכרות: חמצן (O), פחמן (C), מימן (H), חנקן (N).',
+                conduct: '14%', react: '82%'
+            },
+            metalloid: {
+                icon: '💻', title: 'מתכות למחצה (כתום)', color: '#b45309', bg: '#fef3c7', border: '#f59e0b',
+                desc: 'משפחת "חצי-חצי"! יש להן גם תכונות של מתכת וגם של אל-מתכת. הן <strong>חשובות במיוחד למחשבים, טלפונים ושבבים</strong>.',
+                examples: 'דוגמאות מוכרות: סיליקון / צורן (Si), בורון (B), גרמניום (Ge).',
+                conduct: '56%', react: '48%'
+            },
+            noble: {
+                icon: '🎈', title: 'גזים אצילים (סגול)', color: '#6d28d9', bg: '#ede9fe', border: '#8b5cf6',
+                desc: 'הגזים ה"ביישנים" של הטבלה! הם כמעט <strong>לא מתחברים</strong> ליסודות אחרים, ולכן הם בטוחים מאוד לשימוש.',
+                examples: 'דוגמאות מוכרות: הליום (He) בבלונים, ניאון (Ne) בשלטי אור.',
+                conduct: '10%', react: '6%'
+            }
+        };
+
+        function selectFamilyTab(fam) {
+            ['metal', 'nonmetal', 'metalloid', 'noble'].forEach(f => {
+                document.getElementById('tab-' + f).className = 'tab-btn' + (f === fam ? ' active-' + f : '');
+            });
+            const d = familyTabData[fam];
+            const card = document.getElementById('familyCard');
+            card.style.borderColor = d.border;
+            const iconBox = document.getElementById('familyIcon');
+            iconBox.textContent = d.icon;
+            iconBox.style.background = d.bg;
+            iconBox.style.borderColor = d.border;
+            document.getElementById('familyTitle').textContent = d.title;
+            document.getElementById('familyTitle').style.color = d.color;
+            document.getElementById('familyDesc').innerHTML = d.desc;
+            document.getElementById('familyExamples').textContent = d.examples;
+            document.getElementById('barConduct').style.width = d.conduct;
+            document.getElementById('barConduct').style.background = d.border;
+            document.getElementById('barReact').style.width = d.react;
+            document.getElementById('barReact').style.background = d.color;
+            playFreq(560, 0.12);
+        }
+
+        // --- שקף 3: תקריב משבצת ---
+        const tilesData = {
+            H: { num: '1', sym: 'H', name: 'מימן', fam: 'אל-מתכת', bg: '#d1fae5', border: '#10b981' },
+            C: { num: '6', sym: 'C', name: 'פחמן', fam: 'אל-מתכת', bg: '#d1fae5', border: '#10b981' },
+            O: { num: '8', sym: 'O', name: 'חמצן', fam: 'אל-מתכת', bg: '#d1fae5', border: '#10b981' },
+            Fe: { num: '26', sym: 'Fe', name: 'ברזל', fam: 'מתכת', bg: '#dbeafe', border: '#2563eb' }
+        };
+
+        function switchTile(key, btnEl) {
+            const t = tilesData[key];
+            const box = document.getElementById('tileZoomBox');
+            box.style.background = t.bg;
+            box.style.borderColor = t.border;
+            document.getElementById('tp-num').textContent = t.num;
+            document.getElementById('tp-sym').textContent = t.sym;
+            document.getElementById('tp-name').textContent = t.name;
+            const famEl = document.getElementById('tp-fam');
+            famEl.textContent = t.fam;
+            famEl.style.background = t.border;
+
+            document.querySelectorAll('#switchElBtns .part-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.querySelectorAll('.tile-part').forEach(p => p.classList.remove('selected'));
+            document.getElementById('tilePartHint').textContent = `החלפתם ל${t.name} (${t.sym})! לחצו על אחד החלקים במשבצת כדי להבין אותו.`;
+            playFreq(600, 0.11);
+        }
+
+        function explainTilePart(part) {
+            document.querySelectorAll('.tile-part').forEach(p => p.classList.remove('selected'));
+            document.getElementById('tp-' + part).classList.add('selected');
+            const msgs = {
+                num: '🔢 מספר אטומי: כמו "תעודת זהות" של היסוד! הוא קובע את המיקום שלו בטבלה המחזורית.',
+                sym: '🔤 סמל כימי באנגלית: קיצור בינלאומי של 1 או 2 אותיות שמדענים בכל העולם מבינים!',
+                name: '🏷️ שם היסוד: השם המלא בעברית שאנחנו משתמשים בו ביומיום.',
+                fam: '🎨 צבע המשפחה: מגלה מיד אם היסוד הוא מתכת, אל-מתכת, מתכת למחצה או גז אציל!'
+            };
+            document.getElementById('tilePartHint').textContent = msgs[part];
+            playFreq(660, 0.12);
+        }
+
+        // --- שקף 4: שורות ועמודות ---
+        function setGridMode(mode) {
+            const isRows = mode === 'rows';
+            document.getElementById('btnShowRows').classList.toggle('active', isRows);
+            document.getElementById('btnShowCols').classList.toggle('active', !isRows);
+            document.getElementById('rowHighlight').setAttribute('opacity', isRows ? '1' : '0');
+            document.getElementById('colHighlight').setAttribute('opacity', isRows ? '0' : '1');
+            document.getElementById('gridTitle').textContent = isRows
+                ? 'שורות (מחזורים): מספר עולה משמאל לימין ➡️'
+                : 'עמודות (משפחות): תכונות דומות מלמעלה למטה ⬇️';
+            document.getElementById('gridHint').style.background = isRows ? '#3730a3' : '#6d28d9';
+            document.getElementById('gridHint').textContent = isRows
+                ? '↔️ שורות (מחזורים): המספר האטומי עולה ברצף משמאל לימין – 1, 2, 3, 4...'
+                : '↕️ עמודות (משפחות): ליסודות באותה עמודה יש תכונות דומות (למשל גזים אצילים בעמודה האחרונה)!';
+            playFreq(isRows ? 500 : 660, 0.12);
+        }
+
+        // --- שקף 5: כרטיסיות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(540, 0.11);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'איזו משפחה תופסת את רוב השטח של הטבלה המחזורית (כ-75%, בצבע כחול)?',
+                options: ['מתכות', 'גזים אצילים', 'מתכות למחצה', 'נוזלים'],
+                correct: 0,
+                exp: 'מצוין! רוב היסודות בטבלה הם מתכות מבריקות ומוליכות.'
+            },
+            {
+                q: 'למה הגזים האצילים (בעמודה הסגולה האחרונה) נקראים "ביישנים"?',
+                options: ['כי הם כמעט לא מתחברים ליסודות אחרים', 'כי הם מתביישים לצאת מהמעבדה', 'כי הם מחלידים במים', 'כי הם תמיד נמשכים למגנט'],
+                correct: 0,
+                exp: 'כל הכבוד! הליום וניאון כמעט לא יוצרים קשרים עם יסודות אחרים.'
+            },
+            {
+                q: 'מהו המספר הקטן שמופיע בפינה של כל משבצת בטבלה המחזורית?',
+                options: ['מספר אטומי (כמו תעודת זהות)', 'המחיר של היסוד', 'הטמפרטורה של החדר', 'שנת הגילוי'],
+                correct: 0,
+                exp: 'נכון מאוד! המספר האטומי קובע את המיקום של היסוד בטבלה.'
+            },
+            {
+                q: 'מה משותף ליסודות שנמצאים באותה עמודה (משפחה) בטבלה?',
+                options: ['יש להם תכונות דומות', 'יש להם אותו משקל בדיוק', 'כולם שקופים', 'כולם נמצאים רק בחלל'],
+                correct: 0,
+                exp: 'אלופים! עמודות מקבצות יחד יסודות שמתנהגים בצורה דומה.'
+            },
+            {
+                q: 'למה דמיטרי מנדלייב השאיר מקומות ריקים כשסידר את הטבלה?',
+                options: ['בשביל יסודות שעוד לא התגלו באותו זמן', 'כי נגמר לו הדף', 'כי הוא שכח את השמות', 'בשביל לצייר שם פרחים'],
+                correct: 0,
+                exp: 'בול! מנדלייב חזה שבעתיד יתגלו יסודות חדשים – וצדק!'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🗺️' : '💪🧪');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי המפה המחזורית!' :
+                    (score >= 3 ? 'עבודה נהדרת! הכרתם מצוין את הצבעים, המשבצות והמשפחות בטבלה.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        buildPeriodicSvg();
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>
