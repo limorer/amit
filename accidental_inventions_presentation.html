@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המצאות מעניינות: טעויות שהפכו ללהיט | מדעים וטכנולוגיה לכיתה ד׳</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #fffbeb 0%, #f0f9ff 48%, #f5f3ff 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --muted: #64748b;
+            --amber: #d97706;
+            --amber-bright: #f59e0b;
+            --amber-light: #fef3c7;
+            --blue: #2563eb;
+            --blue-light: #dbeafe;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --purple: #7c3aed;
+            --purple-light: #ede9fe;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", "Arial Hebrew", "Rubik", "Varela Round", Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #fde68a;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f59e0b, #e11d48, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--amber);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #f59e0b, #e11d48, #7c3aed);
+        }
+
+        .slide-counter {
+            background: var(--amber-light);
+            color: #92400e;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #f59e0b, #e11d48, #0d9488, #7c3aed);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 26px 30px;
+            gap: 24px;
+            align-items: center;
+            border: 4px solid #fde68a;
+            animation: slideIn 0.38s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .slide.column-layout.active {
+            flex-direction: column;
+        }
+
+        .slide-postit { border-color: #fde047; }
+        .slide-micro { border-color: #fda4af; }
+        .slide-pen { border-color: #6ee7b7; }
+        .slide-more { border-color: #93c5fd; }
+        .slide-quiz { border-color: #c4b5fd; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .slide-visual {
+            flex: 1.08;
+            width: 100%;
+            max-width: 540px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-visual svg {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+            display: block;
+            background: #f8fafc;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-amber { background: var(--amber-light); color: #92400e; }
+        .badge-rose { background: var(--rose-light); color: #9f1239; }
+        .badge-emerald { background: var(--emerald-light); color: #065f46; }
+        .badge-blue { background: var(--blue-light); color: #1e40af; }
+        .badge-purple { background: var(--purple-light); color: #5b21b6; }
+
+        .slide h2 {
+            font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+            color: var(--slate);
+            line-height: 1.55;
+        }
+
+        .hint-pill {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.98rem;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורים כלליים */
+        .part-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .part-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            color: var(--navy);
+        }
+
+        .part-btn:hover { transform: translateY(-2px); border-color: var(--amber); }
+        .part-btn.active-amber { background: var(--amber-bright); border-color: var(--amber); color: #fff; }
+        .part-btn.active-rose { background: var(--rose); border-color: #9f1239; color: #fff; }
+        .part-btn.active-emerald { background: var(--emerald); border-color: #065f46; color: #fff; }
+        .part-btn.active-blue { background: var(--blue); border-color: #1e40af; color: #fff; }
+        .part-btn.active-purple { background: var(--purple); border-color: #5b21b6; color: #fff; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b, #e11d48);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.04rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(225, 29, 72, 0.24);
+            transition: transform 0.15s ease;
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+
+        .info-card {
+            background: #f8fafc;
+            border: 3px solid #fde68a;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: border-color 0.25s ease;
+        }
+        .info-card h3 { font-size: 1.2rem; font-weight: 900; color: #b45309; }
+        .info-card p { font-size: 1rem; color: var(--slate); }
+
+        .lab-spot { cursor: pointer; transition: filter 0.2s ease, transform 0.2s ease; }
+        .lab-spot:hover { filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.8)); }
+        .lab-spot.selected { filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.9)); }
+
+        /* אנימציות מיקרוגל ופופקורן */
+        @keyframes waveMove {
+            0% { transform: translateX(0); opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { transform: translateX(-28px); opacity: 0.2; }
+        }
+        .micro-wave { animation: waveMove 0.85s linear infinite; }
+        .micro-wave2 { animation: waveMove 0.85s linear 0.28s infinite; }
+
+        @keyframes shakeEgg {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            20% { transform: translate(-4px, -2px) rotate(-6deg); }
+            40% { transform: translate(4px, 2px) rotate(6deg); }
+            60% { transform: translate(-3px, 1px) rotate(-4deg); }
+            80% { transform: translate(3px, -1px) rotate(4deg); }
+        }
+        .egg-shake { transform-origin: 210px 168px; animation: shakeEgg 0.35s ease-in-out infinite; }
+
+        @keyframes popJump {
+            0% { transform: translateY(0) scale(0.8); }
+            50% { transform: translateY(-22px) scale(1.15); }
+            100% { transform: translateY(0) scale(1); }
+        }
+        .pop-anim { animation: popJump 0.5s ease-out; }
+
+        /* שקף 4: סליידר פניצילין */
+        .slider-box {
+            width: 100%;
+            background: #ecfdf5;
+            border: 3px solid #6ee7b7;
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .slider-box input[type="range"] {
+            width: 100%;
+            accent-color: var(--emerald);
+            cursor: pointer;
+            height: 10px;
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #065f46;
+        }
+
+        /* שקף 5: כרטיסיות המצאות נוספות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.14);
+        }
+        .flip-card.open { background: #eff6ff; border-color: var(--blue); }
+        .flip-card h3 { font-size: 1.12rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #1d4ed8;
+            background: var(--blue-light);
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #93c5fd;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #faf5ff;
+            border: 3px solid #e9d5ff;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #6b21a8;
+        }
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #d8b4fe;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+        .quiz-question {
+            font-size: clamp(1.16rem, 2vw, 1.4rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quiz-opt-btn:hover:not(:disabled) { background: #f3e8ff; border-color: #9333ea; }
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #fef3c7, #dbeafe, #d1fae5);
+            border: 4px solid #f59e0b;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #fde68a; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #f59e0b, #e11d48);
+            color: #fff;
+            border-bottom: 4px solid #9f1239;
+        }
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .slide.active { flex-direction: column; padding: 20px 16px; }
+            .kbd-hint { display: none; }
+        }
+        @media (max-width: 600px) {
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">💡</div>
+                <div>
+                    <div class="brand-series">מדעים וטכנולוגיה לכיתה ד׳</div>
+                    <h1>טעויות שהפכו ללהיט</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: כשטעות פותחת דלת
+        ==================================== -->
+        <section class="slide active" data-title="כשטעות פותחת דלת">
+            <div class="slide-content">
+                <div class="badge badge-amber">💡 שקף 1 • איך נולד רעיון?</div>
+                <h2>כשטעות פותחת דלת</h2>
+                <p class="lead">
+                    לפעמים מדענים מנסים להמציא דבר אחד, פתאום משהו <strong>"משתבש"</strong> – והם מגלים המצאה גדולה אפילו יותר! לחצו על התחנות במעבדה כדי לגלות 3 טעויות גאוניות.
+                </p>
+
+                <div class="part-btns" id="hubBtns">
+                    <button type="button" class="part-btn active-amber" onclick="selectHub('postit', this)">🟨 פוסט-איט</button>
+                    <button type="button" class="part-btn" onclick="selectHub('micro', this)">🍫 המיקרוגל</button>
+                    <button type="button" class="part-btn" onclick="selectHub('pen', this)">🧫 פניצילין</button>
+                </div>
+
+                <div class="info-card" id="hubCard">
+                    <h3 id="hubTitle">🟨 פוסט-איט (1968–1980) • ספנסר סילבר וארט פריי</h3>
+                    <p id="hubDesc">
+                        <strong>מה ניסה להמציא במקור?</strong> דבק סופר-חזק! במקום זה יצא לו דבק חלש שאפשר להסיר ולהדביק שוב ושוב בלי לקרוע את הדף.
+                    </p>
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="מעבדת המצאות אינטראקטיבית עם פתקית פוסט-איט, שוקולד מומס וצלחת פטרי">
+                    <rect width="460" height="280" fill="#fffbeb"/>
+                    <!-- שולחן מעבדה -->
+                    <rect x="18" y="210" width="424" height="24" rx="10" fill="#b45309"/>
+                    <rect x="44" y="234" width="18" height="36" fill="#78350f"/>
+                    <rect x="398" y="234" width="18" height="36" fill="#78350f"/>
+
+                    <!-- תחנה 1: פוסט-איט -->
+                    <g id="spot-postit" class="lab-spot selected" onclick="selectHub('postit')">
+                        <rect x="44" y="88" width="102" height="102" rx="10" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+                        <path d="M126,190 L146,170 L146,190 Z" fill="#ca8a04"/>
+                        <line x1="60" y1="118" x2="128" y2="118" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="60" y1="138" x2="116" y2="138" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
+                        <text x="95" y="170" text-anchor="middle" fill="#854d0e" font-size="14" font-weight="900">פוסט-איט</text>
+                        <text x="95" y="72" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">1968</text>
+                    </g>
+
+                    <!-- תחנה 2: מיקרוגל ושוקולד -->
+                    <g id="spot-micro" class="lab-spot" onclick="selectHub('micro')">
+                        <rect x="176" y="102" width="110" height="88" rx="12" fill="#f1f5f9" stroke="#e11d48" stroke-width="4"/>
+                        <rect x="188" y="114" width="66" height="62" rx="6" fill="#ffe4e6"/>
+                        <rect x="202" y="138" width="38" height="22" rx="4" fill="#78350f"/>
+                        <circle cx="269" cy="130" r="6" fill="#e11d48"/>
+                        <circle cx="269" cy="150" r="6" fill="#64748b"/>
+                        <text x="231" y="72" text-anchor="middle" fill="#9f1239" font-size="13" font-weight="900">1945</text>
+                        <text x="231" y="203" text-anchor="middle" fill="#9f1239" font-size="12" font-weight="900">מיקרוגל</text>
+                    </g>
+
+                    <!-- תחנה 3: צלחת פטרי (פניצילין) -->
+                    <g id="spot-pen" class="lab-spot" onclick="selectHub('pen')">
+                        <circle cx="364" cy="144" r="52" fill="#ecfdf5" stroke="#059669" stroke-width="5"/>
+                        <circle cx="364" cy="144" r="24" fill="#d1fae5" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+                        <circle cx="364" cy="144" r="10" fill="#047857"/>
+                        <circle cx="332" cy="124" r="5" fill="#f59e0b"/>
+                        <circle cx="394" cy="122" r="6" fill="#f59e0b"/>
+                        <circle cx="334" cy="168" r="5" fill="#f59e0b"/>
+                        <circle cx="396" cy="164" r="5" fill="#f59e0b"/>
+                        <text x="364" y="72" text-anchor="middle" fill="#065f46" font-size="13" font-weight="900">1928</text>
+                        <text x="364" y="203" text-anchor="middle" fill="#065f46" font-size="12" font-weight="900">פניצילין</text>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: פוסט-איט – הדבק שלא נדבק מספיק
+        ==================================== -->
+        <section class="slide slide-postit" data-title="פוסט-איט">
+            <div class="slide-content">
+                <div class="badge badge-amber">🟨 שקף 2 • מעבדת הדבק</div>
+                <h2>פוסט-איט: הדבק שלא נדבק מספיק</h2>
+                <p class="lead">
+                    ספנסר סילבר ניסה לייצר דבק סופר-חזק, אבל יצר בטעות דבק חלש. חברו <strong>ארט פריי</strong> רצה סימניות שלא ייפלו מספר השירים – וביחד הם המציאו את הפוסט-איט!
+                </p>
+
+                <div class="part-btns">
+                    <button type="button" class="part-btn active-amber" id="btnGlueWeak" onclick="setGlueType('weak')">🟨 דבק פוסט-איט (חלש)</button>
+                    <button type="button" class="part-btn" id="btnGlueStrong" onclick="setGlueType('strong')">🧲 דבק סופר-חזק</button>
+                </div>
+
+                <div>
+                    <button type="button" class="btn-primary" onclick="moveStickyNote()">✋ הזז את הפתקית בין הספר ללוח!</button>
+                </div>
+
+                <div class="hint-pill" id="postitHint" style="background:#b45309;">
+                    דבק פוסט-איט: לחצו על הכפתור או על הפתקית הצהובה כדי להדביק אותה מחדש בלי לקרוע את הדף!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="מעבדת בדיקה של דבק פוסט-איט לעומת דבק סופר-חזק">
+                    <rect width="460" height="280" fill="#fefce8"/>
+                    <!-- ספר פתוח (צד ימין) -->
+                    <rect x="248" y="64" width="184" height="168" rx="14" fill="#fff" stroke="#2563eb" stroke-width="4"/>
+                    <line x1="274" y1="100" x2="404" y2="100" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="274" y1="126" x2="394" y2="126" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="274" y1="152" x2="380" y2="152" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+                    <text x="340" y="254" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="900">📖 ספר שירים</text>
+
+                    <!-- לוח מודעות (צד שמאל) -->
+                    <rect x="28" y="64" width="184" height="168" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="4"/>
+                    <text x="120" y="254" text-anchor="middle" fill="#334155" font-size="14" font-weight="900">📋 לוח מודעות</text>
+
+                    <!-- סימן קריעה (מופיע רק בדבק סופר-חזק) -->
+                    <polygon id="ripMark" points="292,110 318,126 306,154 334,174 292,190" fill="#fecaca" stroke="#e11d48" stroke-width="3" opacity="0" style="transition: opacity 0.25s ease;"/>
+
+                    <!-- הפתקית הצהובה הניתנת להזזה -->
+                    <g id="stickyNoteG" style="cursor:pointer; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);" transform="translate(0, 0)" onclick="moveStickyNote()">
+                        <rect x="292" y="110" width="96" height="86" rx="8" fill="#fef08a" stroke="#eab308" stroke-width="4"/>
+                        <rect x="292" y="110" width="96" height="18" rx="4" fill="#facc15"/>
+                        <text x="340" y="160" text-anchor="middle" fill="#854d0e" font-size="15" font-weight="900">זכור!</text>
+                        <text x="340" y="180" text-anchor="middle" fill="#a16207" font-size="11" font-weight="800">לחץ להזזה</text>
+                    </g>
+
+                    <text id="postitStatus" x="230" y="38" text-anchor="middle" fill="#0f172a" font-size="15" font-weight="900">
+                        הפתקית דבוקה על ספר השירים
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: המיקרוגל – חטיף שוקולד שנמס בכיס
+        ==================================== -->
+        <section class="slide slide-micro" data-title="המיקרוגל">
+            <div class="slide-content">
+                <div class="badge badge-rose">🍫 שקף 3 • מעבדת הגלים</div>
+                <h2>המיקרוגל: חטיף שוקולד שנמס בכיס</h2>
+                <p class="lead">
+                    בשנת <strong>1945</strong> המהנדס <strong>פרסי ספנסר</strong> עמד ליד שפופרת מכ"ם ופתאום גילה שחטיף השוקולד בכיסו נמס! הגלים הבלתי נראים חיממו את האוכל מבפנים.
+                </p>
+
+                <div class="part-btns" id="microBtns">
+                    <button type="button" class="part-btn active-rose" onclick="runMicrowave('choco', this)">🍫 חטיף שוקולד</button>
+                    <button type="button" class="part-btn" onclick="runMicrowave('corn', this)">🍿 גרעיני תירס</button>
+                    <button type="button" class="part-btn" onclick="runMicrowave('egg', this)">🥚 ביצה (זהירות!)</button>
+                </div>
+
+                <div class="hint-pill" id="microHint" style="background:#9f1239;">
+                    לחצו על אחד המאכלים כדי לשלוח אליו גלי מיקרוגל בלתי נראים!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="סימולציית מיקרוגל עם גלים בלתי נראים">
+                    <rect width="460" height="280" fill="#fff1f2"/>
+                    <!-- גוף המיקרוגל -->
+                    <rect x="44" y="54" width="372" height="190" rx="20" fill="#f8fafc" stroke="#e11d48" stroke-width="5"/>
+                    <rect x="66" y="76" width="256" height="146" rx="12" fill="#ffe4e6" stroke="#fda4af" stroke-width="3"/>
+
+                    <!-- שפופרת מגנטרון בצד ימין -->
+                    <rect x="340" y="96" width="56" height="106" rx="12" fill="#334155"/>
+                    <circle cx="368" cy="126" r="10" fill="#f59e0b"/>
+                    <circle cx="368" cy="158" r="10" fill="#e11d48"/>
+                    <text x="368" y="190" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">מגנטרון</text>
+
+                    <!-- גלי מיקרוגל -->
+                    <g id="microWaves" stroke="#e11d48" stroke-width="4" fill="none" stroke-linecap="round">
+                        <path d="M326,118 Q314,108 302,118 T278,118" class="micro-wave"/>
+                        <path d="M326,148 Q314,138 302,148 T278,148" class="micro-wave2"/>
+                        <path d="M326,178 Q314,168 302,178 T278,178" class="micro-wave"/>
+                    </g>
+
+                    <!-- צלחת -->
+                    <ellipse cx="194" cy="196" rx="88" ry="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+
+                    <!-- אוכל 1: שוקולד -->
+                    <g id="foodChoco">
+                        <rect id="chocoBar" x="148" y="156" width="92" height="36" rx="8" fill="#78350f" stroke="#451a03" stroke-width="3" style="transition: all 0.6s ease;"/>
+                        <text x="194" y="180" text-anchor="middle" fill="#fef3c7" font-size="13" font-weight="900">שוקולד</text>
+                    </g>
+
+                    <!-- אוכל 2: פופקורן -->
+                    <g id="foodCorn" style="display:none;">
+                        <text x="170" y="176" font-size="36" class="pop-anim">🍿</text>
+                        <text x="206" y="160" font-size="32" class="pop-anim">🍿</text>
+                        <text x="190" y="188" font-size="28" class="pop-anim">🍿</text>
+                    </g>
+
+                    <!-- אוכל 3: ביצה -->
+                    <g id="foodEgg" style="display:none;">
+                        <g id="eggInner" class="egg-shake">
+                            <ellipse cx="194" cy="164" rx="26" ry="34" fill="#fef9c3" stroke="#ca8a04" stroke-width="3.5"/>
+                        </g>
+                        <text x="194" y="114" text-anchor="middle" fill="#be123c" font-size="15" font-weight="900">⚠️ לחץ אדים!</text>
+                    </g>
+
+                    <text id="microStatus" x="230" y="36" text-anchor="middle" fill="#9f1239" font-size="15" font-weight="900">
+                        הגלים מחממים את חטיף השוקולד!
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: פניצילין – הצלחת שהתעפשה בחופשה
+        ==================================== -->
+        <section class="slide slide-pen" data-title="פניצילין">
+            <div class="slide-content">
+                <div class="badge badge-emerald">🧫 שקף 4 • תגלית תחת המיקרוסקופ</div>
+                <h2>פניצילין: הצלחת שהתעפשה בחופשה</h2>
+                <p class="lead">
+                    בשנת <strong>1928</strong> חזר הרופא <strong>אלכסנדר פלמינג</strong> מחופשה וראה שעל צלחת חיידקים צמח <strong>עובש ירוק</strong> – אבל מסביב לעובש כל החיידקים נעלמו!
+                </p>
+
+                <div class="slider-box">
+                    <label for="penSlider" style="font-weight:900; color:#065f46;">הזיזו את ציר הזמן בצלחת הפטרי:</label>
+                    <input type="range" id="penSlider" min="0" max="2" step="1" value="0" oninput="updatePetri(this.value)">
+                    <div class="slider-labels">
+                        <span>1. לפני החופשה</span>
+                        <span>2. עובש נופל</span>
+                        <span>3. התגלית!</span>
+                    </div>
+                </div>
+
+                <div class="hint-pill" id="penHint" style="background:#065f46;">
+                    שלב 1: לפני החופשה – החיידקים הכתומים מתרבים בכל הצלחת!
+                </div>
+            </div>
+
+            <div class="slide-visual">
+                <svg viewBox="0 0 460 280" role="img" aria-label="צלחת פטרי אינטראקטיבית של גילוי הפניצילין">
+                    <rect width="460" height="280" fill="#ecfdf5"/>
+                    <!-- צלחת פטרי -->
+                    <circle cx="230" cy="144" r="108" fill="#ffffff" stroke="#059669" stroke-width="8"/>
+                    <circle cx="230" cy="144" r="98" fill="#f0fdf4"/>
+
+                    <!-- אזור נקי מחיידקים (מופיע בשלב 3) -->
+                    <circle id="cleanHalo" cx="230" cy="144" r="56" fill="#d1fae5" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4" opacity="0" style="transition: opacity 0.4s ease;"/>
+
+                    <!-- חיידקים קרובים (נעלמים בשלב 3) -->
+                    <g id="innerBacteria" fill="#f59e0b" style="transition: opacity 0.4s ease;">
+                        <circle cx="204" cy="120" r="8"/><circle cx="256" cy="124" r="9"/>
+                        <circle cx="208" cy="168" r="8"/><circle cx="254" cy="166" r="8"/>
+                        <circle cx="230" cy="108" r="7"/><circle cx="230" cy="182" r="7"/>
+                    </g>
+
+                    <!-- חיידקים רחוקים -->
+                    <g fill="#f59e0b">
+                        <circle cx="156" cy="118" r="8"/><circle cx="164" cy="174" r="9"/>
+                        <circle cx="302" cy="120" r="8"/><circle cx="298" cy="176" r="9"/>
+                        <circle cx="230" cy="70" r="8"/><circle cx="232" cy="218" r="8"/>
+                    </g>
+
+                    <!-- עובש פניציליום (מופיע משלב 2) -->
+                    <g id="moldPatch" opacity="0" style="cursor:pointer; transition: opacity 0.4s ease;" onclick="explainMold()">
+                        <circle cx="230" cy="144" r="24" fill="#047857" stroke="#064e3b" stroke-width="3"/>
+                        <text x="230" y="150" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">עובש</text>
+                    </g>
+
+                    <text id="petriLabel" x="230" y="270" text-anchor="middle" fill="#065f46" font-size="14" font-weight="900">
+                        החיידקים ממלאים את הצלחת
+                    </text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עוד המצאות שנולדו במקרה
+        ==================================== -->
+        <section class="slide slide-more column-layout" data-title="עוד המצאות במקרה">
+            <div style="text-align:center;">
+                <div class="badge badge-blue" style="margin:0 auto 8px;">🎉 שקף 5 • עוד סיפורים מדהימים</div>
+                <h2>עוד המצאות שנולדו במקרה</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לגלות את הטעות שהפכה ללהיט!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:3rem;">🥔</div>
+                    <h3>צ'יפס (תפוצ'יפס)</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        לקוח התלונן שהצ'יפס עבה מדי! הטבח התרגז, פרס את תפוחי האדמה <strong>דק כמו נייר</strong> וטיגן אותם – והלקוח עף על זה!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:3rem;">🍧</div>
+                    <h3>ארטיק קרח (פוסיקל)</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        ילד בן 11 בשם פרנק אפרסון שכח בחוץ כוס מיץ עם <strong>מקל ערבוב</strong> בלילה קפוא. בבוקר הוא גילה את הארטיק הראשון!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:3rem;">🐕</div>
+                    <h3>סקוטש (וולקרו)</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בטיול עם הכלב שלו, מהנדס שוויצרי ראה <strong>קוצים קטנים</strong> שנדבקו לפרווה עם ווים זעירים – וכך המציא את הסקוטש!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:3rem;">🌀</div>
+                    <h3>קפיץ צעצוע (סלינקי)</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        מהנדס ניסה לבנות קפיץ למכשירי ספינות. כשהקפיץ נפל מהמדף הוא התחיל <strong>"לרדת במדרגות"</strong> והפך לצעצוע אהוב!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-quiz column-layout" data-title="חידון סיכום">
+            <div style="text-align:center;">
+                <div class="badge badge-purple" style="margin:0 auto 8px;">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי ההמצאות המקריות!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#b45309;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.06);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.16, type = 'triangle', vol = 0.08) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.12);
+                setTimeout(() => playFreq(659.25, 0.12), 80);
+                setTimeout(() => playFreq(783.99, 0.22), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        // --- שקף 1: תחנות מעבדת ההמצאות ---
+        const hubData = {
+            postit: {
+                title: '🟨 פוסט-איט (1968–1980) • ספנסר סילבר וארט פריי',
+                desc: '<strong>מה ניסה להמציא במקור?</strong> דבק סופר-חזק! במקום זה יצא לו דבק חלש שאפשר להסיר ולהדביק שוב ושוב בלי לקרוע את הדף.',
+                color: '#eab308', btnCls: 'active-amber'
+            },
+            micro: {
+                title: '🍫 המיקרוגל (1945) • פרסי ספנסר',
+                desc: '<strong>מה ניסה לבנות במקור?</strong> מכשיר מכ"ם (רדאר) לזיהוי מטוסים! השוקולד בכיסו נמס מהגלים והוליד את המיקרוגל.',
+                color: '#e11d48', btnCls: 'active-rose'
+            },
+            pen: {
+                title: '🧫 פניצילין (1928) • אלכסנדר פלמינג',
+                desc: '<strong>מה חקר במקור?</strong> חיידקים! עובש ירוק שנפל בטעות לצלחת השמיד את החיידקים סביבו והציל מיליוני אנשים.',
+                color: '#059669', btnCls: 'active-emerald'
+            }
+        };
+
+        function selectHub(key, btnEl) {
+            const d = hubData[key];
+            document.getElementById('hubCard').style.borderColor = d.color;
+            document.getElementById('hubTitle').textContent = d.title;
+            document.getElementById('hubTitle').style.color = d.color;
+            document.getElementById('hubDesc').innerHTML = d.desc;
+            document.querySelectorAll('.lab-spot').forEach(el => el.classList.remove('selected'));
+            document.getElementById('spot-' + key).classList.add('selected');
+            document.querySelectorAll('#hubBtns .part-btn').forEach(b => b.className = 'part-btn');
+            if (btnEl) btnEl.classList.add(d.btnCls);
+            playFreq(600, 0.11);
+        }
+
+        // --- שקף 2: פוסט-איט ---
+        let glueType = 'weak';
+        let noteOnBoard = false;
+
+        function setGlueType(type) {
+            glueType = type;
+            document.getElementById('btnGlueWeak').className = 'part-btn' + (type === 'weak' ? ' active-amber' : '');
+            document.getElementById('btnGlueStrong').className = 'part-btn' + (type === 'strong' ? ' active-rose' : '');
+            document.getElementById('ripMark').setAttribute('opacity', '0');
+            noteOnBoard = false;
+            document.getElementById('stickyNoteG').setAttribute('transform', 'translate(0, 0)');
+            document.getElementById('postitStatus').textContent = 'הפתקית דבוקה על ספר השירים';
+            document.getElementById('postitHint').style.background = type === 'weak' ? '#b45309' : '#9f1239';
+            document.getElementById('postitHint').textContent = type === 'weak'
+                ? 'דבק פוסט-איט: לחצו כדי להזיז את הפתקית בלי לקרוע את הדף!'
+                : 'דבק סופר-חזק: נסו להזיז את הפתקית וראו מה קורה לדף...';
+            playFreq(520, 0.1);
+        }
+
+        function moveStickyNote() {
+            const note = document.getElementById('stickyNoteG');
+            const rip = document.getElementById('ripMark');
+            const status = document.getElementById('postitStatus');
+            const hint = document.getElementById('postitHint');
+
+            if (glueType === 'strong') {
+                rip.setAttribute('opacity', '1');
+                note.setAttribute('transform', 'translate(-220, 0)');
+                status.textContent = '💥 אוי! הדבק החזק קרע את דף הספר!';
+                hint.textContent = 'זו הסיבה שדבק סופר-חזק לא מתאים לסימניות ולפתקיות!';
+                playTone(false);
+            } else {
+                rip.setAttribute('opacity', '0');
+                noteOnBoard = !noteOnBoard;
+                note.setAttribute('transform', noteOnBoard ? 'translate(-220, 0)' : 'translate(0, 0)');
+                status.textContent = noteOnBoard
+                    ? '✅ הפתקית עברה ללוח המודעות בצורה נקייה!'
+                    : '✅ הפתקית חזרה לספר השירים בלי לקרוע כלום!';
+                hint.textContent = '✨ איזה קסם! אפשר להדביק ולהסיר שוב ושוב!';
+                playFreq(noteOnBoard ? 680 : 540, 0.12, 'sine');
+            }
+        }
+
+        // --- שקף 3: מיקרוגל ---
+        function runMicrowave(food, btnEl) {
+            document.querySelectorAll('#microBtns .part-btn').forEach(b => b.className = 'part-btn');
+            if (btnEl) btnEl.classList.add('active-rose');
+            document.getElementById('foodChoco').style.display = food === 'choco' ? 'block' : 'none';
+            document.getElementById('foodCorn').style.display = food === 'corn' ? 'block' : 'none';
+            document.getElementById('foodEgg').style.display = food === 'egg' ? 'block' : 'none';
+
+            const status = document.getElementById('microStatus');
+            const hint = document.getElementById('microHint');
+
+            if (food === 'choco') {
+                const bar = document.getElementById('chocoBar');
+                bar.setAttribute('height', '36');
+                bar.setAttribute('y', '156');
+                setTimeout(() => {
+                    bar.setAttribute('height', '18');
+                    bar.setAttribute('y', '174');
+                }, 120);
+                status.textContent = '🍫 חטיף השוקולד נמס מהגלים!';
+                hint.style.background = '#9f1239';
+                hint.textContent = 'בדיוק ככה פרסי ספנסר גילה ב-1945 שגלי המכ"ם מחממים אוכל!';
+                playFreq(420, 0.2, 'triangle');
+            } else if (food === 'corn') {
+                status.textContent = '🍿 פופ! גרעיני התירס הפכו לפופקורן!';
+                hint.style.background = '#b45309';
+                hint.textContent = 'אחרי השוקולד, הניסוי השני של ספנסר היה פופקורן – והוא הצליח מיד!';
+                playTone(true);
+            } else {
+                status.textContent = '⚠️ זהירות! לא מחממים ביצה שלמה במיקרוגל!';
+                hint.style.background = '#be123c';
+                hint.textContent = 'האדים בפנים לוחצים על הקליפה עד שהיא מתפוצצת (אל תנסו בבית!).';
+                playTone(false);
+            }
+        }
+
+        // --- שקף 4: פניצילין ---
+        function updatePetri(val) {
+            const v = Number(val);
+            const mold = document.getElementById('moldPatch');
+            const halo = document.getElementById('cleanHalo');
+            const inner = document.getElementById('innerBacteria');
+            const label = document.getElementById('petriLabel');
+            const hint = document.getElementById('penHint');
+
+            if (v === 0) {
+                mold.setAttribute('opacity', '0');
+                halo.setAttribute('opacity', '0');
+                inner.setAttribute('opacity', '1');
+                label.textContent = 'החיידקים ממלאים את הצלחת';
+                hint.textContent = 'שלב 1: לפני החופשה – החיידקים הכתומים מתרבים בכל הצלחת!';
+            } else if (v === 1) {
+                mold.setAttribute('opacity', '1');
+                halo.setAttribute('opacity', '0');
+                inner.setAttribute('opacity', '1');
+                label.textContent = 'עובש ירוק נפל בטעות לצלחת!';
+                hint.textContent = 'שלב 2: במהלך החופשה צמח כתם עובש (פניציליום) במרכז הצלחת.';
+            } else {
+                mold.setAttribute('opacity', '1');
+                halo.setAttribute('opacity', '1');
+                inner.setAttribute('opacity', '0');
+                label.textContent = '✨ מעגל נקי מחיידקים סביב העובש!';
+                hint.textContent = 'שלב 3: התגלית! העובש הפריש חומר שחיסל את החיידקים – כך נולדה האנטיביוטיקה!';
+                playTone(true);
+            }
+        }
+
+        function explainMold() {
+            document.getElementById('penHint').textContent = '🔍 זהו עובש הפניציליום: הוא מייצר חומר שמגן עליו והורג חיידקים מזיקים!';
+            playFreq(620, 0.11);
+        }
+
+        // --- שקף 5: כרטיסיות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(540, 0.11);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'מה ניסה ספנסר סילבר להמציא במקור לפני שהמציא את דבק הפוסט-איט?',
+                options: ['דבק סופר-חזק', 'משחת שיניים', 'צבע לקירות', 'מספריים'],
+                correct: 0,
+                exp: 'מצוין! הוא ניסה להכין דבק חזק במיוחד וקיבל דבק חלש ומבריק!'
+            },
+            {
+                q: 'איזה מאכל נמס בכיס של פרסי ספנסר והוביל להמצאת המיקרוגל?',
+                options: ['חטיף שוקולד', 'ארטיק קרח', 'צ׳יפס', 'תפוח עץ'],
+                correct: 0,
+                exp: 'כל הכבוד! חטיף השוקולד שנמס ליד שפופרת המכ"ם גילה לו את הכוח של הגלים.'
+            },
+            {
+                q: 'מה גילה אלכסנדר פלמינג מסביב לעובש הירוק בצלחת הפטרי?',
+                options: ['מעגל נקי מחיידקים', 'עוד חיידקים גדולים', 'שלג לבן', 'פתקית צהובה'],
+                correct: 0,
+                exp: 'נכון מאוד! העובש (פניצילין) השמיד את החיידקים סביבו והפך לתרופה מצילת חיים.'
+            },
+            {
+                q: 'ממה הגיע הרעיון להמצאת הסקוטש (וולקרו)?',
+                options: ['מקוצים קטנים שנדבקו לפרוות כלב', 'מצלחת פטרי', 'מנורת ניאון', 'מקפיץ של ספינה'],
+                correct: 0,
+                exp: 'אלופים! הטבע נתן השראה להמצאת הסקוטש.'
+            },
+            {
+                q: 'מה המשותף לכל הממציאים שפגשנו היום?',
+                options: ['הם היו סקרנים ושמו לב לטעויות מפתיעות', 'הם אף פעם לא עשו טעויות', 'הם עבדו רק בחושך', 'הם לא השתמשו בדמיון'],
+                correct: 0,
+                exp: 'בול! סקרנות ותשומת לב הופכות טעות קטנה לתגלית ענקית!'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏💡' : '💪🔬');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי ההמצאות המקריות!' :
+                    (score >= 3 ? 'עבודה נהדרת! גיליתם איך טעויות קטנות הופכות לרעיונות ענקיים.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>
