@@ -28,6 +28,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
     header {
       background: rgba(11, 16, 33, 0.92);
@@ -38,29 +39,22 @@
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      color: #fff;
-    }
-    .brand span {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand h1 { margin: 0; font-size: 1.2rem; color: #fff; }
+    .brand span { font-size: 0.85rem; color: var(--muted); }
     .progress-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
       font-size: 0.9rem;
+      flex-wrap: wrap;
     }
     .progress-bar {
-      width: 160px;
+      width: 150px;
       height: 10px;
       background: #0f172a;
       border: 1px solid var(--border);
@@ -101,6 +95,13 @@
       border-color: var(--warn);
       color: var(--warn);
     }
+    .btn-danger {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: var(--err);
+      color: #fda4af;
+      font-weight: 600;
+    }
+    .btn-danger:hover { background: rgba(251, 113, 133, 0.26); color: #fff; }
     .layout {
       display: grid;
       grid-template-columns: 240px 1fr 370px;
@@ -151,10 +152,7 @@
       color: #fff;
       font-weight: 600;
     }
-    .lesson-item.done .badge {
-      background: var(--ok);
-      color: #052e16;
-    }
+    .lesson-item.done .badge { background: var(--ok); color: #052e16; }
     .badge {
       min-width: 22px;
       height: 22px;
@@ -172,16 +170,8 @@
       border-radius: 10px;
       padding: 12px;
     }
-    .section-box h3 {
-      margin: 0 0 8px 0;
-      font-size: 0.98rem;
-      color: var(--accent);
-    }
-    .section-box p, .section-box li {
-      margin: 4px 0;
-      line-height: 1.55;
-      font-size: 0.92rem;
-    }
+    .section-box h3 { margin: 0 0 8px 0; font-size: 0.98rem; color: var(--accent); }
+    .section-box p, .section-box li { margin: 4px 0; line-height: 1.55; font-size: 0.92rem; }
     .section-box ul { margin: 6px 0 0; padding-right: 18px; }
     code.inline {
       font-family: var(--mono);
@@ -282,7 +272,6 @@
       border: 1px solid var(--err);
       color: #fda4af;
     }
-    /* Amit & Small Screen */
     .amit-stage {
       background: radial-gradient(circle at 50% 25%, #203165, #0a1024 75%);
       border: 1px solid var(--border);
@@ -292,6 +281,15 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      position: relative;
+    }
+    .amit-mood-badge {
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
     }
     .amit-screen {
       width: 100%;
@@ -357,15 +355,88 @@
     .var-chip .vname { color: #c4b5fd; font-weight: 700; }
     .var-chip .vtype { color: #64748b; font-size: 0.72rem; float: right; }
     .var-chip .vval { color: #34d399; word-break: break-word; margin-top: 3px; }
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: auto;
+    .nav-footer { display: flex; justify-content: space-between; gap: 8px; margin-top: auto; }
+
+    /* Amit Mood Animations */
+    @keyframes blinkFast {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.15; }
     }
+    @keyframes sparklePop {
+      0% { transform: scale(0.5); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.9; }
+    }
+    #amitSvg #amitAlertLight,
+    #amitSvg #amitInputLight,
+    #amitSvg #amitSmile,
+    #amitSvg #amitSparkle { opacity: 0; transition: opacity 0.25s ease; }
+    #amitSvg.mood-ok #amitVisor { fill: #10b981; }
+    #amitSvg.mood-ok #amitSmile { opacity: 1; }
+    #amitSvg.mood-ok #amitSparkle { opacity: 1; animation: sparklePop 0.6s ease; transform-origin: 96px 52px; }
+    #amitSvg.mood-err #amitAlertLight { opacity: 1; animation: blinkFast 0.45s ease-in-out 5; }
+    #amitSvg.mood-wait #amitInputLight { opacity: 1; animation: blinkFast 0.6s ease-in-out infinite; }
+    #amitSvg.mood-wait #amitScreenGlow { stroke: #38bdf8; stroke-width: 2.5; }
+
+    /* Floating Celebration Stars */
+    .star-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .float-star {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: starRise 1.6s ease-out forwards;
+      user-select: none;
+    }
+    @keyframes starRise {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-180px) scale(1.3) rotate(160deg); opacity: 0; }
+    }
+
+    /* Astronaut Certificate Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .cert-card {
+      background: linear-gradient(145deg, #16224a, #0b1124);
+      border: 3px solid #fbbf24;
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.25);
+      border-radius: 18px;
+      padding: 28px 24px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      color: #f8fafc;
+    }
+    .cert-card h2 { color: #fbbf24; margin: 0 0 8px; font-size: 1.6rem; }
+    .cert-name {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 6px 20px;
+      border-bottom: 2px dashed #38bdf8;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+    .cert-actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
   </style>
 </head>
 <body>
+  <div class="star-layer" id="starLayer"></div>
+
   <header>
     <div class="brand">
       <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
@@ -383,18 +454,18 @@
     <div class="progress-wrap">
       <span id="progressText">0 / 11 שלבים</span>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <button class="btn btn-ok" id="certBtn" style="display:none;">🏅 צפה בתעודה</button>
       <button class="btn" id="soundToggle" title="השתקה/צלילים">🔊 צלילים: פעיל</button>
+      <button class="btn btn-danger" id="restartJourneyBtn" title="איפוס מלא של כל השלבים, הטיוטות וההתקדמות">התחל מסע מהתחלה</button>
     </div>
   </header>
 
   <main class="layout">
-    <!-- Sidebar -->
     <aside class="card">
       <h3 style="margin:0;font-size:1rem;color:#fff;">מפת המסע (11 שלבים)</h3>
       <div class="lesson-list" id="lessonList"></div>
     </aside>
 
-    <!-- Main Lesson + Code Editor -->
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <h2 id="lessonTitle" style="margin:0;font-size:1.25rem;color:#fff;"></h2>
@@ -446,20 +517,34 @@
       </div>
     </section>
 
-    <!-- Amit's Screen & Live Variables -->
     <aside class="card">
       <div class="amit-stage">
-        <svg width="110" height="95" viewBox="0 0 120 105" aria-label="עמית האסטרונאוט">
-          <ellipse cx="60" cy="96" rx="34" ry="6" fill="rgba(0,0,0,0.45)"/>
-          <circle cx="60" cy="34" r="24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-          <rect x="43" y="23" width="34" height="19" rx="9" fill="#0ea5e9"/>
-          <rect x="48" y="27" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.5)"/>
-          <rect x="36" y="58" width="48" height="33" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
-          <rect x="46" y="66" width="28" height="14" rx="3" fill="#03121a" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="50" y1="73" x2="70" y2="73" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="30" cy="69" r="7" fill="#e2e8f0"/>
-          <circle cx="90" cy="69" r="7" fill="#e2e8f0"/>
+        <svg id="amitSvg" width="128" height="106" viewBox="0 0 128 106" aria-label="עמית האסטרונאוט">
+          <ellipse cx="64" cy="97" rx="34" ry="6" fill="rgba(0,0,0,0.45)"/>
+          <!-- Helmet antenna + orange alert light -->
+          <line x1="64" y1="10" x2="64" y2="3" stroke="#94a3b8" stroke-width="2"/>
+          <circle id="amitAlertLight" cx="64" cy="4" r="5" fill="#fb923c"/>
+          <!-- Head / Helmet -->
+          <circle cx="64" cy="34" r="24" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect id="amitVisor" x="47" y="23" width="34" height="19" rx="9" fill="#0ea5e9"/>
+          <rect x="52" y="27" width="12" height="5" rx="2.5" fill="rgba(255,255,255,0.45)"/>
+          <path id="amitSmile" d="M56 35 Q64 41 72 35" stroke="#ecfdf5" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <!-- Body -->
+          <rect x="40" y="58" width="48" height="33" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <!-- Small screen on suit + blue input waiting light -->
+          <rect id="amitScreenGlow" x="50" y="66" width="28" height="14" rx="3" fill="#03121a" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="54" y1="73" x2="70" y2="73" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <circle id="amitInputLight" cx="73" cy="70" r="2.8" fill="#38bdf8"/>
+          <!-- Arms -->
+          <circle cx="34" cy="69" r="7" fill="#e2e8f0"/>
+          <circle cx="94" cy="69" r="7" fill="#e2e8f0"/>
+          <!-- Success sparkle next to suit -->
+          <g id="amitSparkle">
+            <path d="M98 44 L100 50 L106 52 L100 54 L98 60 L96 54 L90 52 L96 50 Z" fill="#fbbf24"/>
+          </g>
         </svg>
+        <div class="amit-mood-badge" id="amitMoodBadge">עמית מוכן למשימה</div>
+
         <div class="screen-label">
           <span>המסך הקטן של עמית (<code class="inline">print</code>)</span>
           <button class="btn" id="clearScreenBtn" style="padding:2px 8px;font-size:0.74rem;">נקה</button>
@@ -484,14 +569,29 @@
     </aside>
   </main>
 
+  <!-- Astronaut Certificate Modal -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="cert-card">
+      <div style="font-size:2.4rem;">🚀🏅🌟</div>
+      <h2>תעודת אסטרונאוט-פייתון</h2>
+      <p style="margin:6px 0;color:#cbd5e1;">מוענקת בגאווה ל-</p>
+      <div class="cert-name" id="certStudentName">עמית האסטרונאוט</div>
+      <p style="margin:10px 0;line-height:1.6;color:#e2e8f0;">
+        על השלמת כל <strong>11 השלבים</strong> באקדמיית הפייתון של עמית האסטרונאוט:<br/>
+        הדפסה, הערות והזחה, משתנים, סוגי נתונים, אופרטורים, קלט, תנאים, לולאות ופונקציות!
+      </p>
+      <div class="cert-actions">
+        <button class="btn btn-primary" onclick="window.print()">🖨 הדפס תעודה</button>
+        <button class="btn" id="closeCertBtn">סגור</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const LESSONS = [
       {
-        id: 1,
-        tag: "print()",
-        title: "שלב 1: פקודת ההדפסה print",
-        explain: `<p>בפייתון, הפקודה <code class="inline">print()</code> אומרת <strong>הדפסה</strong> — היא מציגה הודעה על <strong>המסך הקטן של עמית</strong>.</p>
-                  <p>טקסט רגיל חייב להיות בתוך <strong>גרשיים</strong> (<code class="inline">"</code> או <code class="inline">'</code>). מספרים לא חייבים גרשיים.</p>`,
+        id: 1, tag: "print()", title: "שלב 1: פקודת ההדפסה print",
+        explain: `<p>בפייתון, הפקודה <code class="inline">print()</code> אומרת <strong>הדפסה</strong> — היא מציגה הודעה על <strong>המסך הקטן של עמית</strong>.</p><p>טקסט רגיל חייב להיות בתוך <strong>גרשיים</strong> (<code class="inline">"</code> או <code class="inline">'</code>). מספרים לא חייבים גרשיים.</p>`,
         example: `print("Hello Amit")\nprint('Space mission started!')\nprint(42)`,
         exampleNote: "שתי השורות הראשונות מדפיסות טקסט (עם גרשיים כפולים או בודדים), והשלישית מדפיסה מספר.",
         task: `<ul><li>הדפס ברכת שלום באנגלית למסך הקטן של עמית.</li><li>הדפס מספר משימה (למשל <code class="inline">1</code>).</li></ul>`,
@@ -501,11 +601,8 @@
         check: (ctx) => ctx.outputs.length >= 2
       },
       {
-        id: 2,
-        tag: "Syntax & #",
-        title: "שלב 2: תחביר, הערות והזחה",
-        explain: `<p><strong>הערה (<code class="inline">#</code>):</strong> שורה שמתחילה ב-<code class="inline">#</code> היא פתק לעצמך — פייתון מתעלם ממנה.</p>
-                  <p><strong>הזחה (Indentation):</strong> בפייתון רווחים בתחילת שורה הם חלק מהקוד! בפקודות רגילות לא שמים רווחים מיותרים בהתחלה.</p>`,
+        id: 2, tag: "Syntax & #", title: "שלב 2: תחביר, הערות והזחה",
+        explain: `<p><strong>הערה (<code class="inline">#</code>):</strong> שורה שמתחילה ב-<code class="inline">#</code> היא פתק לעצמך — פייתון מתעלם ממנה.</p><p><strong>הזחה (Indentation):</strong> בפייתון רווחים בתחילת שורה הם חלק מהקוד! בפקודות רגילות לא שמים רווחים מיותרים בהתחלה.</p>`,
         example: `# Orbit check before opening the hatch\nprint("Systems ready")\nprint("Oxygen nominal")`,
         exampleNote: "השורה הראשונה היא הערה ולא תופיע על המסך הקטן של עמית.",
         task: `<ul><li>כתוב הערה בתחילת הקוד עם <code class="inline">#</code>.</li><li>הדפס שתי שורות למסך של עמית בלי רווחים מיותרים בהתחלה.</li></ul>`,
@@ -515,11 +612,8 @@
         check: (ctx, code) => /^\s*#/m.test(code) && ctx.outputs.length >= 2
       },
       {
-        id: 3,
-        tag: "Variables",
-        title: "שלב 3: משתנים (Variables)",
-        explain: `<p>משתנה הוא כמו <strong>קופסה עם תווית</strong> בחללית של עמית. יוצרים אותו עם סימן <code class="inline">=</code>.</p>
-                  <p>שימו לב: שם המשתנה רגיש לאותיות גדולות וקטנות (<code class="inline">planet</code> שונה מ-<code class="inline">Planet</code>).</p>`,
+        id: 3, tag: "Variables", title: "שלב 3: משתנים (Variables)",
+        explain: `<p>משתנה הוא כמו <strong>קופסה עם תווית</strong> בחללית של עמית. יוצרים אותו עם סימן <code class="inline">=</code>.</p><p>שימו לב: שם המשתנה רגיש לאותיות גדולות וקטנות (<code class="inline">planet</code> שונה מ-<code class="inline">Planet</code>).</p>`,
         example: `astronaut = "Amit"\nfuel = 85\nplanet = "Mars"\n\nprint(astronaut)\nprint(fuel)\nprint("Next stop:", planet)`,
         exampleNote: "בלי גרשיים ב-print(astronaut), פייתון מדפיס את מה שבתוך הקופסה.",
         task: `<ul><li>צור משתנה <code class="inline">ship_name</code> (טקסט) ומשתנה <code class="inline">oxygen</code> (מספר).</li><li>הדפס את שניהם למסך הקטן של עמית.</li></ul>`,
@@ -529,9 +623,7 @@
         check: (ctx) => "ship_name" in ctx.vars && "oxygen" in ctx.vars && ctx.outputs.length >= 2
       },
       {
-        id: 4,
-        tag: "Data Types",
-        title: "שלב 4: סוגי נתונים בסיסיים",
+        id: 4, tag: "Data Types", title: "שלב 4: סוגי נתונים בסיסיים",
         explain: `<p>נתמקד ב-5 הסוגים הבסיסיים: <code class="inline">str</code> (טקסט), <code class="inline">int</code> (מספר שלם), <code class="inline">list</code> (רשימה), <code class="inline">bool</code> (<code class="inline">True</code>/<code class="inline">False</code>), ו-<code class="inline">dict</code> (מילון מפתח:ערך).</p>`,
         example: `planet = "Mars"\nfuel = 85\ntools = ["helmet", "laser"]\nshield_on = True\nship = {"name": "Orion", "crew": 1}\n\nprint(tools[0])\nprint(ship["name"])`,
         exampleNote: "הספירה ברשימה (list) מתחילה מאפס, לכן tools[0] הוא הפריט הראשון.",
@@ -542,11 +634,8 @@
         check: (ctx) => Array.isArray(ctx.vars.samples) && typeof ctx.vars.oxygen_ok === "boolean" && ctx.vars.probe && typeof ctx.vars.probe === "object" && ctx.outputs.length >= 1
       },
       {
-        id: 5,
-        tag: "Operators",
-        title: "שלב 5: אופרטורים בסיסיים",
-        explain: `<p><strong>חשבון:</strong> <code class="inline">+</code> חיבור, <code class="inline">-</code> חיסור, <code class="inline">*</code> כפל, <code class="inline">/</code> חילוק, <code class="inline">%</code> מודולו (שארית).</p>
-                  <p><strong>השמה (<code class="inline">=</code>)</strong> שומרת ערך במשתנה. <strong>השוואה</strong> (<code class="inline">==</code>, <code class="inline">!=</code>, <code class="inline">&gt;</code>, <code class="inline">&lt;</code>) מחזירה <code class="inline">True</code> או <code class="inline">False</code>.</p>`,
+        id: 5, tag: "Operators", title: "שלב 5: אופרטורים בסיסיים",
+        explain: `<p><strong>חשבון:</strong> <code class="inline">+</code> חיבור, <code class="inline">-</code> חיסור, <code class="inline">*</code> כפל, <code class="inline">/</code> חילוק, <code class="inline">%</code> מודולו (שארית).</p><p><strong>השמה (<code class="inline">=</code>)</strong> שומרת ערך במשתנה. <strong>השוואה</strong> (<code class="inline">==</code>, <code class="inline">!=</code>, <code class="inline">&gt;</code>, <code class="inline">&lt;</code>) מחזירה <code class="inline">True</code> או <code class="inline">False</code>.</p>`,
         example: `x = 3\ny = 2\nz = x + y\nprint(z)\nprint(10 % 3)\nprint(x > y)`,
         exampleNote: "x = 3 שם את המספר 3 בתוך x. x == 3 שואל האם x שווה ל-3.",
         task: `<ul><li>הגדר <code class="inline">x = 3</code>, <code class="inline">y = 2</code>, ו-<code class="inline">z = x + y</code> והדפס את <code class="inline">z</code>.</li><li>הדפס השוואה (למשל <code class="inline">x &gt; y</code>) ואת השארית <code class="inline">7 % 3</code>.</li></ul>`,
@@ -556,13 +645,10 @@
         check: (ctx) => ctx.vars.z === 5 && ctx.outputs.length >= 2
       },
       {
-        id: 6,
-        tag: "input()",
-        title: "שלב 6: קלט מהמשתמש input",
-        explain: `<p>הפקודה <code class="inline">input("...")</code> עוצרת את התוכנית ומחכה שהמשתמש יקליד תשובה.</p>
-                  <p><strong>חשוב:</strong> <code class="inline">input()</code> תמיד מחזיר טקסט (<code class="inline">str</code>). כדי לעשות חשבון עם מספר, עוטפים ב-<code class="inline">int(input("..."))</code>.</p>`,
+        id: 6, tag: "input()", title: "שלב 6: קלט מהמשתמש input",
+        explain: `<p>הפקודה <code class="inline">input("...")</code> עוצרת את התוכנית ומחכה שהמשתמש יקליד תשובה.</p><p><strong>חשוב:</strong> <code class="inline">input()</code> תמיד מחזיר טקסט (<code class="inline">str</code>). כדי לעשות חשבון עם מספר, עוטפים ב-<code class="inline">int(input("..."))</code>.</p>`,
         example: `planet = input("Which planet? ")\nprint("Course set to:", planet)\n\nextra = int(input("Fuel to add: "))\nprint("Total:", 50 + extra)`,
-        exampleNote: "כשתריץ, תופיע תיבת הקלדה מתחת למסך של עמית.",
+        exampleNote: "כשתריץ, תופיע תיבת הקלדה מתחת למסך של עמית והנורה הכחולה תהבהב.",
         task: `<ul><li>קלוט שם עם <code class="inline">input()</code> למשתנה <code class="inline">name</code>.</li><li>הדפס ברכת שלום עם <code class="inline">name</code>.</li></ul>`,
         starter: `name = input("What is your name? ")\n`,
         hint1: `הוסף שורת print("Hello", name) מתחת לשורת הקלט.`,
@@ -570,11 +656,8 @@
         check: (ctx) => "name" in ctx.vars && ctx.outputs.length >= 1
       },
       {
-        id: 7,
-        tag: "if / elif / else",
-        title: "שלב 7: תנאים if, elif, else",
-        explain: `<p>תנאים מאפשרים לחללית לבחור <strong>נתיב אחד</strong> לפי מצב הדלק או החמצן.</p>
-                  <p>שני כללי זהב: <strong>נקודתיים (<code class="inline">:</code>)</strong> בסוף שורת התנאי, ו<strong>הזחה פנימה</strong> (4 רווחים / Tab) מתחתיה.</p>`,
+        id: 7, tag: "if / elif / else", title: "שלב 7: תנאים if, elif, else",
+        explain: `<p>תנאים מאפשרים לחללית לבחור <strong>נתיב אחד</strong> לפי מצב הדלק או החמצן.</p><p>שני כללי זהב: <strong>נקודתיים (<code class="inline">:</code>)</strong> בסוף שורת התנאי, ו<strong>הזחה פנימה</strong> (4 רווחים / Tab) מתחתיה.</p>`,
         example: `fuel = 40\n\nif fuel >= 70:\n    print("Ready for takeoff!")\nelif fuel >= 30:\n    print("Low fuel, careful!")\nelse:\n    print("Danger! Refuel now!")`,
         exampleNote: "פייתון בודק מלמעלה למטה ונכנס רק לנתיב הראשון שמתקיים.",
         task: `<ul><li>שנה או הוסף בדיקת <code class="inline">if / elif / else</code> על משתנה <code class="inline">fuel</code> והדפס הודעה למסך.</li></ul>`,
@@ -584,13 +667,8 @@
         check: (ctx, code) => /if\s+.+:/.test(code) && /else\s*:/.test(code) && ctx.outputs.length >= 1
       },
       {
-        id: 8,
-        tag: "and / or / not",
-        title: "שלב 8: אופרטורים לוגיים",
-        explain: `<p>מחברים כמה תנאים יחד:</p>
-                  <ul><li><code class="inline">and</code> — נכון רק אם <strong>שני</strong> התנאים נכונים.</li>
-                  <li><code class="inline">or</code> — נכון אם <strong>לפחות אחד</strong> מהתנאים נכון.</li>
-                  <li><code class="inline">not</code> — הופך <code class="inline">True</code> ל-<code class="inline">False</code> ולהפך.</li></ul>`,
+        id: 8, tag: "and / or / not", title: "שלב 8: אופרטורים לוגיים",
+        explain: `<p>מחברים כמה תנאים יחד:</p><ul><li><code class="inline">and</code> — נכון רק אם <strong>שני</strong> התנאים נכונים.</li><li><code class="inline">or</code> — נכון אם <strong>לפחות אחד</strong> מהתנאים נכון.</li><li><code class="inline">not</code> — הופך <code class="inline">True</code> ל-<code class="inline">False</code> ולהפך.</li></ul>`,
         example: `oxygen_ok = True\nfuel = 80\n\nif oxygen_ok and fuel >= 50:\n    print("Safe to launch!")`,
         exampleNote: "אפשר להשתמש ב-and/or/not בתוך כל שורת if.",
         task: `<ul><li>בדוק עם <code class="inline">and</code> האם גם <code class="inline">helmet_on</code> וגם <code class="inline">oxygen &gt;= 80</code> מתקיימים, והדפס הודעה מתאימה.</li></ul>`,
@@ -600,9 +678,7 @@
         check: (ctx, code) => /\b(and|or|not)\b/.test(code) && ctx.outputs.length >= 1
       },
       {
-        id: 9,
-        tag: "for Loop",
-        title: "שלב 9: מה זו לולאה ולולאת for",
+        id: 9, tag: "for Loop", title: "שלב 9: מה זו לולאה ולולאת for",
         explain: `<p>לולאה חוזרת על אותם צעדים שוב ושוב בלי להעתיק קוד. בלולאת <code class="inline">for</code> יודעים מראש <strong>על מה</strong> או <strong>כמה פעמים</strong> לעבור.</p>`,
         example: `planets = ["Mars", "Jupiter", "Saturn"]\nfor planet in planets:\n    print("Scanning:", planet)\n\nfor count in range(3, 0, -1):\n    print("Countdown:", count)`,
         exampleNote: "range(3, 0, -1) סופרת לאחור: 3, 2, 1.",
@@ -613,11 +689,8 @@
         check: (ctx, code) => /for\s+\w+\s+in\s+/.test(code) && ctx.outputs.length >= 3
       },
       {
-        id: 10,
-        tag: "def Function",
-        title: "שלב 10: פונקציות בסיסיות (def)",
-        explain: `<p>פונקציה היא "מתכון שמור" של קוד תחת שם אחד. מגדירים עם <code class="inline">def name():</code> ומפעילים (קוראים) לה בעזרת <code class="inline">name()</code>.</p>
-                  <p>הגדרה לבד לא מריצה את הקוד — חייבים לקרוא לפונקציה!</p>`,
+        id: 10, tag: "def Function", title: "שלב 10: פונקציות בסיסיות (def)",
+        explain: `<p>פונקציה היא "מתכון שמור" של קוד תחת שם אחד. מגדירים עם <code class="inline">def name():</code> ומפעילים (קוראים) לה בעזרת <code class="inline">name()</code>.</p><p>הגדרה לבד לא מריצה את הקוד — חייבים לקרוא לפונקציה!</p>`,
         example: `def greet_amit():\n    print("Hello Amit!")\n    print("Sensors online")\n\ngreet_amit()\ngreet_amit()`,
         exampleNote: "הקוד שבתוך greet_amit רץ פעמיים כי קראנו לה פעמיים.",
         task: `<ul><li>הגדר פונקציה <code class="inline">status_check()</code> שמדפיסה שורה אחת לפחות.</li><li>קרא לה פעמיים ברצף.</li></ul>`,
@@ -627,9 +700,7 @@
         check: (ctx, code) => /def\s+\w+\s*\(/.test(code) && ctx.outputs.length >= 2
       },
       {
-        id: 11,
-        tag: "args & return",
-        title: "שלב 11: פונקציות עם ארגומנטים ו-return",
+        id: 11, tag: "args & return", title: "שלב 11: פונקציות עם ארגומנטים ו-return",
         explain: `<p>אפשר להעביר לפונקציה ערכים בתוך הסוגריים (<strong>ארגומנטים</strong>), ולהחזיר תוצאה החוצה עם <code class="inline">return</code> — כמו מחשבון חיבור פשוט.</p>`,
         example: `def add_numbers(a, b):\n    result = a + b\n    return result\n\ntotal = add_numbers(3, 2)\nprint("Sum:", total)`,
         exampleNote: "return מחזיר ערך למשתנה total, ו-print מציג אותו על המסך של עמית.",
@@ -642,7 +713,12 @@
     ];
 
     const STORAGE_KEY = "amit_python_academy_progress_v1";
+    const DRAFTS_KEY = "amit_python_academy_drafts_v1";
+    const NAME_KEY = "amit_python_academy_student_name_v1";
+
     let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+    let drafts = JSON.parse(localStorage.getItem(DRAFTS_KEY) || "{}");
+    let studentName = localStorage.getItem(NAME_KEY) || "";
     let currentIdx = 0;
     let soundOn = true;
 
@@ -650,6 +726,44 @@
     const editor = el("codeEditor");
     const lineNumbers = el("lineNumbers");
     const screen = el("amitScreen");
+    const amitSvg = el("amitSvg");
+    const moodBadge = el("amitMoodBadge");
+
+    function setAmitMood(mood) {
+      amitSvg.classList.remove("mood-ok", "mood-err", "mood-wait");
+      if (mood === "ok") {
+        amitSvg.classList.add("mood-ok");
+        moodBadge.textContent = "✨ עמית מבסוט — המשימה הצליחה!";
+      } else if (mood === "err") {
+        amitSvg.classList.add("mood-err");
+        moodBadge.textContent = "⚠️ נורת בדיקה — בוא נתקן יחד";
+      } else if (mood === "wait") {
+        amitSvg.classList.add("mood-wait");
+        moodBadge.textContent = "📡 עמית מחכה לתשובה שלך...";
+      } else {
+        moodBadge.textContent = "עמית מוכן למשימה";
+      }
+    }
+
+    function burstStars(count = 14) {
+      const layer = el("starLayer");
+      const icons = ["⭐", "✨", "🌟", "💫"];
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("span");
+        s.className = "float-star";
+        s.textContent = icons[i % icons.length];
+        s.style.left = (15 + Math.random() * 70) + "vw";
+        s.style.top = (45 + Math.random() * 35) + "vh";
+        s.style.animationDelay = (Math.random() * 0.25) + "s";
+        layer.appendChild(s);
+        setTimeout(() => s.remove(), 1900);
+      }
+    }
+
+    function showCertificate() {
+      el("certStudentName").textContent = studentName || "עמית האסטרונאוט";
+      el("certModal").classList.add("show");
+    }
 
     function playBeep(freq = 520, dur = 0.08) {
       if (!soundOn) return;
@@ -672,7 +786,16 @@
       lineNumbers.innerHTML = Array.from({ length: count }, (_, i) => i + 1).join("<br>");
     }
 
-    editor.addEventListener("input", updateLineNumbers);
+    function saveDraft() {
+      const lessonId = LESSONS[currentIdx].id;
+      drafts[lessonId] = editor.value;
+      localStorage.setItem(DRAFTS_KEY, JSON.stringify(drafts));
+    }
+
+    editor.addEventListener("input", () => {
+      updateLineNumbers();
+      saveDraft();
+    });
     editor.addEventListener("scroll", () => { lineNumbers.scrollTop = editor.scrollTop; });
     editor.addEventListener("keydown", (e) => {
       if (e.key === "Tab") {
@@ -682,6 +805,7 @@
         editor.value = editor.value.slice(0, start) + "    " + editor.value.slice(end);
         editor.selectionStart = editor.selectionEnd = start + 4;
         updateLineNumbers();
+        saveDraft();
       } else if (e.key === "Enter") {
         const start = editor.selectionStart;
         const before = editor.value.slice(0, start);
@@ -695,6 +819,7 @@
           editor.value = before + "\n" + indent + after;
           editor.selectionStart = editor.selectionEnd = start + 1 + indent.length;
           updateLineNumbers();
+          saveDraft();
         }
       }
     });
@@ -704,7 +829,26 @@
       const pct = Math.round((completed.size / LESSONS.length) * 100);
       el("progressText").textContent = `${completed.size} / ${LESSONS.length} שלבים`;
       el("progressFill").style.width = pct + "%";
+      el("certBtn").style.display = completed.has(11) ? "inline-block" : "none";
       renderLessonList();
+    }
+
+    function restartJourneyFromScratch() {
+      const ok = confirm("לאפס את כל 11 השלבים, הטיוטות וההתקדמות ולהתחיל משלב 1 כאילו זו כניסה ראשונה?");
+      if (!ok) return;
+      completed = new Set();
+      drafts = {};
+      studentName = "";
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DRAFTS_KEY);
+      localStorage.removeItem(NAME_KEY);
+      renderVars({});
+      setAmitMood("idle");
+      el("certModal").classList.remove("show");
+      screen.textContent = 'מוכן לשיגור! לחץ "הרץ את הקוד"...';
+      saveProgress();
+      selectLesson(0);
+      playBeep(440, 0.08);
     }
 
     function renderLessonList() {
@@ -728,7 +872,7 @@
       el("lessonExample").textContent = l.example;
       el("lessonExampleNote").textContent = l.exampleNote;
       el("lessonTask").innerHTML = l.task;
-      editor.value = l.starter;
+      editor.value = (l.id in drafts) ? drafts[l.id] : l.starter;
       updateLineNumbers();
       el("hint1Box").className = "hint-box";
       el("hint2Box").className = "hint-box";
@@ -736,6 +880,7 @@
       el("hint2Box").innerHTML = `רמז 2:<pre class="example" style="margin-top:6px;">${l.hint2}</pre>`;
       el("statusBanner").className = "status-banner";
       el("inputPrompt").className = "input-prompt";
+      setAmitMood("idle");
       renderLessonList();
     }
 
@@ -770,6 +915,7 @@
 
     function askInput(question) {
       return new Promise((resolve) => {
+        setAmitMood("wait");
         const box = el("inputPrompt");
         const q = el("inputQuestion");
         const field = el("inputField");
@@ -783,6 +929,7 @@
           box.className = "input-prompt";
           submit.removeEventListener("click", done);
           field.removeEventListener("keydown", onKey);
+          setAmitMood("idle");
           resolve(field.value);
         };
         const onKey = (e) => { if (e.key === "Enter") done(); };
@@ -828,7 +975,6 @@
         else for (let i = a; i > b; i += s) out.push(i);
         return out;
       };
-      // Check simple function call with return
       const callMatch = e.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
       if (callMatch && fnNames.includes(callMatch[1])) {
         const argsRaw = callMatch[2].trim() ? callMatch[2].split(",").map(x => x.trim()) : [];
@@ -990,11 +1136,11 @@
       banner.className = "status-banner";
       screen.textContent = "";
 
-      // Check accidental top-level leading indentation
       const firstNonEmpty = lines.findIndex(l => l.trim() && !l.trim().startsWith("#"));
       if (firstNonEmpty >= 0 && /^\s+/.test(lines[firstNonEmpty])) {
         banner.className = "status-banner err";
         banner.textContent = `בשורה ${firstNonEmpty + 1}: יש רווח מיותר בתחילת השורה — נסה ליישר לשמאל (IndentationError).`;
+        setAmitMood("err");
         playBeep(220, 0.14);
         return;
       }
@@ -1002,6 +1148,10 @@
       const ctx = { vars: {}, funcs: {}, outputs: [] };
       try {
         await runBlock(lines, ctx, 0);
+        if (typeof ctx.vars.name === "string" && ctx.vars.name.trim()) {
+          studentName = ctx.vars.name.trim();
+          localStorage.setItem(NAME_KEY, studentName);
+        }
         screen.textContent = ctx.outputs.length ? ctx.outputs.join("\n") : "(אין פלט — הוסף print כדי להציג על המסך של עמית)";
         renderVars(ctx.vars);
 
@@ -1009,10 +1159,16 @@
         if (lesson.check(ctx, code)) {
           completed.add(lesson.id);
           saveProgress();
+          setAmitMood("ok");
+          burstStars(lesson.id === 11 ? 26 : 12);
           banner.className = "status-banner ok";
           banner.textContent = `🎉 מעולה! השלמת את ${lesson.title}. אפשר לעבור לשלב הבא!`;
           playBeep(700, 0.09);
+          if (lesson.id === 11) {
+            setTimeout(showCertificate, 700);
+          }
         } else {
+          setAmitMood("idle");
           banner.className = "status-banner";
           playBeep(520, 0.05);
         }
@@ -1020,6 +1176,7 @@
         banner.className = "status-banner err";
         banner.textContent = e.msg || "שגיאה בהרצת הקוד. בדוק גרשיים, סוגריים ונקודתיים.";
         renderVars(ctx.vars);
+        setAmitMood("err");
         playBeep(220, 0.14);
       }
     }
@@ -1028,17 +1185,23 @@
     el("resetBtn").onclick = () => {
       editor.value = LESSONS[currentIdx].starter;
       updateLineNumbers();
+      saveDraft();
+      setAmitMood("idle");
       el("statusBanner").className = "status-banner";
     };
     el("loadExampleBtn").onclick = () => {
       editor.value = LESSONS[currentIdx].example;
       updateLineNumbers();
+      saveDraft();
     };
     el("hint1Btn").onclick = () => el("hint1Box").classList.toggle("show");
     el("hint2Btn").onclick = () => el("hint2Box").classList.toggle("show");
     el("clearScreenBtn").onclick = () => { screen.textContent = ""; };
     el("prevBtn").onclick = () => selectLesson(currentIdx - 1);
     el("nextBtn").onclick = () => selectLesson(currentIdx + 1);
+    el("restartJourneyBtn").onclick = restartJourneyFromScratch;
+    el("certBtn").onclick = showCertificate;
+    el("closeCertBtn").onclick = () => el("certModal").classList.remove("show");
     el("soundToggle").onclick = () => {
       soundOn = !soundOn;
       el("soundToggle").textContent = soundOn ? "🔊 צלילים: פעיל" : "🔇 צלילים: כבוי";
