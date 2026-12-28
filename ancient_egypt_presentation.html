@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מצרים העתיקה | היסטוריה ליסודי</title>
+  <style>
+    /* =========================================
+       1. פלטת צבעים מצרית עתיקה ובסיס
+       ========================================= */
+    :root {
+      --sand-light: #f5e6c8;
+      --sand-gold: #e6c67c;
+      --sand-pale: #fdf8ee;
+      --lapis: #1d4e89;
+      --lapis-dark: #163a66;
+      --lapis-soft: #e6eff9;
+      --turquoise: #2a9d8f;
+      --turquoise-dark: #1f766b;
+      --turquoise-soft: #e3f5f3;
+      --terracotta: #c86b38;
+      --terracotta-dark: #a25126;
+      --terracotta-soft: #fcece3;
+      --gold-bright: #f4b942;
+      --text-main: #231f20;
+      --text-muted: #554e49;
+      --border-sand: #dcc79c;
+      --card-bg: #fffdf8;
+      --shadow-card: 0 12px 30px rgba(22, 58, 102, 0.12);
+      --shadow-btn: 0 6px 14px rgba(22, 58, 102, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --header-h: 74px;
+      --footer-h: 76px;
+      --font-sans: "Segoe UI", "Arial Hebrew", "Heebo", "Rubik", Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #fdf6e7 0%, #f5e6c8 55%, #e8f1f8 100%);
+      color: var(--text-main);
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* =========================================
+       2. כותרת עליונה קבועה (Header)
+       ========================================= */
+    .app-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-h);
+      background: rgba(255, 253, 248, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--sand-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(22, 58, 102, 0.08);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--lapis);
+      border: 2px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(22, 58, 102, 0.2);
+    }
+
+    .brand-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .series-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--terracotta);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lesson-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--lapis-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-indicator {
+      background: var(--lapis);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--sand-gold);
+      white-space: nowrap;
+    }
+
+    .sound-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border-sand);
+      background: #fff;
+      color: var(--lapis);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--turquoise);
+      background: var(--turquoise-soft);
+    }
+
+    .sound-btn.muted {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    /* פס התקדמות */
+    .progress-track {
+      position: fixed;
+      top: var(--header-h);
+      right: 0;
+      left: 0;
+      height: 6px;
+      background: rgba(29, 78, 137, 0.14);
+      z-index: 99;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold-bright), var(--turquoise), var(--lapis));
+      border-radius: 0 0 0 6px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================
+       3. אזור השקפים המרכזי
+       ========================================= */
+    .slides-viewport {
+      position: fixed;
+      top: calc(var(--header-h) + 6px);
+      bottom: var(--footer-h);
+      right: 0;
+      left: 0;
+      overflow: hidden;
+      padding: 16px 24px;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 16px 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 2px solid var(--border-sand);
+      border-top: 5px solid var(--turquoise);
+      padding: 22px 30px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-36px) scale(0.985);
+      transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.exit-right {
+      transform: translateX(36px) scale(0.985);
+    }
+
+    .slide-header {
+      text-align: center;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: var(--turquoise-soft);
+      color: var(--turquoise-dark);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--turquoise);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+      font-weight: 900;
+      color: var(--lapis-dark);
+      line-height: 1.25;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.96rem, 1.35vw, 1.12rem);
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* =========================================
+       4. שקף 1: ארץ הנילוס והפרעונים
+       ========================================= */
+    .scene-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 3px solid var(--sand-gold);
+      background: #f5e6c8;
+      box-shadow: inset 0 0 18px rgba(200, 107, 56, 0.12);
+    }
+
+    .egypt-scene-svg {
+      width: 100%;
+      height: auto;
+      max-height: 335px;
+      display: block;
+    }
+
+    .hotspot {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot:hover {
+      filter: drop-shadow(0 0 10px rgba(244, 185, 66, 0.95));
+      transform: scale(1.05);
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.88); opacity: 0.9; }
+      70% { transform: scale(1.42); opacity: 0; }
+      100% { transform: scale(0.88); opacity: 0; }
+    }
+
+    .hotspot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-sand);
+      background: #fff;
+      color: var(--lapis-dark);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--lapis);
+      color: #fff;
+      border-color: var(--lapis);
+      transform: translateY(-2px);
+    }
+
+    .info-panel {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--sand-pale), var(--lapis-soft));
+      border: 2px solid var(--sand-gold);
+      border-right: 6px solid var(--lapis);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 78px;
+    }
+
+    .info-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      border: 2px solid var(--sand-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      flex-shrink: 0;
+    }
+
+    .info-text h3 {
+      font-size: 1.18rem;
+      color: var(--lapis-dark);
+      margin-bottom: 4px;
+    }
+
+    .info-text p {
+      font-size: 1.03rem;
+      line-height: 1.48;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       5. שקף 2: סודות הפירמידות (סימולציית בנייה)
+       ========================================= */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .stage-box {
+      background: linear-gradient(180deg, #dbeafe 0%, #f5e6c8 68%, #e6c67c 100%);
+      border: 3px solid var(--sand-gold);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 295px;
+    }
+
+    .pyramid-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .step-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border-sand);
+      background: #fff;
+      color: var(--lapis-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--terracotta);
+      transform: translateY(-2px);
+    }
+
+    .step-btn.active {
+      background: var(--terracotta);
+      color: #fff;
+      border-color: var(--terracotta-dark);
+      box-shadow: 0 5px 12px rgba(200, 107, 56, 0.28);
+    }
+
+    .detail-card {
+      background: #fff;
+      border: 2px solid var(--sand-gold);
+      border-right: 6px solid var(--turquoise);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 6px 16px rgba(22, 58, 102, 0.06);
+    }
+
+    .detail-card h3 {
+      font-size: 1.28rem;
+      color: var(--lapis-dark);
+      margin-bottom: 8px;
+    }
+
+    .detail-card p {
+      font-size: 1.04rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    .mini-fact {
+      margin-top: 12px;
+      background: var(--sand-light);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    /* =========================================
+       6. שקף 3: תהליך החניטה והמומיות
+       ========================================= */
+    .mummy-steps-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .mummy-tab {
+      background: #fff;
+      border: 2px solid var(--border-sand);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mummy-tab strong {
+      font-size: 1.2rem;
+      color: var(--terracotta);
+    }
+
+    .mummy-tab span {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--lapis-dark);
+    }
+
+    .mummy-tab.active {
+      background: var(--lapis);
+      border-color: var(--gold-bright);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(29, 78, 137, 0.22);
+    }
+
+    .mummy-tab.active strong {
+      color: var(--gold-bright);
+    }
+
+    .mummy-tab.active span {
+      color: #fff;
+    }
+
+    .mummy-showcase {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(135deg, #fffdf8, var(--sand-light));
+      border: 2px solid var(--sand-gold);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+    }
+
+    .mummy-svg-box {
+      background: var(--lapis-soft);
+      border: 2px solid var(--lapis);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 200px;
+    }
+
+    /* =========================================
+       7. שקף 4: כתב החרטומים ואבן רוזטה
+       ========================================= */
+    .hieroglyph-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .glyph-card {
+      background: #fff;
+      border: 2px solid var(--border-sand);
+      border-radius: 16px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .glyph-card:hover {
+      border-color: var(--turquoise);
+      transform: translateY(-3px);
+      background: var(--turquoise-soft);
+    }
+
+    .glyph-card.active {
+      border-color: var(--lapis);
+      background: var(--lapis-soft);
+      box-shadow: 0 4px 12px rgba(29, 78, 137, 0.16);
+    }
+
+    .glyph-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--lapis-dark);
+    }
+
+    .decoder-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .cartouche-box {
+      background: linear-gradient(135deg, #fdf3d7, #f5e0a8);
+      border: 3px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cartouche-box h3 {
+      font-size: 1.15rem;
+      color: var(--terracotta-dark);
+    }
+
+    .cartouche-strip {
+      background: #fffdf8;
+      border: 3px solid var(--lapis);
+      border-radius: var(--radius-pill);
+      min-height: 62px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1.5rem;
+    }
+
+    .cartouche-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .small-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--lapis);
+      background: #fff;
+      color: var(--lapis);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .small-btn:hover {
+      background: var(--lapis);
+      color: #fff;
+    }
+
+    /* =========================================
+       8. שקף 5: קבר תות ענח' אמון והקללה (כרטיסיות מתהפכות)
+       ========================================= */
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 290px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(22, 58, 102, 0.08);
+      border: 2px solid transparent;
+    }
+
+    .flip-front {
+      background: linear-gradient(180deg, #fffdf8 0%, var(--sand-light) 100%);
+      border-color: var(--sand-gold);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--lapis) 0%, var(--lapis-dark) 100%);
+      color: #fff;
+      transform: rotateY(180deg);
+      justify-content: center;
+      gap: 10px;
+      border-color: var(--gold-bright);
+    }
+
+    .flip-svg-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--sand-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front h3 {
+      font-size: 1.12rem;
+      color: var(--lapis-dark);
+      font-weight: 900;
+    }
+
+    .flip-hint {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--terracotta-dark);
+      background: var(--terracotta-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .flip-back h3 {
+      font-size: 1.1rem;
+      color: var(--gold-bright);
+    }
+
+    .flip-back p {
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       9. שקף 6: חידון הסיכום
+       ========================================= */
+    .quiz-box {
+      max-width: 790px;
+      width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid var(--sand-gold);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(22, 58, 102, 0.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      color: var(--lapis-dark);
+      font-size: 0.96rem;
+    }
+
+    .quiz-score-pill {
+      background: var(--turquoise-soft);
+      color: var(--turquoise-dark);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--turquoise);
+    }
+
+    .quiz-question {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: var(--lapis-dark);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quiz-opt {
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-sand);
+      background: var(--sand-pale);
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--lapis);
+      background: var(--lapis-soft);
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: var(--turquoise-soft);
+      border-color: var(--turquoise);
+      color: #0f4c44;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--terracotta-soft);
+      border-color: var(--terracotta);
+      color: #7c2d12;
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.good { background: var(--turquoise-soft); border: 2px solid var(--turquoise); color: #0f4c44; }
+    .quiz-feedback.bad { background: var(--terracotta-soft); border: 2px solid var(--terracotta); color: #7c2d12; }
+
+    .quiz-next-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--lapis), var(--lapis-dark));
+      color: #fff;
+      border: 2px solid var(--gold-bright);
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(22, 58, 102, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px) scale(1.02); }
+
+    .quiz-result {
+      text-align: center;
+      padding: 18px 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .result-emoji { font-size: 3.4rem; margin-bottom: 8px; }
+    .result-score { font-size: 2.2rem; font-weight: 900; color: var(--lapis-dark); margin-bottom: 8px; }
+    .result-msg { font-size: 1.12rem; color: var(--text-muted); margin-bottom: 18px; }
+
+    .confetti-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .scarab-drop {
+      position: absolute;
+      top: -32px;
+      animation: scarabFall 3.5s linear infinite;
+    }
+
+    @keyframes scarabFall {
+      0% { transform: translateY(-32px) rotate(-10deg); opacity: 1; }
+      100% { transform: translateY(360px) rotate(20deg); opacity: 0.15; }
+    }
+
+    /* =========================================
+       10. סרגל ניווט תחתון
+       ========================================= */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--footer-h);
+      background: rgba(255, 253, 248, 0.96);
+      border-top: 2px solid var(--border-sand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--lapis);
+      background: #fff;
+      color: var(--lapis);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.primary {
+      background: var(--lapis);
+      color: #fff;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--lapis);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 34px;
+      border-radius: var(--radius-pill);
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* רספונסיביות */
+    @media (max-width: 920px) {
+      .split-layout, .mummy-showcase, .decoder-panel, .quiz-options {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .flip-card {
+        height: 235px;
+      }
+      .hieroglyph-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .mummy-steps-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-header { padding: 0 12px; }
+      .lesson-title { font-size: 1.02rem; }
+      .slide-indicator { font-size: 0.8rem; padding: 6px 10px; }
+      .slide { inset: 10px 10px; padding: 16px; }
+      .app-footer { padding: 0 12px; }
+      .nav-btn { padding: 8px 14px; font-size: 0.92rem; }
+      .dot { width: 11px; height: 11px; }
+      .dot.active { width: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- כותרת עליונה קבועה -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <polygon points="32,10 56,50 8,50" fill="#e6c67c" stroke="#f4b942" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="32,10 42,50 56,50" fill="#c86b38" opacity="0.45"/>
+        </svg>
+      </div>
+      <div class="brand-texts">
+        <span class="series-name">היסטוריה ליסודי</span>
+        <span class="lesson-title">מצרים העתיקה</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="slide-indicator" id="slideIndicator">שקף 1 מתוך 6</div>
+      <button class="sound-btn" id="soundToggle" type="button" aria-label="הפעלה או השתקה של צלילים" title="הפעל/השתק צלילים">🔊</button>
+    </div>
+  </header>
+
+  <!-- פס התקדמות -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- אזור השקפים -->
+  <main class="slides-viewport" id="slidesViewport">
+
+    <!-- שקף 1: ארץ הנילוס והפרעונים -->
+    <section class="slide active" data-slide="0" aria-label="שקף 1: ארץ הנילוס והפרעונים">
+      <div class="slide-header">
+        <span class="slide-badge">שקף פתיחה</span>
+        <h1 class="slide-title">ארץ הנילוס והפרעונים</h1>
+        <p class="slide-subtitle">לחצו על הציורים במפה כדי לגלות את הפלאים של מצרים העתיקה</p>
+      </div>
+      <div class="slide-body">
+        <div class="scene-wrapper">
+          <svg class="egypt-scene-svg" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="egyptSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="70%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#f5e6c8"/>
+              </linearGradient>
+              <linearGradient id="nileGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1d4e89"/>
+                <stop offset="50%" stop-color="#2a9d8f"/>
+                <stop offset="100%" stop-color="#163a66"/>
+              </linearGradient>
+            </defs>
+            <!-- שמיים ומדבר -->
+            <rect width="900" height="225" fill="url(#egyptSky)"/>
+            <path d="M0 215 Q220 190 460 215 T900 205 L900 330 L0 330 Z" fill="#e6c67c"/>
+            <circle cx="120" cy="70" r="40" fill="#f4b942"/>
+
+            <!-- נהר הנילוס (לחיץ) -->
+            <g class="hotspot" data-spot="nile" role="button" tabindex="0" aria-label="נהר הנילוס">
+              <path d="M0 278 Q220 245 450 282 T900 262 L900 330 L0 330 Z" fill="url(#nileGrad)"/>
+              <path d="M80 296 Q160 286 240 298" stroke="#e0f2fe" stroke-width="4" fill="none" opacity="0.7"/>
+              <path d="M520 302 Q610 292 700 304" stroke="#e0f2fe" stroke-width="4" fill="none" opacity="0.7"/>
+              <circle cx="195" cy="285" r="12" fill="rgba(255,255,255,0.4)" class="pulse-ring"/>
+            </g>
+
+            <!-- הפירמידות הגדולות (לחיץ) -->
+            <g class="hotspot" data-spot="pyramids" role="button" tabindex="0" aria-label="הפירמידות הגדולות">
+              <polygon points="150,225 275,92 400,225" fill="#e0b354" stroke="#b07d2b" stroke-width="3"/>
+              <polygon points="275,92 338,225 400,225" fill="#c88d3a"/>
+              <polygon points="315,225 405,135 495,225" fill="#e6c67c" stroke="#b07d2b" stroke-width="3"/>
+              <polygon points="405,135 450,225 495,225" fill="#c86b38" opacity="0.65"/>
+              <circle cx="275" cy="148" r="12" fill="rgba(255,255,255,0.45)" class="pulse-ring"/>
+            </g>
+
+            <!-- הספינקס הגדול (לחיץ) -->
+            <g class="hotspot" data-spot="sphinx" role="button" tabindex="0" aria-label="הספינקס הגדול">
+              <rect x="520" y="198" width="128" height="36" rx="10" fill="#d4a359" stroke="#8f6326" stroke-width="3"/>
+              <rect x="498" y="218" width="46" height="16" rx="6" fill="#d4a359" stroke="#8f6326" stroke-width="2.5"/>
+              <circle cx="536" cy="176" r="24" fill="#c89444" stroke="#8f6326" stroke-width="3"/>
+              <path d="M512 172 Q536 142 560 172 L564 202 L508 202 Z" fill="#1d4e89"/>
+              <line x1="514" y1="176" x2="558" y2="176" stroke="#f4b942" stroke-width="3"/>
+              <line x1="512" y1="186" x2="560" y2="186" stroke="#f4b942" stroke-width="3"/>
+              <circle cx="536" cy="176" r="10" fill="#e6c67c"/>
+            </g>
+
+            <!-- מקדש מלכותי (לחיץ) -->
+            <g class="hotspot" data-spot="temple" role="button" tabindex="0" aria-label="מקדש מלכותי">
+              <polygon points="688,225 708,136 828,136 848,225" fill="#d9b372" stroke="#8f6326" stroke-width="3"/>
+              <rect x="748" y="176" width="40" height="49" fill="#163a66"/>
+              <line x1="716" y1="150" x2="716" y2="215" stroke="#c86b38" stroke-width="4"/>
+              <line x1="820" y1="150" x2="820" y2="215" stroke="#c86b38" stroke-width="4"/>
+              <circle cx="768" cy="158" r="10" fill="#f4b942"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hotspot-chips">
+          <button type="button" class="chip-btn active" data-spot="nile">🌊 נהר הנילוס</button>
+          <button type="button" class="chip-btn" data-spot="pyramids">🔺 הפירמידות הגדולות</button>
+          <button type="button" class="chip-btn" data-spot="sphinx">🦁 הספינקס</button>
+          <button type="button" class="chip-btn" data-spot="temple">🏛️ מקדש וקבר מלכותי</button>
+        </div>
+
+        <div class="info-panel">
+          <div class="info-icon" id="sceneInfoIcon">🌊</div>
+          <div class="info-text">
+            <h3 id="sceneInfoTitle">נהר הנילוס – מקור החיים</h3>
+            <p id="sceneInfoText">הנילוס הוא אחד הנהרות הארוכים בעולם. בכל שנה הוא עלה על גדותיו והשקה את האדמה במדבר, כך שהמצרים יכלו לגדל חיטה, ירקות ופירות!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 2: סודות הפירמידות -->
+    <section class="slide" data-slide="1" aria-label="שקף 2: סודות הפירמידות">
+      <div class="slide-header">
+        <span class="slide-badge">אדריכלות עתיקה</span>
+        <h2 class="slide-title">סודות הפירמידות</h2>
+        <p class="slide-subtitle">לחצו על השלבים כדי לראות איך בנו פירמידות ומה מסתתר בפנים</p>
+      </div>
+      <div class="slide-body">
+        <div class="split-layout">
+          <div class="stage-box">
+            <svg class="pyramid-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+              <!-- מצב 1: פירמידת מדרגות -->
+              <g id="pyrView1" style="display:block;">
+                <rect x="70" y="190" width="280" height="40" fill="#d9a552" stroke="#8f6326" stroke-width="3"/>
+                <rect x="100" y="150" width="220" height="40" fill="#e0b363" stroke="#8f6326" stroke-width="3"/>
+                <rect x="130" y="110" width="160" height="40" fill="#e6c67c" stroke="#8f6326" stroke-width="3"/>
+                <rect x="160" y="70" width="100" height="40" fill="#eed494" stroke="#8f6326" stroke-width="3"/>
+                <rect x="188" y="38" width="44" height="32" fill="#f4b942" stroke="#8f6326" stroke-width="3"/>
+              </g>
+              <!-- מצב 2: הזזת אבנים ענקיות -->
+              <g id="pyrView2" style="display:none;">
+                <polygon points="40,220 350,220 350,120" fill="#d4b47c" stroke="#8f6326" stroke-width="3"/>
+                <rect x="165" y="138" width="76" height="44" rx="4" fill="#c86b38" stroke="#7c2d12" stroke-width="3" transform="rotate(-18 203 160)"/>
+                <circle cx="176" cy="186" r="7" fill="#6b4226"/>
+                <circle cx="198" cy="179" r="7" fill="#6b4226"/>
+                <circle cx="220" cy="172" r="7" fill="#6b4226"/>
+                <text x="205" y="88" text-anchor="middle" fill="#163a66" font-size="18" font-weight="bold">מזחלות עץ ורמפות חול</text>
+              </g>
+              <!-- מצב 3: פירמידה חלקה -->
+              <g id="pyrView3" style="display:none;">
+                <polygon points="55,230 210,32 365,230" fill="#fdf6e7" stroke="#b07d2b" stroke-width="4"/>
+                <polygon points="210,32 288,230 365,230" fill="#e6c67c" opacity="0.7"/>
+                <polygon points="184,65 210,32 236,65" fill="#f4b942" stroke="#b07d2b" stroke-width="2"/>
+              </g>
+              <!-- מצב 4: חדר הקבורה הנסתר -->
+              <g id="pyrView4" style="display:none;">
+                <polygon points="55,230 210,32 365,230" fill="#e6c67c" stroke="#8f6326" stroke-width="4"/>
+                <line x1="125" y1="158" x2="210" y2="158" stroke="#163a66" stroke-width="10"/>
+                <line x1="175" y1="158" x2="220" y2="112" stroke="#163a66" stroke-width="10"/>
+                <rect x="205" y="102" width="54" height="32" rx="4" fill="#1d4e89" stroke="#f4b942" stroke-width="3"/>
+                <rect x="220" y="114" width="24" height="12" fill="#f4b942"/>
+                <text x="232" y="92" text-anchor="middle" fill="#163a66" font-size="14" font-weight="bold">חדר המלך</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="step-grid">
+              <button type="button" class="step-btn active" data-pyr="1">1. פירמידת מדרגות</button>
+              <button type="button" class="step-btn" data-pyr="2">2. איך הזיזו אבנים?</button>
+              <button type="button" class="step-btn" data-pyr="3">3. הפירמידה החלקה</button>
+              <button type="button" class="step-btn" data-pyr="4">4. החדר הסודי בפנים</button>
+            </div>
+            <div class="detail-card">
+              <h3 id="pyrTitle">1. פירמידת המדרגות</h3>
+              <p id="pyrDesc">הפירמידות הראשונות נבנו כמו עוגת שכבות ענקית עם מדרגות אבן. הן שימשו כקברים מפוארים לפרעונים (מלכי מצרים).</p>
+              <div class="mini-fact" id="pyrFact">💡 הפירמידה הגדולה בגיזה נבנתה מיותר מ-2 מיליון אבנים ענקיות!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 3: תהליך החניטה והמומיות -->
+    <section class="slide" data-slide="2" aria-label="שקף 3: תהליך החניטה והמומיות">
+      <div class="slide-header">
+        <span class="slide-badge">סודות הנצח</span>
+        <h2 class="slide-title">תהליך החניטה והמומיות</h2>
+        <p class="slide-subtitle">לחצו על 5 השלבים כדי לראות איך המצרים שימרו את גוף הפרעה לחיים שאחרי המוות</p>
+      </div>
+      <div class="slide-body">
+        <div class="mummy-steps-bar">
+          <button type="button" class="mummy-tab active" data-mummy="1"><strong>1</strong><span>ניקוי</span></button>
+          <button type="button" class="mummy-tab" data-mummy="2"><strong>2</strong><span>כדי קנופ</span></button>
+          <button type="button" class="mummy-tab" data-mummy="3"><strong>3</strong><span>מלח נטרון</span></button>
+          <button type="button" class="mummy-tab" data-mummy="4"><strong>4</strong><span>תחבושות פשתן</span></button>
+          <button type="button" class="mummy-tab" data-mummy="5"><strong>5</strong><span>מסכת זהב</span></button>
+        </div>
+
+        <div class="mummy-showcase">
+          <div class="mummy-svg-box" id="mummySvgBox"></div>
+          <div class="detail-card">
+            <h3 id="mummyTitle">שלב 1: ניקוי וטהרה</h3>
+            <p id="mummyDesc">המצרים העתיקים האמינו שצריך לשמור על הגוף שלם כדי שהנשמה תוכל לחיות לנצח. השלב הראשון היה ניקוי יסודי של הגוף במים ריחניים מנהר הנילוס.</p>
+            <div class="mini-fact" id="mummyFact">⏳ כל תהליך החניטה נמשך כ-70 ימים שלמים!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 4: כתב החרטומים ואבן רוזטה -->
+    <section class="slide" data-slide="3" aria-label="שקף 4: כתב החרטומים ואבן רוזטה">
+      <div class="slide-header">
+        <span class="slide-badge">מפענחים סודות</span>
+        <h2 class="slide-title">כתב החרטומים ואבן רוזטה</h2>
+        <p class="slide-subtitle">לחצו על הסמלים המצריים כדי ללמוד את פירושם ולהרכיב מסר בתוך כרטוש מלכותי</p>
+      </div>
+      <div class="slide-body">
+        <div class="hieroglyph-grid" id="glyphGrid"></div>
+
+        <div class="decoder-panel">
+          <div class="detail-card">
+            <h3 id="glyphTitle">☀️ שמש (רע)</h3>
+            <p id="glyphDesc">סמל השמש החזקה של מצרים העתיקה. השמש סימלה אור, חום, חיים וגדילה, ולכן היא הופיעה בשמות של פרעונים רבים.</p>
+            <div class="mini-fact">🗿 בזכות "אבן רוזטה", שעליה הופיע אותו טקסט ב-3 שפות, הצליחו חוקרים לפענח את כתב החרטומים!</div>
+          </div>
+
+          <div class="cartouche-box">
+            <h3>👑 הכרטוש המלכותי שלך</h3>
+            <div class="cartouche-strip" id="cartoucheStrip" aria-live="polite">
+              <span style="font-size:0.98rem; color:#6b7280; font-weight:700;">לחצו על סמלים למעלה כדי להוסיף אותם לכאן...</span>
+            </div>
+            <div class="cartouche-actions">
+              <span id="cartoucheMeaning" style="font-size:0.92rem; font-weight:800; color:#163a66;"></span>
+              <div>
+                <button type="button" class="small-btn" id="clearCartoucheBtn">נקה ✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 5: קבר תות ענח' אמון והקללה המסתורית -->
+    <section class="slide" data-slide="4" aria-label="שקף 5: קבר תות ענח' אמון והקללה המסתורית">
+      <div class="slide-header">
+        <span class="slide-badge">אגדה מול מדע</span>
+        <h2 class="slide-title">קבר תות ענח' אמון והקללה המסתורית</h2>
+        <p class="slide-subtitle">לחצו על כל כרטיסייה כדי להפוך אותה ולגלות את האמת מאחורי הסיפור המפורסם</p>
+      </div>
+      <div class="slide-body">
+        <div class="cards-grid-4">
+          <div class="flip-card" role="button" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="76" height="76" viewBox="0 0 100 100">
+                    <path d="M22 80 L28 32 Q50 10 72 32 L78 80 Z" fill="#1d4e89" stroke="#f4b942" stroke-width="4"/>
+                    <ellipse cx="50" cy="48" rx="18" ry="22" fill="#f4b942"/>
+                    <line x1="36" y1="74" x2="64" y2="74" stroke="#2a9d8f" stroke-width="6"/>
+                  </svg>
+                </div>
+                <h3>הגילוי בשנת 1922</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>הווארד קרטר</h3>
+                <p>אחרי שנים של חיפושים בעמק המלכים, גילה הארכאולוג הווארד קרטר קבר סודי ושלם כמעט לגמרי של המלך הצעיר תות ענח' אמון!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="76" height="76" viewBox="0 0 100 100">
+                    <rect x="18" y="38" width="64" height="40" rx="6" fill="#f4b942" stroke="#b07d2b" stroke-width="4"/>
+                    <path d="M18 38 Q50 18 82 38" fill="#c86b38" stroke="#b07d2b" stroke-width="3"/>
+                    <circle cx="50" cy="56" r="7" fill="#1d4e89"/>
+                  </svg>
+                </div>
+                <h3>אוצרות הזהב</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>מעל 5,000 חפצים!</h3>
+                <p>בתוך הקבר נמצאו מרכבות, תכשיטים, כיסאות מלכות ומסכת קבורה מדהימה מזהב טהור ואבנים כחולות נוצצות.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="76" height="76" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="34" fill="#163a66" stroke="#c86b38" stroke-width="4"/>
+                    <path d="M40 34 Q50 22 60 34 Q60 44 50 48 L50 58" stroke="#f4b942" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <circle cx="50" cy="70" r="4" fill="#f4b942"/>
+                  </svg>
+                </div>
+                <h3>אגדת "קללת הפרעונים"</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>כותרות מפחידות</h3>
+                <p>כשאחד המממנים של החפירה חלה ונפטר, העיתונים מיהרו להפיץ סיפור מפחיד על "קללת מומיה" שתוקפת את מי שפותח את הקבר!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card" role="button" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="76" height="76" viewBox="0 0 100 100">
+                    <circle cx="44" cy="44" r="22" fill="#e3f5f3" stroke="#2a9d8f" stroke-width="5"/>
+                    <line x1="60" y1="60" x2="78" y2="78" stroke="#1d4e89" stroke-width="8" stroke-linecap="round"/>
+                    <circle cx="44" cy="44" r="6" fill="#2a9d8f"/>
+                  </svg>
+                </div>
+                <h3>מה אומר המדע?</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>אין שום קללה!</h3>
+                <p>מדענים מסבירים שבקברים סגורים אלפי שנים יכולים להיות עובש וחיידקים, ורוב החוקרים שנכנסו לקבר — כולל הווארד קרטר — חיו עוד שנים רבות!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 6: חידון הסיכום -->
+    <section class="slide" data-slide="5" aria-label="שקף 6: חידון הסיכום">
+      <div class="slide-header">
+        <span class="slide-badge">חידון סיכום</span>
+        <h2 class="slide-title">בואו נבדוק מה גילינו על מצרים העתיקה!</h2>
+        <p class="slide-subtitle">5 שאלות קצרות — בחרו את התשובה הנכונה בכל שאלה</p>
+      </div>
+      <div class="slide-body">
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- סרגל ניווט תחתון -->
+  <footer class="app-footer">
+    <button type="button" class="nav-btn" id="prevBtn" disabled>
+      <span>➡️</span>
+      <span>הקודם</span>
+    </button>
+
+    <div class="dots-nav" id="dotsNav" aria-label="ניווט בין שקפים">
+      <button type="button" class="dot active" data-goto="0" aria-label="עבור לשקף 1"></button>
+      <button type="button" class="dot" data-goto="1" aria-label="עבור לשקף 2"></button>
+      <button type="button" class="dot" data-goto="2" aria-label="עבור לשקף 3"></button>
+      <button type="button" class="dot" data-goto="3" aria-label="עבור לשקף 4"></button>
+      <button type="button" class="dot" data-goto="4" aria-label="עבור לשקף 5"></button>
+      <button type="button" class="dot" data-goto="5" aria-label="עבור לשקף 6"></button>
+    </div>
+
+    <button type="button" class="nav-btn primary" id="nextBtn">
+      <span>הבא</span>
+      <span>⬅️</span>
+    </button>
+  </footer>
+
+  <script>
+    /* =========================================
+       1. מנוע צלילים מובנה (Web Audio API)
+       ========================================= */
+    let audioCtx = null;
+    let soundMuted = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.08, delay = 0) {
+      if (soundMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(560, 0.08, 'triangle', 0.06),
+      chime: () => { playTone(440, 0.12, 'sine', 0.06); playTone(587.33, 0.16, 'sine', 0.05, 0.07); },
+      correct: () => {
+        playTone(523.25, 0.12, 'triangle', 0.08);
+        playTone(659.25, 0.12, 'triangle', 0.08, 0.09);
+        playTone(783.99, 0.22, 'triangle', 0.08, 0.18);
+      },
+      wrong: () => {
+        playTone(250, 0.14, 'sawtooth', 0.045);
+        playTone(190, 0.22, 'sawtooth', 0.045, 0.12);
+      },
+      fanfare: () => {
+        [392.0, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.08, i * 0.1));
+      }
+    };
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundMuted = !soundMuted;
+      soundToggle.textContent = soundMuted ? '🔇' : '🔊';
+      soundToggle.classList.toggle('muted', soundMuted);
+      if (!soundMuted) sfx.click();
+    });
+
+    /* =========================================
+       2. ניווט בין שקפים, מקלדת והחלקת אצבע
+       ========================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const progressFill = document.getElementById('progressFill');
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length || index === currentSlide) return;
+      const prev = currentSlide;
+      currentSlide = index;
+      slides[prev].classList.remove('active');
+      if (index > prev) slides[prev].classList.add('exit-right');
+      setTimeout(() => slides[prev].classList.remove('exit-right'), 420);
+
+      slides[currentSlide].classList.add('active');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideIndicator.textContent = `שקף ${currentSlide + 1} מתוך ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      sfx.chime();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.goto))));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide + 1);
+      else if (e.key === 'ArrowRight') goToSlide(currentSlide - 1);
+    });
+
+    let touchStartX = 0;
+    const viewport = document.getElementById('slidesViewport');
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff > 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    /* =========================================
+       3. שקף 1: סצנת מצרים הלחיצה
+       ========================================= */
+    const spotData = {
+      nile: {
+        icon: '🌊',
+        title: 'נהר הנילוס – מקור החיים',
+        text: 'הנילוס הוא אחד הנהרות הארוכים בעולם. בכל שנה הוא עלה על גדותיו והשקה את האדמה במדבר, כך שהמצרים יכלו לגדל חיטה, ירקות ופירות!'
+      },
+      pyramids: {
+        icon: '🔺',
+        title: 'הפירמידות הגדולות בגיזה',
+        text: 'בניית הפירמידות הייתה מבצע הנדסי ענק שנמשך כ-20 שנה! הן שימשו כקברים מלכותיים מפוארים לפרעונים.'
+      },
+      sphinx: {
+        icon: '🦁',
+        title: 'הספינקס הגדול',
+        text: 'פסל ענק עם גוף של אריה וראש של פרעה, שנחצב כולו מתוך סלע אבן גיר אחד כדי לשמור על הפירמידות!'
+      },
+      temple: {
+        icon: '🏛️',
+        title: 'מקדש וקבר מלכותי',
+        text: 'המצרים בנו מקדשים גדולים מאבן מעוטרים בציורים צבעוניים ובכתב חרטומים לכבוד האלים והפרעונים.'
+      }
+    };
+
+    function selectSpot(key) {
+      const info = spotData[key];
+      if (!info) return;
+      document.getElementById('sceneInfoIcon').textContent = info.icon;
+      document.getElementById('sceneInfoTitle').textContent = info.title;
+      document.getElementById('sceneInfoText').textContent = info.text;
+      document.querySelectorAll('.chip-btn').forEach(b => b.classList.toggle('active', b.dataset.spot === key));
+      sfx.click();
+    }
+
+    document.querySelectorAll('[data-spot]').forEach(el => {
+      el.addEventListener('click', () => selectSpot(el.dataset.spot));
+    });
+
+    /* =========================================
+       4. שקף 2: סימולציית הפירמידות
+       ========================================= */
+    const pyrData = {
+      1: {
+        title: '1. פירמידת המדרגות',
+        desc: 'הפירמידות הראשונות נבנו כמו עוגת שכבות ענקית עם מדרגות אבן. הן שימשו כקברים מפוארים לפרעונים (מלכי מצרים).',
+        fact: '💡 הפירמידה הגדולה בגיזה נבנתה מיותר מ-2 מיליון אבנים ענקיות!'
+      },
+      2: {
+        title: '2. איך הזיזו אבנים כבדות?',
+        desc: 'המצרים הניחו אבנים ענקיות על מזחלות עץ וגררו אותן על חול רטוב ומעל רמפות גדולות שנבנו מסביב לפירמידה.',
+        fact: '💡 משקלה של אבן ממוצעת בפירמידה היה בערך כמו משקל של שתי מכוניות!'
+      },
+      3: {
+        title: '3. הפירמידה החלקה והנוצצת',
+        desc: 'פעם הפירמידות היו מצופות באבן גיר לבנה וחלקה, ובקצה העליון שלהן היה ציפוי זהב שנצץ למרחקים באור השמש!',
+        fact: '💡 במשך אלפי שנים הייתה הפירמידה של חופו המבנה הגבוה ביותר בעולם.'
+      },
+      4: {
+        title: '4. חדר הקבורה הנסתר',
+        desc: 'עמוק בתוך הפירמידה הסתתרו מסדרונות צרים שהובילו לחדר הקבורה של הפרעה, יחד עם חפצים ומזון למסע אל הנצח.',
+        fact: '💡 המצרים בנו גם מסדרונות מטעים כדי למנוע משודדי קברים להיכנס!'
+      }
+    };
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.pyr);
+        document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', b === btn));
+        [1, 2, 3, 4].forEach(i => {
+          document.getElementById(`pyrView${i}`).style.display = i === id ? 'block' : 'none';
+        });
+        document.getElementById('pyrTitle').textContent = pyrData[id].title;
+        document.getElementById('pyrDesc').textContent = pyrData[id].desc;
+        document.getElementById('pyrFact').textContent = pyrData[id].fact;
+        sfx.click();
+      });
+    });
+
+    /* =========================================
+       5. שקף 3: תהליך החניטה
+       ========================================= */
+    const mummySteps = {
+      1: {
+        title: 'שלב 1: ניקוי וטהרה',
+        desc: 'המצרים העתיקים האמינו שצריך לשמור על הגוף שלם כדי שהנשמה תוכל לחיות לנצח. השלב הראשון היה ניקוי יסודי של הגוף במים ריחניים מנהר הנילוס.',
+        fact: '⏳ כל תהליך החניטה נמשך כ-70 ימים שלמים!',
+        svg: `<svg width="150" height="150" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46" fill="#e0f2fe" stroke="#1d4e89" stroke-width="3"/>
+          <path d="M60 26 Q86 58 60 88 Q34 58 60 26 Z" fill="#2a9d8f"/>
+          <path d="M48 64 Q60 76 72 64" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      2: {
+        title: 'שלב 2: כדי הקנופ',
+        desc: 'חלק מהאיברים הפנימיים הוצאו בזהירות ונשמרו ב-4 כדים מיוחדים ומקושטים שנקראו "כדי קנופ", עם מכסים בצורת שומרים קדושים.',
+        fact: '🏺 את הלב השאירו בגוף כי האמינו שהוא מרכז החשיבה והרגש!',
+        svg: `<svg width="150" height="150" viewBox="0 0 140 120">
+          <rect x="24" y="46" width="28" height="52" rx="8" fill="#c86b38" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="38" cy="38" r="10" fill="#e6c67c" stroke="#7c2d12" stroke-width="2"/>
+          <rect x="60" y="46" width="28" height="52" rx="8" fill="#2a9d8f" stroke="#134e4a" stroke-width="2.5"/>
+          <circle cx="74" cy="38" r="10" fill="#e6c67c" stroke="#134e4a" stroke-width="2"/>
+          <rect x="96" y="46" width="28" height="52" rx="8" fill="#1d4e89" stroke="#163a66" stroke-width="2.5"/>
+          <circle cx="110" cy="38" r="10" fill="#e6c67c" stroke="#163a66" stroke-width="2"/>
+        </svg>`
+      },
+      3: {
+        title: 'שלב 3: ייבוש במלח נטרון',
+        desc: 'את הגוף כיסו לגמרי במלח טבעי בשם "נטרון" שסופג לחות ומייבש את הגוף כדי שלא יתקלקל במשך אלפי שנים.',
+        fact: '🧂 הגוף היה מכוסה במלח נטרון במשך כ-40 ימים!',
+        svg: `<svg width="150" height="150" viewBox="0 0 120 120">
+          <path d="M18 88 L42 36 L78 36 L102 88 Z" fill="#f8fafc" stroke="#1d4e89" stroke-width="3"/>
+          <circle cx="50" cy="60" r="4" fill="#e6c67c"/>
+          <circle cx="68" cy="68" r="4" fill="#2a9d8f"/>
+          <circle cx="58" cy="78" r="3" fill="#c86b38"/>
+          <circle cx="62" cy="50" r="3" fill="#1d4e89"/>
+        </svg>`
+      },
+      4: {
+        title: 'שלב 4: עטיפה בתחבושות פשתן',
+        desc: 'לאחר הייבוש עטפו את הגוף במאות מטרים של רצועות פשתן דקות, ובין השכבות הניחו קמעות קטנים למזל ולהגנה.',
+        fact: '🩹 התחבושות שמרו על המומיה שלמה ומוגנת בתוך הקבר.',
+        svg: `<svg width="150" height="150" viewBox="0 0 120 120">
+          <rect x="38" y="18" width="44" height="84" rx="22" fill="#f5e6c8" stroke="#b07d2b" stroke-width="3"/>
+          <line x1="40" y1="36" x2="80" y2="42" stroke="#c8a972" stroke-width="3"/>
+          <line x1="40" y1="52" x2="80" y2="48" stroke="#c8a972" stroke-width="3"/>
+          <line x1="40" y1="68" x2="80" y2="74" stroke="#c8a972" stroke-width="3"/>
+          <line x1="40" y1="84" x2="80" y2="80" stroke="#c8a972" stroke-width="3"/>
+        </svg>`
+      },
+      5: {
+        title: 'שלב 5: מסכת זהב וסרקופג',
+        desc: 'על פני הפרעה הניחו מסכת זהב מפוארת, ואז הכניסו את המומיה לארון קבורה מעוטר וצבעוני בשם "סרקופג".',
+        fact: '👑 מסכת הזהב של תות ענח\' אמון שוקלת כ-11 קילוגרמים!',
+        svg: `<svg width="150" height="150" viewBox="0 0 120 120">
+          <path d="M28 96 L34 38 Q60 12 86 38 L92 96 Z" fill="#1d4e89" stroke="#f4b942" stroke-width="4"/>
+          <ellipse cx="60" cy="54" rx="18" ry="22" fill="#f4b942"/>
+          <rect x="44" y="80" width="32" height="10" rx="3" fill="#2a9d8f"/>
+        </svg>`
+      }
+    };
+
+    function renderMummyStep(step) {
+      const s = mummySteps[step];
+      document.getElementById('mummySvgBox').innerHTML = s.svg;
+      document.getElementById('mummyTitle').textContent = s.title;
+      document.getElementById('mummyDesc').textContent = s.desc;
+      document.getElementById('mummyFact').textContent = s.fact;
+      document.querySelectorAll('.mummy-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.mummy) === step));
+    }
+
+    document.querySelectorAll('.mummy-tab').forEach(tab => {
+      tab.addEventListener('click', () => { renderMummyStep(Number(tab.dataset.mummy)); sfx.click(); });
+    });
+    renderMummyStep(1);
+
+    /* =========================================
+       6. שקף 4: כתב החרטומים וכרטוש אינטראקטיבי
+       ========================================= */
+    const glyphs = [
+      { id: 'sun', emoji: '☀️', name: 'שמש', desc: 'סמל השמש החזקה של מצרים העתיקה. השמש סימלה אור, חום, חיים וגדילה.' },
+      { id: 'eye', emoji: '👁️', name: 'עין הורוס', desc: 'עין מיוחדת שסימלה בריאות, שמירה והגנה מפני סכנות.' },
+      { id: 'water', emoji: '〰️', name: 'מים / נילוס', desc: 'קווים גליים שסימלו את נהר הנילוס, גלים, חיים וצמיחה.' },
+      { id: 'bird', emoji: '𓅓', fallback: '🦅', name: 'ציפור', desc: 'ציפורים הופיעו המון בכתב החרטומים וייצגו צלילים שונים וגם חופש.' },
+      { id: 'scarab', emoji: '🪲', name: 'חרפושית (סקרב)', desc: 'סמל עתיק למזל טוב, התחדשות וכוח — הופיע בתכשיטים וקמעות רבים.' },
+      { id: 'ankh', emoji: '☥', name: 'ענח\' (חיים)', desc: 'סמל החיים המצרי המפורסם! פירוש השם "תות ענח\' אמון" קשור לסמל החיים.' }
+    ];
+
+    const glyphGrid = document.getElementById('glyphGrid');
+    const cartoucheStrip = document.getElementById('cartoucheStrip');
+    const cartoucheMeaning = document.getElementById('cartoucheMeaning');
+    let chosenGlyphs = [];
+
+    glyphGrid.innerHTML = glyphs.map((g, idx) => `
+      <button type="button" class="glyph-card ${idx === 0 ? 'active' : ''}" data-gidx="${idx}">
+        <span style="font-size:2rem;">${g.fallback || g.emoji}</span>
+        <span class="glyph-name">${g.name}</span>
+      </button>
+    `).join('');
+
+    function updateCartouche() {
+      if (chosenGlyphs.length === 0) {
+        cartoucheStrip.innerHTML = '<span style="font-size:0.98rem; color:#6b7280; font-weight:700;">לחצו על סמלים למעלה כדי להוסיף אותם לכאן...</span>';
+        cartoucheMeaning.textContent = '';
+        return;
+      }
+      cartoucheStrip.innerHTML = chosenGlyphs.map(g => `<span>${g.fallback || g.emoji}</span>`).join('');
+      cartoucheMeaning.textContent = 'המסר שלך: ' + chosenGlyphs.map(g => g.name).join(' • ');
+    }
+
+    glyphGrid.querySelectorAll('.glyph-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const g = glyphs[Number(card.dataset.gidx)];
+        glyphGrid.querySelectorAll('.glyph-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        document.getElementById('glyphTitle').textContent = `${g.fallback || g.emoji} ${g.name}`;
+        document.getElementById('glyphDesc').textContent = g.desc;
+        if (chosenGlyphs.length < 6) chosenGlyphs.push(g);
+        updateCartouche();
+        sfx.click();
+      });
+    });
+
+    document.getElementById('clearCartoucheBtn').addEventListener('click', () => {
+      chosenGlyphs = [];
+      updateCartouche();
+      sfx.click();
+    });
+
+    /* =========================================
+       7. שקף 5: כרטיסיות מתהפכות (תות ענח' אמון)
+       ========================================= */
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+        sfx.click();
+      });
+    });
+
+    /* =========================================
+       8. שקף 6: חידון הסיכום (5 שאלות)
+       ========================================= */
+    const quizQuestions = [
+      {
+        q: 'איזה נהר ענק איפשר למצרים העתיקה לגדול ולפרוח במדבר?',
+        options: ['הנילוס', 'הירדן', 'האמזונאס', 'התמזה'],
+        correct: 0,
+        explain: 'כל הכבוד! נהר הנילוס השקה את האדמות ואיפשר למצרים לגדל מזון ולבנות את הממלכה.'
+      },
+      {
+        q: 'למה המצרים העתיקים בנו את הפירמידות הענקיות?',
+        options: ['כבתי ספר', 'כקברים מפוארים לפרעונים', 'כמגרשי ספורט', 'כשוקי בגדים'],
+        correct: 1,
+        explain: 'מצוין! הפירמידות שימשו כקברים מלכותיים לפרעונים למסעם אל הנצח.'
+      },
+      {
+        q: 'באיזה מלח טבעי השתמשו המצרים כדי לייבש את הגוף בתהליך החניטה?',
+        options: ['מלח ים רגיל', 'סוכר לבן', 'מלח נטרון', 'חול ים'],
+        correct: 2,
+        explain: 'נהדר! מלח הנטרון ספג את הלחות ושמר על הגוף שלם במשך אלפי שנים.'
+      },
+      {
+        q: 'מה עזרה "אבן רוזטה" לחוקרים לגלות?',
+        options: ['איפה נמצא קבר הפרעה', 'איך מפענחים את כתב החרטומים', 'איך לבנות פירמידה', 'איך מכינים מלח נטרון'],
+        correct: 1,
+        explain: 'נכון מאוד! על אבן רוזטה הופיע אותו טקסט ב-3 שפות, וכך פוענח כתב החרטומים!'
+      },
+      {
+        q: 'מה אומר המדע על "קללת הפרעונים" של קבר תות ענח\' אמון?',
+        options: ['שיש רוח רפאים בקבר', 'שאין קללה — זה נגרם מעובש, צירופי מקרים והתלהבות העיתונים', 'שכולם חייבים להתחפש למומיה', 'שהזהב בקבר היה מקולל'],
+        correct: 1,
+        explain: 'בדיוק! המדע מסביר שאין שום קללה — ורוב הארכאולוגים שנכנסו לקבר חיו עוד שנים רבות!'
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+    const quizBox = document.getElementById('quizBox');
+
+    function renderQuestion() {
+      answered = false;
+      const item = quizQuestions[qIndex];
+      quizBox.innerHTML = `
+        <div class="quiz-meta">
+          <span>שאלה ${qIndex + 1} מתוך ${quizQuestions.length}</span>
+          <span class="quiz-score-pill">ניקוד: ${score}</span>
+        </div>
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `<button type="button" class="quiz-opt" data-idx="${idx}">${opt}</button>`).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-next-wrap" id="quizNextWrap"></div>
+      `;
+      quizBox.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      const item = quizQuestions[qIndex];
+      const buttons = quizBox.querySelectorAll('.quiz-opt');
+      const feedback = document.getElementById('quizFeedback');
+      const nextWrap = document.getElementById('quizNextWrap');
+
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.correct) b.classList.add('correct');
+        else if (i === selectedIdx) b.classList.add('wrong');
+      });
+
+      if (selectedIdx === item.correct) {
+        score++;
+        sfx.correct();
+        feedback.className = 'quiz-feedback show good';
+        feedback.textContent = '🎉 ' + item.explain;
+      } else {
+        sfx.wrong();
+        feedback.className = 'quiz-feedback show bad';
+        feedback.textContent = 'לא נורא! התשובה הנכונה היא: ' + item.options[item.correct] + '. ' + item.explain;
+      }
+
+      const isLast = qIndex === quizQuestions.length - 1;
+      nextWrap.innerHTML = `<button type="button" class="btn-primary" id="quizContinueBtn">${isLast ? 'לצפייה בציון הסופי 🏆' : 'לשאלה הבאה ⬅️'}</button>`;
+      document.getElementById('quizContinueBtn').addEventListener('click', () => {
+        if (isLast) renderResults();
+        else { qIndex++; renderQuestion(); }
+      });
+    }
+
+    function renderResults() {
+      sfx.fanfare();
+      let drops = '';
+      for (let i = 0; i < 18; i++) {
+        const left = (i * 5.8) % 100;
+        const delay = (i * 0.21) % 2.8;
+        drops += `<svg class="scarab-drop" style="left:${left}%; animation-delay:${delay}s;" width="24" height="24" viewBox="0 0 32 32">
+          <ellipse cx="16" cy="17" rx="9" ry="11" fill="${i % 2 === 0 ? '#f4b942' : '#2a9d8f'}" stroke="#163a66" stroke-width="2"/>
+          <circle cx="16" cy="6" r="4" fill="#163a66"/>
+        </svg>`;
+      }
+      const msg = score === quizQuestions.length
+        ? 'מדהים! אתם חוקרי מצרים העתיקה אמיתיים! 👑'
+        : score >= 3
+        ? 'עבודה נהדרת! למדתם המון סודות מרתקים על הפירמידות והפרעונים!'
+        : 'כל הכבוד שניסיתם! אפשר ללחוץ ולשחק שוב.';
+
+      quizBox.innerHTML = `
+        <div class="confetti-layer" aria-hidden="true">${drops}</div>
+        <div class="quiz-result">
+          <div class="result-emoji">${score === quizQuestions.length ? '🏆🪲' : '🎉'}</div>
+          <div class="result-score">${score} מתוך ${quizQuestions.length}</div>
+          <p class="result-msg">${msg}</p>
+          <button type="button" class="btn-primary" id="restartQuizBtn">שחק שוב 🔄</button>
+        </div>
+      `;
+      document.getElementById('restartQuizBtn').addEventListener('click', () => {
+        qIndex = 0; score = 0; sfx.click(); renderQuestion();
+      });
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>

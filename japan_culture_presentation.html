@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מסע אל תרבות יפן | היסטוריה ותרבות ליסודי</title>
+  <style>
+    /* =========================================
+       1. הגדרות צבעים, טיפוגרפיה ובסיס (Design Tokens)
+       ========================================= */
+    :root {
+      --bg-cream: #fffaf5;
+      --bg-sky: #eef6ff;
+      --card-bg: #ffffff;
+      --indigo: #1e2952;
+      --indigo-light: #36457a;
+      --torii-red: #e03e36;
+      --torii-red-dark: #b92b24;
+      --sakura-pink: #ffb7c5;
+      --sakura-light: #ffeef2;
+      --sakura-deep: #d95d7a;
+      --bamboo-green: #2f9e66;
+      --bamboo-light: #e6f7ee;
+      --gold: #f59e0b;
+      --gold-light: #fef3c7;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --border-soft: #e5e7eb;
+      --shadow-card: 0 10px 30px rgba(30, 41, 82, 0.08);
+      --shadow-btn: 0 6px 14px rgba(30, 41, 82, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --header-h: 74px;
+      --footer-h: 76px;
+      --font-sans: "Segoe UI", "Arial Hebrew", "Heebo", "Rubik", Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, #fff5f7 0%, #f0f7ff 50%, #fffaf2 100%);
+      color: var(--text-main);
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    /* התאמה להפחתת תנועה */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =========================================
+       2. כותרת עליונה קבועה (Header)
+       ========================================= */
+    .app-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: var(--header-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--sakura-pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(30, 41, 82, 0.06);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--sakura-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--sakura-pink);
+    }
+
+    .brand-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .series-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--torii-red);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lesson-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--indigo);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .slide-indicator {
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 3px 10px rgba(30, 41, 82, 0.2);
+      white-space: nowrap;
+    }
+
+    .sound-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--indigo);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sound-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--indigo);
+      background: #f8fafc;
+    }
+
+    .sound-btn.muted {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: var(--torii-red);
+    }
+
+    /* פס התקדמות עליון צמוד להדר */
+    .progress-track {
+      position: fixed;
+      top: var(--header-h);
+      right: 0;
+      left: 0;
+      height: 6px;
+      background: rgba(255, 183, 197, 0.28);
+      z-index: 99;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--torii-red), var(--sakura-deep), var(--indigo));
+      border-radius: 0 0 0 6px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================
+       3. אזור השקפים המרכזי (Slides Viewport)
+       ========================================= */
+    .slides-viewport {
+      position: fixed;
+      top: calc(var(--header-h) + 6px);
+      bottom: var(--footer-h);
+      right: 0;
+      left: 0;
+      overflow: hidden;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 16px 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(255, 183, 197, 0.45);
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-40px) scale(0.98);
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide.exit-right {
+      transform: translateX(40px) scale(0.98);
+    }
+
+    .slide-header {
+      text-align: center;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: var(--sakura-light);
+      color: var(--sakura-deep);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+      border: 1px solid var(--sakura-pink);
+    }
+
+    .slide-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      font-weight: 900;
+      color: var(--indigo);
+      line-height: 1.25;
+    }
+
+    .slide-subtitle {
+      font-size: clamp(0.98rem, 1.4vw, 1.15rem);
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* =========================================
+       4. שקף 1: סצנת יפן אינטראקטיבית
+       ========================================= */
+    .scene-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 3px solid #dbeafe;
+      background: #e0f2fe;
+      box-shadow: inset 0 0 20px rgba(30, 41, 82, 0.05);
+    }
+
+    .japan-scene-svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      display: block;
+    }
+
+    .hotspot {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot:hover {
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95));
+      transform: scale(1.06);
+    }
+
+    .pulse-ring {
+      animation: pulseRing 2s infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(0.9); opacity: 0; }
+    }
+
+    .info-card-panel {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fff9fb, #f0f9ff);
+      border: 2px solid var(--sakura-pink);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 78px;
+      box-shadow: 0 4px 12px rgba(30, 41, 82, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    .info-card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .info-card-content h3 {
+      font-size: 1.15rem;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    .info-card-content p {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .hotspot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chip-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      border-color: var(--indigo);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       5. שקף 2: כרטיסיות מתהפכות (לבוש ומנהגים)
+       ========================================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 290px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(30, 41, 82, 0.08);
+      border: 2px solid transparent;
+    }
+
+    .flip-front {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+      border-color: var(--sakura-pink);
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-light) 100%);
+      color: #fff;
+      transform: rotateY(180deg);
+      justify-content: center;
+      gap: 12px;
+      border-color: var(--indigo);
+    }
+
+    .flip-svg-box {
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-sky);
+      border-radius: 50%;
+      padding: 10px;
+    }
+
+    .flip-front h3 {
+      font-size: 1.2rem;
+      color: var(--indigo);
+      font-weight: 800;
+    }
+
+    .flip-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--sakura-deep);
+      background: var(--sakura-light);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .flip-back h3 {
+      font-size: 1.15rem;
+      color: var(--sakura-pink);
+    }
+
+    .flip-back p {
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       6. שקף 3: סימולציית אוריגמי (עגור יפני)
+       ========================================= */
+    .origami-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .origami-stage {
+      background: linear-gradient(145deg, #fff5f7, #f0f9ff);
+      border: 3px dashed var(--sakura-pink);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      position: relative;
+    }
+
+    .origami-svg {
+      width: 240px;
+      height: 240px;
+      overflow: visible;
+    }
+
+    .fold-part {
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .origami-steps {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      flex: 1;
+      min-width: 82px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #fff;
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-btn:hover {
+      border-color: var(--torii-red);
+      transform: translateY(-2px);
+    }
+
+    .step-btn.active {
+      background: var(--torii-red);
+      color: #fff;
+      border-color: var(--torii-red);
+      box-shadow: 0 6px 14px rgba(224, 62, 54, 0.28);
+    }
+
+    .origami-info-box {
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(30, 41, 82, 0.05);
+    }
+
+    .origami-info-box h3 {
+      color: var(--indigo);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .origami-info-box p {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .sakura-fact-banner {
+      background: var(--sakura-light);
+      border-right: 5px solid var(--sakura-deep);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      color: var(--indigo);
+    }
+
+    /* =========================================
+       7. שקף 4: טעמים מיפן (מגש אוכל אינטראקטיבי)
+       ========================================= */
+    .food-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .wooden-tray {
+      background: linear-gradient(145deg, #d6a36e, #b87f47);
+      border: 6px solid #8c5a2b;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.25), 0 10px 24px rgba(140, 90, 43, 0.25);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .dish-item {
+      background: #fffdf9;
+      border-radius: 18px;
+      padding: 14px;
+      border: 3px solid transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    .dish-item:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .dish-item.active {
+      border-color: var(--torii-red);
+      background: #fff7f5;
+      box-shadow: 0 0 0 4px rgba(224, 62, 54, 0.22), 0 8px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .dish-item span {
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--indigo);
+    }
+
+    .food-details-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fffaf2 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .food-details-card h3 {
+      font-size: 1.45rem;
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .food-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .food-tag {
+      background: var(--gold-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .food-details-card p {
+      font-size: 1.04rem;
+      line-height: 1.55;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       8. שקף 5: מסורת מול חדשנות (מתג/השוואה)
+       ========================================= */
+    .toggle-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .era-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: var(--radius-pill);
+      padding: 5px;
+      gap: 6px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .era-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .era-btn.active {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(30, 41, 82, 0.25);
+    }
+
+    .era-btn.active.modern {
+      background: var(--torii-red);
+      box-shadow: 0 4px 12px rgba(224, 62, 54, 0.28);
+    }
+
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+    }
+
+    .contrast-card {
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      transition: all 0.35s ease;
+      box-shadow: 0 8px 20px rgba(30, 41, 82, 0.06);
+    }
+
+    .contrast-card.modern-theme {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border-color: #93c5fd;
+    }
+
+    .contrast-card.tradition-theme {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff4f6 100%);
+      border-color: var(--sakura-pink);
+    }
+
+    .contrast-svg-box {
+      width: 150px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contrast-card h3 {
+      font-size: 1.3rem;
+      color: var(--indigo);
+    }
+
+    .contrast-card p {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .bullet-anim {
+      animation: bulletZoom 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bulletZoom {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-10px); }
+    }
+
+    /* =========================================
+       9. שקף 6: חידון סיכום אינטראקטיבי
+       ========================================= */
+    .quiz-box {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px solid #dbeafe;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(30, 41, 82, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      color: var(--indigo);
+      font-size: 0.96rem;
+    }
+
+    .quiz-score-pill {
+      background: var(--bamboo-light);
+      color: var(--bamboo-green);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid #86efac;
+    }
+
+    .quiz-question {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .quiz-opt {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border-soft);
+      background: #f8fafc;
+      color: var(--text-main);
+      font-size: 1.04rem;
+      font-weight: 700;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--indigo);
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .quiz-opt.correct {
+      background: var(--bamboo-light);
+      border-color: var(--bamboo-green);
+      color: #14532d;
+    }
+
+    .quiz-opt.wrong {
+      background: #fee2e2;
+      border-color: var(--torii-red);
+      color: #7f1d1d;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.good {
+      background: var(--bamboo-light);
+      border: 2px solid var(--bamboo-green);
+      color: #14532d;
+    }
+
+    .quiz-feedback.bad {
+      background: #fff1f2;
+      border: 2px solid #fda4af;
+      color: #881337;
+    }
+
+    .quiz-next-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--torii-red), var(--torii-red-dark));
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(224, 62, 54, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 16px 8px;
+      position: relative;
+    }
+
+    .result-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+    }
+
+    .result-score {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--indigo);
+      margin-bottom: 8px;
+    }
+
+    .result-msg {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .petal-confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 14px;
+      height: 14px;
+      background: var(--sakura-pink);
+      border-radius: 70% 0 70% 0;
+      opacity: 0.9;
+      animation: fallDown 3.5s linear infinite;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(360px) rotate(360deg); opacity: 0.1; }
+    }
+
+    /* =========================================
+       10. סרגל ניווט תחתון (Footer)
+       ========================================= */
+    .app-footer {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: var(--footer-h);
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 2px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--indigo);
+      background: #fff;
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.primary {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-btn);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .dots-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--indigo);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+
+    .dot.active {
+      width: 34px;
+      border-radius: var(--radius-pill);
+      background: var(--torii-red);
+      border-color: var(--torii-red);
+    }
+
+    /* =========================================
+       11. רספונסיביות למסכים קטנים וטאבלטים
+       ========================================= */
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .flip-card {
+        height: 230px;
+      }
+      .origami-layout, .food-layout, .contrast-grid {
+        grid-template-columns: 1fr;
+      }
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-header {
+        padding: 0 12px;
+      }
+      .lesson-title {
+        font-size: 1.02rem;
+      }
+      .slide-indicator {
+        font-size: 0.82rem;
+        padding: 6px 10px;
+      }
+      .slide {
+        inset: 10px 10px;
+        padding: 16px;
+      }
+      .app-footer {
+        padding: 0 12px;
+      }
+      .nav-btn {
+        padding: 8px 14px;
+        font-size: 0.92rem;
+      }
+      .dot {
+        width: 11px;
+        height: 11px;
+      }
+      .dot.active {
+        width: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- כותרת עליונה קבועה בכל השקפים -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" fill="#e03e36"/>
+          <path d="M12 44 Q32 24 52 44" fill="#ffffff" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="brand-texts">
+        <span class="series-name">היסטוריה ותרבות ליסודי</span>
+        <span class="lesson-title">מסע אל תרבות יפן</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <div class="slide-indicator" id="slideIndicator">שקף 1 מתוך 6</div>
+      <button class="sound-btn" id="soundToggle" type="button" aria-label="הפעלה או השתקה של צלילים" title="הפעלה/השתקת צלילים">🔊</button>
+    </div>
+  </header>
+
+  <!-- פס התקדמות -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- אזור השקפים -->
+  <main class="slides-viewport" id="slidesViewport">
+
+    <!-- שקף 1: הצגה כללית ואיור לחיץ -->
+    <section class="slide active" data-slide="0" aria-label="שקף 1: ברוכים הבאים ליפן">
+      <div class="slide-header">
+        <span class="slide-badge">שקף פתיחה</span>
+        <h1 class="slide-title">ברוכים הבאים ליפן – ארץ השמש העולה!</h1>
+        <p class="slide-subtitle">לחצו על הציורים בתמונה כדי לגלות סודות מרתקים על יפן</p>
+      </div>
+      <div class="slide-body">
+        <div class="scene-wrapper">
+          <svg class="japan-scene-svg" viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#bae6fd"/>
+                <stop offset="65%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#ffe4e6"/>
+              </linearGradient>
+              <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#2563eb"/>
+              </linearGradient>
+            </defs>
+
+            <!-- שמיים ומים -->
+            <rect width="900" height="270" fill="url(#skyGrad)"/>
+            <rect y="270" width="900" height="80" fill="url(#waterGrad)"/>
+            <!-- גלים עדינים -->
+            <path d="M40 295 Q80 285 120 295 T200 295" stroke="#bfdbfe" stroke-width="4" fill="none" opacity="0.6"/>
+            <path d="M580 315 Q630 305 680 315 T780 315" stroke="#bfdbfe" stroke-width="4" fill="none" opacity="0.6"/>
+
+            <!-- שמש עולה -->
+            <g class="hotspot" data-spot="sun" role="button" tabindex="0" aria-label="השמש העולה">
+              <circle cx="450" cy="120" r="64" fill="#ef4444" opacity="0.92"/>
+              <circle cx="450" cy="120" r="76" fill="none" stroke="#ef4444" stroke-width="3" class="pulse-ring"/>
+            </g>
+
+            <!-- הר פוג'י -->
+            <g class="hotspot" data-spot="fuji" role="button" tabindex="0" aria-label="הר פוג'י">
+              <polygon points="210,270 450,82 690,270" fill="#334155"/>
+              <polygon points="392,128 450,82 508,128 485,146 465,134 450,152 430,136 412,148" fill="#ffffff"/>
+              <circle cx="450" cy="175" r="14" fill="rgba(255,255,255,0.28)" class="pulse-ring"/>
+            </g>
+
+            <!-- שער טורי (Torii) -->
+            <g class="hotspot" data-spot="torii" role="button" tabindex="0" aria-label="שער טורי">
+              <rect x="652" y="176" width="16" height="94" fill="#dc2626"/>
+              <rect x="752" y="176" width="16" height="94" fill="#dc2626"/>
+              <rect x="628" y="160" width="164" height="16" rx="4" fill="#b91c1c"/>
+              <path d="M620 156 Q710 172 800 156 L806 144 Q710 158 614 144 Z" fill="#dc2626"/>
+              <rect x="638" y="192" width="144" height="10" rx="2" fill="#dc2626"/>
+              <rect x="700" y="170" width="20" height="24" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+            </g>
+
+            <!-- עץ סאקורה (דובדבן) -->
+            <g class="hotspot" data-spot="sakura" role="button" tabindex="0" aria-label="פריחת הדובדבן - סאקורה">
+              <path d="M130 270 Q135 220 115 180 Q135 200 155 185 Q145 220 155 270 Z" fill="#6b4226"/>
+              <circle cx="115" cy="160" r="46" fill="#ffb7c5"/>
+              <circle cx="165" cy="150" r="42" fill="#ffc8d3"/>
+              <circle cx="140" cy="120" r="38" fill="#ffa3b5"/>
+              <circle cx="195" cy="175" r="28" fill="#ffb7c5"/>
+              <circle cx="88" cy="180" r="26" fill="#ffd6de"/>
+              <!-- עלי כותרת נושרים -->
+              <ellipse cx="215" cy="215" rx="6" ry="4" fill="#ffa3b5" transform="rotate(25 215 215)"/>
+              <ellipse cx="80" cy="230" rx="5" ry="3" fill="#ffb7c5" transform="rotate(-20 80 230)"/>
+            </g>
+
+            <!-- רכבת השינקנסן (רכבת הקליע) -->
+            <g class="hotspot" data-spot="train" role="button" tabindex="0" aria-label="רכבת השינקנסן">
+              <rect x="250" y="246" width="330" height="26" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <path d="M580 246 L635 262 Q646 266 640 272 L580 272 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+              <rect x="250" y="260" width="380" height="6" fill="#2563eb"/>
+              <rect x="268" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="304" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="340" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="376" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="412" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="448" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="484" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <rect x="520" y="250" width="24" height="8" rx="2" fill="#1e293b"/>
+              <path d="M568 250 L595 256 L568 258 Z" fill="#1e293b"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hotspot-chips" aria-label="בחירה מהירה של פריטים בתמונה">
+          <button type="button" class="chip-btn active" data-spot="sun">☀️ השמש העולה</button>
+          <button type="button" class="chip-btn" data-spot="fuji">🗻 הר פוג'י</button>
+          <button type="button" class="chip-btn" data-spot="torii">⛩️ שער טורי</button>
+          <button type="button" class="chip-btn" data-spot="sakura">🌸 עץ סאקורה</button>
+          <button type="button" class="chip-btn" data-spot="train">🚄 רכבת השינקנסן</button>
+        </div>
+
+        <div class="info-card-panel" id="sceneInfoCard">
+          <div class="info-card-icon" id="sceneInfoIcon">☀️</div>
+          <div class="info-card-content">
+            <h3 id="sceneInfoTitle">ארץ השמש העולה</h3>
+            <p id="sceneInfoText">השם "יפן" פירושו "מקור השמש". יפן נמצאת במזרח הרחוק, ולכן השמש זורחת בה מוקדם מאוד בבוקר. העיגול האדום בדגל יפן מסמל את השמש!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 2: לבוש ומנהגים (כרטיסיות מתהפכות) -->
+    <section class="slide" data-slide="1" aria-label="שקף 2: לבוש ומנהגים">
+      <div class="slide-header">
+        <span class="slide-badge">מנהגים ולבוש מסורתי</span>
+        <h2 class="slide-title">איך מתלבשים ומתנהגים ביפן?</h2>
+        <p class="slide-subtitle">לחצו על כל כרטיסייה כדי להפוך אותה ולגלות את ההסבר</p>
+      </div>
+      <div class="slide-body">
+        <div class="cards-grid">
+          <!-- כרטיסייה 1: קימונו -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="כרטיסיית קימונו">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="88" height="88" viewBox="0 0 100 100">
+                    <path d="M25 22 L42 15 L50 28 L58 15 L75 22 L88 46 L72 52 L68 40 L68 88 L32 88 L32 40 L28 52 L12 46 Z" fill="#f472b6" stroke="#be185d" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M42 15 L50 38 L58 15" fill="none" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="31" y="48" width="38" height="14" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+                  </svg>
+                </div>
+                <h3>קימונו (Kimono)</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>בגד מסורתי חגיגי</h3>
+                <p>הקימונו הוא גלימה ארוכה וצבעונית עם שרוולים רחבים וחגורה רחבה בשם "אובי". היום לובשים אותו בעיקר בחגים, חתונות ואירועים מיוחדים!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- כרטיסייה 2: קידה -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="כרטיסיית קידה">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="88" height="88" viewBox="0 0 100 100">
+                    <circle cx="42" cy="30" r="14" fill="#fde68a" stroke="#1e2952" stroke-width="3"/>
+                    <path d="M35 45 L62 60 L58 84 L38 84 Z" fill="#60a5fa" stroke="#1e2952" stroke-width="3"/>
+                    <path d="M62 60 L74 84" stroke="#1e2952" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M26 24 Q20 34 26 42" fill="none" stroke="#e03e36" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3>קידה (Ojigi)</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>כבוד ונימוס</h3>
+                <p>במקום ללחוץ ידיים, היפנים קדים קידה קלה כשהם אומרים "שלום", "תודה" או "סליחה". זו הדרך להראות כבוד גדול לאדם שממול!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- כרטיסייה 3: חליצת נעליים -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="כרטיסיית חליצת נעליים">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="88" height="88" viewBox="0 0 100 100">
+                    <path d="M18 66 Q24 44 46 56 L50 68 L18 68 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                    <path d="M52 66 Q58 44 80 56 L84 68 L52 68 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                    <rect x="14" y="72" width="72" height="8" rx="4" fill="#d97706"/>
+                    <path d="M36 26 L64 26 L50 40 Z" fill="#2f9e66"/>
+                  </svg>
+                </div>
+                <h3>חליצת נעליים</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>בית נקי ונעים</h3>
+                <p>כשנכנסים לבית יפני, וגם להרבה בתי ספר ומסעדות, חולצים את הנעליים בכניסה (אזור שנקרא "גנקן") ונועלים נעלי בית נקיות!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- כרטיסייה 4: מקלות אכילה -->
+          <div class="flip-card" role="button" tabindex="0" aria-label="כרטיסיית מקלות אכילה">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-svg-box">
+                  <svg width="88" height="88" viewBox="0 0 100 100">
+                    <path d="M22 60 Q50 92 78 60 Z" fill="#f8fafc" stroke="#1e2952" stroke-width="3"/>
+                    <ellipse cx="50" cy="60" rx="28" ry="8" fill="#fef3c7" stroke="#1e2952" stroke-width="2"/>
+                    <line x1="20" y1="42" x2="84" y2="26" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="22" y1="50" x2="86" y2="40" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h3>מקלות אכילה (Hashi)</h3>
+                <span class="flip-hint">לחצו לגילוי 🔄</span>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>לאכול בלי מזלג</h3>
+                <p>ביפן אוכלים את רוב הארוחות בעזרת זוג מקלות אכילה דקים מעץ או במבוק. ילדים יפנים לומדים להשתמש בהם כבר בגיל צעיר מאוד!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 3: סימולציית אוריגמי ואמנות -->
+    <section class="slide" data-slide="2" aria-label="שקף 3: אוריגמי ואמנות">
+      <div class="slide-header">
+        <span class="slide-badge">אמנות הקיפול</span>
+        <h2 class="slide-title">אוריגמי: קסם מנייר אחד!</h2>
+        <p class="slide-subtitle">לחצו על השלבים כדי לראות איך דף נייר מרובע הופך לעגור יפני</p>
+      </div>
+      <div class="slide-body">
+        <div class="origami-layout">
+          <div class="origami-stage">
+            <svg class="origami-svg" id="origamiSvg" viewBox="0 0 240 240">
+              <!-- שלב 1: ריבוע -->
+              <g id="oriStep1" class="fold-part" style="opacity:1;">
+                <rect x="45" y="45" width="150" height="150" rx="4" fill="#ffb7c5" stroke="#d95d7a" stroke-width="4"/>
+                <line x1="45" y1="45" x2="195" y2="195" stroke="#ffffff" stroke-width="3" stroke-dasharray="8 6"/>
+              </g>
+              <!-- שלב 2: משולש -->
+              <g id="oriStep2" class="fold-part" style="opacity:0; transform:scale(0.85);">
+                <polygon points="40,175 120,55 200,175" fill="#ffa3b5" stroke="#d95d7a" stroke-width="4" stroke-linejoin="round"/>
+                <line x1="120" y1="55" x2="120" y2="175" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 5"/>
+              </g>
+              <!-- שלב 3: יהלום -->
+              <g id="oriStep3" class="fold-part" style="opacity:0; transform:scale(0.85);">
+                <polygon points="120,35 178,120 120,205 62,120" fill="#ff8fa3" stroke="#be123c" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="120,35 148,120 120,160 92,120" fill="#ffc8d3" opacity="0.8"/>
+              </g>
+              <!-- שלב 4: עגור יפני -->
+              <g id="oriStep4" class="fold-part" style="opacity:0; transform:scale(0.85);">
+                <!-- כנף אחורית -->
+                <polygon points="118,125 60,65 135,105" fill="#ff8fa3" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+                <!-- זנב -->
+                <polygon points="110,145 48,185 88,125" fill="#ffa3b5" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+                <!-- גוף -->
+                <polygon points="88,125 148,118 122,158" fill="#ffb7c5" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+                <!-- צוואר וראש -->
+                <polygon points="142,125 178,70 198,74 176,88 152,135" fill="#ffa3b5" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+                <!-- כנף קדמית -->
+                <polygon points="105,126 112,48 145,118" fill="#ffd6de" stroke="#be123c" stroke-width="3" stroke-linejoin="round"/>
+                <circle cx="179" cy="75" r="2.8" fill="#1e2952"/>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="origami-steps">
+              <button type="button" class="step-btn active" data-step="1">שלב 1</button>
+              <button type="button" class="step-btn" data-step="2">שלב 2</button>
+              <button type="button" class="step-btn" data-step="3">שלב 3</button>
+              <button type="button" class="step-btn" data-step="4">שלב 4</button>
+            </div>
+            <div class="origami-info-box">
+              <h3 id="oriTitle">שלב 1: מתחילים מדף מרובע</h3>
+              <p id="oriText">באוריגמי משתמשים בדף נייר מרובע אחד בלבד – בלי מספריים ובלי דבק! בוחרים צבע יפה ומסמנים קו קיפול באלכסון.</p>
+            </div>
+            <div class="sakura-fact-banner">
+              <strong>🌸 ידעתם?</strong> ביפן יש אמונה מקסימה שאומרת שמי שמקפל 1,000 עגורי אוריגמי מנייר זוכה לבקש משאלה מיוחדת שתתגשם!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 4: טעמים מיפן (אוכל יפני) -->
+    <section class="slide" data-slide="3" aria-label="שקף 4: אוכל יפני">
+      <div class="slide-header">
+        <span class="slide-badge">המטבח היפני</span>
+        <h2 class="slide-title">טעמים מיפן: מה יש על המגש?</h2>
+        <p class="slide-subtitle">לחצו על כל מנה כדי לגלות ממה היא עשויה</p>
+      </div>
+      <div class="slide-body">
+        <div class="food-layout">
+          <div class="wooden-tray">
+            <!-- סושי -->
+            <div class="dish-item active" data-food="sushi" role="button" tabindex="0" aria-label="סושי">
+              <svg width="96" height="72" viewBox="0 0 120 80">
+                <ellipse cx="42" cy="48" rx="26" ry="20" fill="#1e293b"/>
+                <ellipse cx="42" cy="44" rx="20" ry="14" fill="#ffffff"/>
+                <circle cx="38" cy="44" r="6" fill="#f97316"/>
+                <circle cx="48" cy="42" r="5" fill="#22c55e"/>
+                <ellipse cx="82" cy="52" rx="24" ry="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                <path d="M58 46 Q82 28 106 46 Q82 54 58 46 Z" fill="#fb7185"/>
+              </svg>
+              <span>סושי (Sushi)</span>
+            </div>
+
+            <!-- ראמן -->
+            <div class="dish-item" data-food="ramen" role="button" tabindex="0" aria-label="ראמן">
+              <svg width="96" height="72" viewBox="0 0 120 80">
+                <path d="M22 36 Q60 88 98 36 Z" fill="#e03e36" stroke="#991b1b" stroke-width="3"/>
+                <ellipse cx="60" cy="36" rx="38" ry="13" fill="#fde68a" stroke="#991b1b" stroke-width="2"/>
+                <path d="M36 38 Q46 30 56 38 T76 38" stroke="#f59e0b" stroke-width="4" fill="none"/>
+                <ellipse cx="44" cy="32" rx="9" ry="6" fill="#ffffff"/>
+                <circle cx="44" cy="32" r="3" fill="#f59e0b"/>
+                <circle cx="76" cy="32" r="5" fill="#22c55e"/>
+              </svg>
+              <span>ראמן (Ramen)</span>
+            </div>
+
+            <!-- קופסת בנטו -->
+            <div class="dish-item" data-food="bento" role="button" tabindex="0" aria-label="קופסת בנטו">
+              <svg width="96" height="72" viewBox="0 0 120 80">
+                <rect x="18" y="16" width="84" height="52" rx="8" fill="#1e293b" stroke="#dc2626" stroke-width="4"/>
+                <rect x="26" y="24" width="32" height="36" rx="4" fill="#ffffff"/>
+                <circle cx="42" cy="42" r="6" fill="#ef4444"/>
+                <rect x="64" y="24" width="30" height="16" rx="4" fill="#22c55e"/>
+                <rect x="64" y="44" width="30" height="16" rx="4" fill="#fbbf24"/>
+              </svg>
+              <span>בנטו (Bento)</span>
+            </div>
+
+            <!-- מוצ'י -->
+            <div class="dish-item" data-food="mochi" role="button" tabindex="0" aria-label="מוצ'י">
+              <svg width="96" height="72" viewBox="0 0 120 80">
+                <ellipse cx="60" cy="60" rx="42" ry="10" fill="#e2e8f0"/>
+                <ellipse cx="42" cy="48" rx="18" ry="14" fill="#ffb7c5" stroke="#f472b6" stroke-width="2"/>
+                <ellipse cx="78" cy="48" rx="18" ry="14" fill="#bbf7d0" stroke="#4ade80" stroke-width="2"/>
+                <ellipse cx="60" cy="36" rx="18" ry="14" fill="#fef08a" stroke="#facc15" stroke-width="2"/>
+              </svg>
+              <span>מוצ'י (Mochi)</span>
+            </div>
+          </div>
+
+          <div class="food-details-card" id="foodDetailsCard">
+            <h3 id="foodTitle">🍣 סושי (Sushi)</h3>
+            <div class="food-tag-row" id="foodTags">
+              <span class="food-tag">אורז</span>
+              <span class="food-tag">אצת נורי</span>
+              <span class="food-tag">ירקות / דג</span>
+            </div>
+            <p id="foodDesc">המנה המפורסמת ביותר מיפן! מכינים אותה מאורז מיוחד ומגולגל באצה ירוקה עם ירקות טריים כמו מלפפון ואבוקדו או דגים. הסושי כל כך צבעוני שהוא נראה כמו יצירת אמנות!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 5: מסורת מול חדשנות -->
+    <section class="slide" data-slide="4" aria-label="שקף 5: מסורת מול חדשנות">
+      <div class="slide-header">
+        <span class="slide-badge">ישן וחדש זה לצד זה</span>
+        <h2 class="slide-title">יפן המסורתית מול יפן העתידנית</h2>
+        <p class="slide-subtitle">החליפו במתג כדי לראות את השילוב המדהים ביפן</p>
+      </div>
+      <div class="slide-body">
+        <div class="toggle-container">
+          <div class="era-toggle" role="tablist" aria-label="בחירת תקופה ביפן">
+            <button type="button" class="era-btn active" id="btnTradition" role="tab" aria-selected="true">🏯 יפן המסורתית</button>
+            <button type="button" class="era-btn" id="btnModern" role="tab" aria-selected="false">🤖 יפן החדשנית</button>
+          </div>
+        </div>
+
+        <div class="contrast-grid" id="contrastGrid">
+          <!-- יתמלא ויתעדכן באמצעות JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- שקף 6: חידון סיכום אינטראקטיבי -->
+    <section class="slide" data-slide="5" aria-label="שקף 6: חידון סיכום">
+      <div class="slide-header">
+        <span class="slide-badge">חידון סיכום</span>
+        <h2 class="slide-title">בואו נבדוק מה גילינו על יפן!</h2>
+        <p class="slide-subtitle">בחרו את התשובה הנכונה בכל שאלה</p>
+      </div>
+      <div class="slide-body">
+        <div class="quiz-box" id="quizBox">
+          <!-- תוכן החידון נטען דינמית -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- סרגל ניווט תחתון -->
+  <footer class="app-footer">
+    <button type="button" class="nav-btn" id="prevBtn" disabled>
+      <span>➡️</span>
+      <span>הקודם</span>
+    </button>
+
+    <div class="dots-nav" id="dotsNav" aria-label="ניווט בין שקפים">
+      <button type="button" class="dot active" data-goto="0" aria-label="עבור לשקף 1"></button>
+      <button type="button" class="dot" data-goto="1" aria-label="עבור לשקף 2"></button>
+      <button type="button" class="dot" data-goto="2" aria-label="עבור לשקף 3"></button>
+      <button type="button" class="dot" data-goto="3" aria-label="עבור לשקף 4"></button>
+      <button type="button" class="dot" data-goto="4" aria-label="עבור לשקף 5"></button>
+      <button type="button" class="dot" data-goto="5" aria-label="עבור לשקף 6"></button>
+    </div>
+
+    <button type="button" class="nav-btn primary" id="nextBtn">
+      <span>הבא</span>
+      <span>⬅️</span>
+    </button>
+  </footer>
+
+  <script>
+    /* =========================================
+       1. מנוע צלילים מובנה (Web Audio API)
+       ========================================= */
+    let audioCtx = null;
+    let soundMuted = false;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.08, delay = 0) {
+      if (soundMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(520, 0.08, 'triangle', 0.06),
+      slide: () => { playTone(380, 0.09, 'sine', 0.05); playTone(480, 0.11, 'sine', 0.05, 0.06); },
+      correct: () => { playTone(523.25, 0.12, 'sine', 0.08); playTone(659.25, 0.12, 'sine', 0.08, 0.1); playTone(783.99, 0.2, 'sine', 0.08, 0.2); },
+      wrong: () => { playTone(260, 0.15, 'sawtooth', 0.05); playTone(200, 0.22, 'sawtooth', 0.05, 0.12); },
+      win: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.08, i * 0.11));
+      }
+    };
+
+    const soundToggle = document.getElementById('soundToggle');
+    soundToggle.addEventListener('click', () => {
+      soundMuted = !soundMuted;
+      soundToggle.textContent = soundMuted ? '🔇' : '🔊';
+      soundToggle.classList.toggle('muted', soundMuted);
+      if (!soundMuted) sfx.click();
+    });
+
+    /* =========================================
+       2. ניווט בין שקפים, מקלדת והחלקת אצבע
+       ========================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const progressFill = document.getElementById('progressFill');
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length || index === currentSlide) return;
+      const prev = currentSlide;
+      currentSlide = index;
+      slides[prev].classList.remove('active');
+      if (index > prev) slides[prev].classList.add('exit-right');
+      setTimeout(() => slides[prev].classList.remove('exit-right'), 450);
+
+      slides[currentSlide].classList.add('active');
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+      slideIndicator.textContent = `שקף ${currentSlide + 1} מתוך ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+      sfx.slide();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+    dots.forEach(dot => dot.addEventListener('click', () => goToSlide(Number(dot.dataset.goto))));
+
+    // מקשי חצים (מותאם ל-RTL: חץ שמאלה מתקדם קדימה, חץ ימינה חוזר אחורה)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide + 1);
+      else if (e.key === 'ArrowRight') goToSlide(currentSlide - 1);
+    });
+
+    // תמיכה בהחלקת אצבע במסך מגע
+    let touchStartX = 0;
+    const viewport = document.getElementById('slidesViewport');
+    viewport.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 65) {
+        if (diff > 0) goToSlide(currentSlide + 1); // החלקה ימינה ב-RTL -> הבא
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    /* =========================================
+       3. שקף 1: לוגיקת נקודות לחיצות בסצנת יפן
+       ========================================= */
+    const spotData = {
+      sun: {
+        icon: '☀️',
+        title: 'ארץ השמש העולה',
+        text: 'השם "יפן" פירושו "מקור השמש". יפן נמצאת במזרח הרחוק, ולכן השמש זורחת בה מוקדם מאוד בבוקר. העיגול האדום בדגל יפן מסמל את השמש!'
+      },
+      fuji: {
+        icon: '🗻',
+        title: "הר פוג'י (Mount Fuji)",
+        text: 'הר הגעש הגבוה והמפורסם ביותר ביפן! הוא מתנשא לגובה של 3,776 מטרים, ופסגתו המושלגת נראית כמו ציור מדהים.'
+      },
+      torii: {
+        icon: '⛩️',
+        title: 'שער טורי (Torii)',
+        text: 'שער אדום ומסורתי שמסמן את הכניסה למקדש שינטו ביפן. השערים האלו מסמלים את המעבר מהעולם הרגיל למקום שקט ומיוחד.'
+      },
+      sakura: {
+        icon: '🌸',
+        title: 'פריחת הדובדבן – סאקורה',
+        text: 'בכל אביב מתמלאת יפן בפרחי דובדבן ורודים ויפהפיים. משפחות וחברים יוצאים לפיקניק מתחת לעצים הפורחים ונהנים מהיופי של הטבע!'
+      },
+      train: {
+        icon: '🚄',
+        title: 'רכבת השינקנסן (Shinkansen)',
+        text: 'רכבת הקליע המהירה של יפן! היא נוסעת במהירות של עד 320 קמ"ש ומפורסמת בכך שהיא מגיעה תמיד בדיוק בזמן.'
+      }
+    };
+
+    function selectSpot(key) {
+      const info = spotData[key];
+      if (!info) return;
+      document.getElementById('sceneInfoIcon').textContent = info.icon;
+      document.getElementById('sceneInfoTitle').textContent = info.title;
+      document.getElementById('sceneInfoText').textContent = info.text;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.spot === key);
+      });
+      sfx.click();
+    }
+
+    document.querySelectorAll('[data-spot]').forEach(el => {
+      el.addEventListener('click', () => selectSpot(el.dataset.spot));
+    });
+
+    /* =========================================
+       4. שקף 2: כרטיסיות מתהפכות
+       ========================================= */
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('flipped');
+        sfx.click();
+      });
+    });
+
+    /* =========================================
+       5. שקף 3: סימולציית אוריגמי
+       ========================================= */
+    const oriStepsData = {
+      1: {
+        title: 'שלב 1: מתחילים מדף מרובע',
+        text: 'באוריגמי משתמשים בדף נייר מרובע אחד בלבד – בלי מספריים ובלי דבק! בוחרים צבע יפה ומסמנים קו קיפול באלכסון.'
+      },
+      2: {
+        title: 'שלב 2: מקפלים למשולש',
+        text: 'מקפלים את הדף לשניים לאורך האלכסון ומהדקים היטב באצבעות כדי לקבל משולש חד ונקי.'
+      },
+      3: {
+        title: 'שלב 3: יוצרים צורת יהלום',
+        text: 'פותחים ומקפלים את הפינות פנימה בעדינות כך שנוצרת צורת יהלום (מעוין) שממנה ייצאו הכנפיים, הראש והזנב.'
+      },
+      4: {
+        title: 'שלב 4: העגור מוכן לעוף!',
+        text: 'מושכים החוצה את הצוואר והזנב, פורשים את הכנפיים לצדדים – וקיבלתם עגור אוריגמי יפני קלאסי!'
+      }
+    };
+
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = Number(btn.dataset.step);
+        document.querySelectorAll('.step-btn').forEach(b => b.classList.toggle('active', b === btn));
+        [1, 2, 3, 4].forEach(i => {
+          const g = document.getElementById(`oriStep${i}`);
+          if (i === step) {
+            g.style.opacity = '1';
+            g.style.transform = 'scale(1)';
+          } else {
+            g.style.opacity = '0';
+            g.style.transform = 'scale(0.85)';
+          }
+        });
+        document.getElementById('oriTitle').textContent = oriStepsData[step].title;
+        document.getElementById('oriText').textContent = oriStepsData[step].text;
+        sfx.click();
+      });
+    });
+
+    /* =========================================
+       6. שקף 4: אוכל יפני
+       ========================================= */
+    const foodData = {
+      sushi: {
+        title: '🍣 סושי (Sushi)',
+        tags: ['אורז מיוחד', 'אצת נורי', 'ירקות או דג'],
+        desc: 'המנה המפורסמת ביותר מיפן! מכינים אותה מאורז מתובל ומגולגל באצה ירוקה עם ירקות טריים כמו מלפפון ואבוקדו או דגים. הסושי כל כך צבעוני שהוא נראה כמו יצירת אמנות!'
+      },
+      ramen: {
+        title: '🍜 ראמן (Ramen)',
+        tags: ['מרק חם', 'אטריות', 'ביצה וירקות'],
+        desc: 'מרק עשיר וטעים עם אטריות ארוכות, ירקות וביצה מבושלת. ביפן אוהבים לשאוב את האטריות בקול – וזה דווקא נחשב למחמאה לטבח!'
+      },
+      bento: {
+        title: '🍱 קופסת בנטו (Bento)',
+        tags: ['ארוחת צהריים', 'מסודרת בקופסה', 'בריאה וצבעונית'],
+        desc: 'קופסת אוכל אישית שילדים ומבוגרים לוקחים לבית הספר או לעבודה. הורים ביפן אוהבים לעצב את האורז והירקות בצורות חמודות של חיות או דמויות!'
+      },
+      mochi: {
+        title: '🍡 מוצ\'י (Mochi)',
+        tags: ['קינוח מתוק', 'בצק אורז רך', 'שלל טעמים'],
+        desc: 'קינוח יפני עגול, רך ומתוק שעשוי מאורז דביק. ממלאים אותו בתות, מנגו, שוקולד או גלידה – ומגישים אותו בעיקר בחגיגות השנה החדשה!'
+      }
+    };
+
+    document.querySelectorAll('.dish-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const key = item.dataset.food;
+        const info = foodData[key];
+        document.querySelectorAll('.dish-item').forEach(d => d.classList.toggle('active', d === item));
+        document.getElementById('foodTitle').textContent = info.title;
+        document.getElementById('foodTags').innerHTML = info.tags.map(t => `<span class="food-tag">${t}</span>`).join('');
+        document.getElementById('foodDesc').textContent = info.desc;
+        sfx.click();
+      });
+    });
+
+    /* =========================================
+       7. שקף 5: מסורת מול חדשנות
+       ========================================= */
+    const contrastData = {
+      tradition: [
+        {
+          theme: 'tradition-theme',
+          title: 'סמוראים וטירות עתיקות',
+          text: 'פעם הגנו על יפן לוחמים אמיצים בשם סמוראים שלבשו שריון מיוחד ושמרו על טירות עץ מרהיבות עם גגות מעוקלים.',
+          svg: `<svg width="130" height="105" viewBox="0 0 140 110">
+            <rect x="28" y="64" width="84" height="36" fill="#f8fafc" stroke="#1e2952" stroke-width="3"/>
+            <path d="M12 64 Q70 50 128 64 L118 48 Q70 36 22 48 Z" fill="#1e2952"/>
+            <rect x="44" y="34" width="52" height="20" fill="#f8fafc" stroke="#1e2952" stroke-width="3"/>
+            <path d="M30 36 Q70 22 110 36 L98 18 Q70 8 42 18 Z" fill="#e03e36"/>
+          </svg>`
+        },
+        {
+          theme: 'tradition-theme',
+          title: 'טקס התה המסורתי',
+          text: 'ביפן יש טקס שקט ומיוחד שבו מכינים תה ירוק מאבקה בשם "מאצ\'ה" ומגישים אותו בכבוד וברוגע לאורחים.',
+          svg: `<svg width="130" height="105" viewBox="0 0 140 110">
+            <path d="M36 52 Q70 100 104 52 Z" fill="#2f9e66" stroke="#14532d" stroke-width="3"/>
+            <ellipse cx="70" cy="52" rx="34" ry="10" fill="#86efac" stroke="#14532d" stroke-width="2"/>
+            <path d="M56 36 Q60 22 54 12" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M74 34 Q78 20 72 10" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>`
+        }
+      ],
+      modern: [
+        {
+          theme: 'modern-theme',
+          title: 'רובוטים וטכנולוגיה',
+          text: 'יפן היא אחת המדינות המתקדמות בעולם! מפתחים בה רובוטים חכמים שמסייעים בבתי חולים, מסעדות ובתים.',
+          svg: `<svg width="130" height="105" viewBox="0 0 140 110">
+            <rect x="42" y="28" width="56" height="44" rx="12" fill="#e0f2fe" stroke="#1e2952" stroke-width="3"/>
+            <circle cx="58" cy="48" r="7" fill="#38bdf8"/>
+            <circle cx="82" cy="48" r="7" fill="#38bdf8"/>
+            <rect x="56" y="62" width="28" height="4" rx="2" fill="#1e2952"/>
+            <line x1="70" y1="28" x2="70" y2="14" stroke="#1e2952" stroke-width="3"/>
+            <circle cx="70" cy="12" r="5" fill="#e03e36"/>
+            <rect x="50" y="76" width="40" height="24" rx="6" fill="#3b82f6" stroke="#1e2952" stroke-width="3"/>
+          </svg>`
+        },
+        {
+          theme: 'modern-theme',
+          title: 'רכבת הקליע (שינקנסן)',
+          text: 'במקום סוסים או כרכרות, היפנים טסים על פסי רכבת מהירים במיוחד שמחברים את כל הערים הגדולות בנוחות ובשקט.',
+          svg: `<svg class="bullet-anim" width="140" height="105" viewBox="0 0 150 110">
+            <rect x="14" y="46" width="90" height="30" rx="6" fill="#f8fafc" stroke="#1e2952" stroke-width="3"/>
+            <path d="M104 46 L142 66 Q146 72 138 76 L104 76 Z" fill="#f8fafc" stroke="#1e2952" stroke-width="3"/>
+            <rect x="14" y="62" width="124" height="6" fill="#2563eb"/>
+            <rect x="28" y="51" width="18" height="8" rx="2" fill="#1e2952"/>
+            <rect x="54" y="51" width="18" height="8" rx="2" fill="#1e2952"/>
+            <rect x="80" y="51" width="18" height="8" rx="2" fill="#1e2952"/>
+          </svg>`
+        }
+      ]
+    };
+
+    function renderEra(era) {
+      const grid = document.getElementById('contrastGrid');
+      grid.innerHTML = contrastData[era].map(card => `
+        <div class="contrast-card ${card.theme}">
+          <div class="contrast-svg-box">${card.svg}</div>
+          <h3>${card.title}</h3>
+          <p>${card.text}</p>
+        </div>
+      `).join('');
+      const isTrad = era === 'tradition';
+      document.getElementById('btnTradition').classList.toggle('active', isTrad);
+      document.getElementById('btnModern').classList.toggle('active', !isTrad);
+      document.getElementById('btnModern').classList.toggle('modern', !isTrad);
+      document.getElementById('btnTradition').setAttribute('aria-selected', isTrad);
+      document.getElementById('btnModern').setAttribute('aria-selected', !isTrad);
+    }
+
+    document.getElementById('btnTradition').addEventListener('click', () => { renderEra('tradition'); sfx.click(); });
+    document.getElementById('btnModern').addEventListener('click', () => { renderEra('modern'); sfx.click(); });
+    renderEra('tradition');
+
+    /* =========================================
+       8. שקף 6: חידון סיכום אינטראקטיבי
+       ========================================= */
+    const quizQuestions = [
+      {
+        q: 'מה הכינוי של יפן?',
+        options: ['ארץ המדבר הזהוב', 'ארץ השמש העולה', 'ארץ הקרח הצפוני', 'ארץ היערות הירוקים'],
+        correct: 1,
+        explain: 'כל הכבוד! השם "יפן" פירושו "מקור השמש", משום שהיא נמצאת במזרח הרחוק.'
+      },
+      {
+        q: 'מה נהוג לעשות כשנכנסים לבית יפני?',
+        options: ['להדליק פנס אדום', 'לחלוץ את הנעליים בכניסה', 'לשיר שיר ברכה', 'לשים כובע מיוחד'],
+        correct: 1,
+        explain: 'מצוין! ביפן חולצים נעליים בכניסה ("גנקן") כדי לשמור על הבית נקי ונעים.'
+      },
+      {
+        q: 'איזו אמנות יפנית מפורסמת משתמשת רק בדף נייר אחד בלי מספריים ודבק?',
+        options: ['אוריגמי', 'קליגרפיה', 'סושי', 'קימונו'],
+        correct: 0,
+        explain: 'נכון מאוד! אוריגמי היא אמנות קיפול הנייר, והצורה המפורסמת ביותר בה היא העגור.'
+      },
+      {
+        q: 'מהי רכבת השינקנסן?',
+        options: ['רכבת קיטור איטית', 'רכבת הקליע המהירה של יפן', 'רכבת הרים בפארק', 'רכבת משא מתחת לאדמה'],
+        correct: 1,
+        explain: 'נהדר! השינקנסן היא רכבת מהירה במיוחד שמגיעה עד 320 קמ"ש ותמיד בזמן.'
+      }
+    ];
+
+    let qIndex = 0;
+    let score = 0;
+    let answered = false;
+    const quizBox = document.getElementById('quizBox');
+
+    function renderQuestion() {
+      answered = false;
+      const item = quizQuestions[qIndex];
+      quizBox.innerHTML = `
+        <div class="quiz-meta">
+          <span>שאלה ${qIndex + 1} מתוך ${quizQuestions.length}</span>
+          <span class="quiz-score-pill">ניקוד: ${score}</span>
+        </div>
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button type="button" class="quiz-opt" data-idx="${idx}">${opt}</button>
+          `).join('')}
+        </div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div class="quiz-next-wrap" id="quizNextWrap"></div>
+      `;
+
+      quizBox.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+      });
+    }
+
+    function handleAnswer(selectedIdx) {
+      if (answered) return;
+      answered = true;
+      const item = quizQuestions[qIndex];
+      const buttons = quizBox.querySelectorAll('.quiz-opt');
+      const feedback = document.getElementById('quizFeedback');
+      const nextWrap = document.getElementById('quizNextWrap');
+
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.correct) b.classList.add('correct');
+        else if (i === selectedIdx) b.classList.add('wrong');
+      });
+
+      if (selectedIdx === item.correct) {
+        score++;
+        sfx.correct();
+        feedback.className = 'quiz-feedback show good';
+        feedback.textContent = '🎉 ' + item.explain;
+      } else {
+        sfx.wrong();
+        feedback.className = 'quiz-feedback show bad';
+        feedback.textContent = 'לא נורא! התשובה הנכונה היא: ' + item.options[item.correct] + '. ' + item.explain;
+      }
+
+      const isLast = qIndex === quizQuestions.length - 1;
+      nextWrap.innerHTML = `<button type="button" class="btn-primary" id="quizContinueBtn">${isLast ? 'לצפייה בציון הסופי 🏆' : 'לשאלה הבאה ⬅️'}</button>`;
+      document.getElementById('quizContinueBtn').addEventListener('click', () => {
+        if (isLast) renderResults();
+        else {
+          qIndex++;
+          renderQuestion();
+        }
+      });
+    }
+
+    function renderResults() {
+      sfx.win();
+      let petalsHtml = '';
+      for (let i = 0; i < 18; i++) {
+        const left = (i * 5.8) % 100;
+        const delay = (i * 0.22) % 2.8;
+        petalsHtml += `<span class="petal" style="left:${left}%; animation-delay:${delay}s;"></span>`;
+      }
+      const msg = score === quizQuestions.length
+        ? 'מדהים! אתם מומחים אמיתיים לתרבות יפן! 🌸'
+        : score >= 2
+        ? 'עבודה נהדרת! למדתם המון דברים מרתקים על יפן!'
+        : 'כל הכבוד שניסיתם! אפשר ללחוץ ולשחק שוב.';
+
+      quizBox.innerHTML = `
+        <div class="petal-confetti" aria-hidden="true">${petalsHtml}</div>
+        <div class="quiz-result">
+          <div class="result-emoji">${score === quizQuestions.length ? '🏆🌸' : '🎉'}</div>
+          <div class="result-score">${score} מתוך ${quizQuestions.length}</div>
+          <p class="result-msg">${msg}</p>
+          <button type="button" class="btn-primary" id="restartQuizBtn">שחק שוב 🔄</button>
+        </div>
+      `;
+      document.getElementById('restartQuizBtn').addEventListener('click', () => {
+        qIndex = 0;
+        score = 0;
+        sfx.click();
+        renderQuestion();
+      });
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
