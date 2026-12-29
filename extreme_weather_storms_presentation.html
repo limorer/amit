@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תופעות טבע קיצוניות: הוריקן, טורנדו וציקלון | מדעים וטכנולוגיה לכיתה ד׳</title>
+    <style>
+        /* הגדרות בסיס ומשתני עיצוב */
+        :root {
+            --bg-grad: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 50%, #f0fdfa 100%);
+            --navy: #0f172a;
+            --slate: #334155;
+            --muted: #64748b;
+            --blue: #0284c7;
+            --blue-dark: #0369a1;
+            --blue-light: #e0f2fe;
+            --teal: #0d9488;
+            --teal-light: #ccfbf1;
+            --purple: #7c3aed;
+            --purple-light: #ede9fe;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --emerald: #059669;
+            --emerald-light: #d1fae5;
+            --card-bg: rgba(255, 255, 255, 0.97);
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --shadow: 0 18px 36px -12px rgba(15, 23, 42, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+            background: var(--bg-grad);
+            color: var(--navy);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            user-select: none;
+            line-height: 1.5;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* כותרת עליונה קבועה */
+        header {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 3px solid #bae6fd;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 70px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #0284c7, #7c3aed, #0d9488);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
+        }
+
+        .brand-series {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--blue);
+            line-height: 1.1;
+        }
+
+        .brand h1 {
+            font-size: clamp(1.05rem, 1.9vw, 1.28rem);
+            font-weight: 900;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .slide-dots {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 999px;
+            border: none;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 34px;
+            background: linear-gradient(90deg, #0284c7, #7c3aed, #0d9488);
+        }
+
+        .slide-counter {
+            background: var(--blue-light);
+            color: #0369a1;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .sound-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            color: var(--navy);
+            font-family: inherit;
+            transition: background 0.15s ease;
+        }
+
+        .sound-btn:hover { background: #e2e8f0; }
+
+        .progress-track {
+            width: 100%;
+            height: 7px;
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: linear-gradient(270deg, #0284c7, #7c3aed, #0d9488);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* אזור השקפים */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            padding: 26px 30px;
+            gap: 22px;
+            align-items: center;
+            border: 4px solid #7dd3fc;
+            animation: slideIn 0.38s ease forwards;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide-s2 { border-color: #c4b5fd; }
+        .slide-s3 { border-color: #5eead4; }
+        .slide-s4 { border-color: #fde68a; }
+        .slide-s5 { border-color: #a5b4fc; }
+        .slide-s6 { border-color: #6ee7b7; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .slide-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            max-width: 820px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            width: fit-content;
+        }
+
+        .badge-blue { background: var(--blue-light); color: #0369a1; }
+        .badge-purple { background: var(--purple-light); color: #5b21b6; }
+        .badge-teal { background: var(--teal-light); color: #0f766e; }
+        .badge-amber { background: var(--amber-light); color: #92400e; }
+        .badge-emerald { background: var(--emerald-light); color: #065f46; }
+
+        .slide h2 {
+            font-size: clamp(1.48rem, 2.7vw, 2.15rem);
+            font-weight: 900;
+            line-height: 1.22;
+            color: var(--navy);
+        }
+
+        .lead {
+            font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+            color: var(--slate);
+            line-height: 1.55;
+        }
+
+        /* שקף 1: רשת 3 הסופות */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 920px;
+        }
+
+        .hub-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.18s ease;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 10px 20px rgba(2, 132, 199, 0.14);
+        }
+
+        .hub-card.active {
+            background: #e0f2fe;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.22);
+        }
+
+        .hub-card span {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .hub-card small {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .hub-info-bar {
+            width: 100%;
+            max-width: 920px;
+            background: linear-gradient(135deg, #e0f2fe, #ede9fe);
+            border: 3px solid var(--blue);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+        }
+
+        .hub-info-bar h3 {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #0369a1;
+        }
+
+        .hub-info-bar p {
+            font-size: 1.05rem;
+            color: var(--slate);
+        }
+
+        /* פריסת צד-אל-צד (שקפים 2, 3, 4) */
+        .side-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .side-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .side-visual {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .side-visual svg {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            border-radius: var(--radius-lg);
+            border: 3px solid #cbd5e1;
+            background: #f8fafc;
+            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+            display: block;
+        }
+
+        .panel-hint {
+            width: 100%;
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 13px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.98rem;
+            font-weight: 700;
+            transition: background 0.25s ease;
+        }
+
+        /* כפתורים */
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .toggle-btn {
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.16s ease;
+        }
+        .toggle-btn.active {
+            background: var(--blue);
+            border-color: #0369a1;
+            color: #fff;
+        }
+        .toggle-btn.active-purple {
+            background: var(--purple);
+            border-color: #5b21b6;
+            color: #fff;
+        }
+
+        .zone-btn {
+            width: 100%;
+            text-align: right;
+            border: 2.5px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s ease;
+        }
+        .zone-btn:hover { background: #f0fdfa; border-color: var(--teal); }
+        .zone-btn.active {
+            background: var(--teal-light);
+            border-color: var(--teal);
+            color: #0f766e;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.15);
+        }
+
+        .zone-btn-amber.active {
+            background: var(--amber-light);
+            border-color: var(--amber);
+            color: #92400e;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(2, 132, 199, 0.26);
+        }
+
+        /* סליידר טמפרטורה */
+        .slider-box {
+            background: #ede9fe;
+            border: 3px solid #c4b5fd;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .slider-box input[type="range"] {
+            width: 100%;
+            accent-color: #e11d48;
+            cursor: pointer;
+            height: 12px;
+        }
+        .temp-badge {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        /* אנימציות SVG */
+        @keyframes spinCCW {
+            to { transform: rotate(-360deg); }
+        }
+        .spin-slow {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinCCW 9s linear infinite;
+        }
+        .spin-fast {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: spinCCW 2.2s linear infinite;
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: skewX(-4deg); }
+            50% { transform: skewX(4deg); }
+        }
+        .funnel-sway {
+            transform-box: fill-box;
+            transform-origin: top center;
+            animation: wobble 1.6s ease-in-out infinite;
+        }
+
+        @keyframes riseSteam {
+            0% { transform: translateY(10px); opacity: 0.2; }
+            50% { opacity: 0.9; }
+            100% { transform: translateY(-28px); opacity: 0; }
+        }
+        .evap-rise {
+            animation: riseSteam 1.4s ease-out infinite;
+        }
+
+        /* שקף 5: כרטיסיות עובדות */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .flip-card {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            cursor: pointer;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+        .flip-card:hover {
+            transform: translateY(-4px);
+            border-color: #6366f1;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.14);
+        }
+        .flip-card.open { background: #eef2ff; border-color: #6366f1; }
+        .flip-card h3 { font-size: 1.15rem; font-weight: 900; color: var(--navy); }
+        .flip-card .card-tap {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #4338ca;
+            background: #e0e7ff;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+        .flip-card .card-body {
+            display: none;
+            font-size: 0.96rem;
+            color: var(--slate);
+            line-height: 1.5;
+            border-top: 2px dashed #a5b4fc;
+            padding-top: 10px;
+            margin-top: 4px;
+        }
+        .flip-card.open .card-body { display: block; animation: slideIn 0.25s ease; }
+        .flip-card.open .card-tap { display: none; }
+
+        /* שקף 6: חידון סיכום */
+        .quiz-box {
+            width: 100%;
+            max-width: 760px;
+            background: #f0fdf4;
+            border: 3px solid #6ee7b7;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 800;
+            color: #065f46;
+        }
+        .quiz-score-pill {
+            background: #fff;
+            border: 2px solid #6ee7b7;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+        .quiz-question {
+            font-size: clamp(1.16rem, 2vw, 1.4rem);
+            font-weight: 900;
+            color: var(--navy);
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .quiz-opt-btn {
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            border: 2.5px solid #6ee7b7;
+            background: #fff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 700;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .quiz-opt-btn:hover:not(:disabled) { background: #dcfce7; border-color: #059669; }
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 900; }
+        .quiz-opt-btn.wrong { background: #ffe4e6; border-color: #e11d48; color: #881337; }
+        .quiz-opt-btn.dimmed { background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8; }
+
+        .quiz-feedback {
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            display: none;
+        }
+        .quiz-feedback.show { display: block; animation: slideIn 0.25s ease; }
+        .quiz-feedback.good { background: #dcfce7; color: #14532d; border: 2px solid #86efac; }
+        .quiz-feedback.retry { background: #fef3c7; color: #78350f; border: 2px solid #fcd34d; }
+
+        .quiz-result {
+            display: none;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+            background: linear-gradient(135deg, #e0f2fe, #ede9fe, #ccfbf1);
+            border: 4px solid #0284c7;
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .quiz-result.show { display: flex; animation: slideIn 0.35s ease; }
+
+        /* סרגל ניווט תחתון */
+        footer {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 24px;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.12rem;
+            font-weight: 900;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.15s ease;
+        }
+        .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .nav-btn-prev { background: #fff; color: var(--navy); border-color: #bae6fd; }
+        .nav-btn-next {
+            background: linear-gradient(135deg, #0284c7, #7c3aed);
+            color: #fff;
+            border-bottom: 4px solid #075985;
+        }
+        .kbd-hint {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #64748b;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 16px;
+            border-radius: 999px;
+        }
+
+        @media (max-width: 900px) {
+            .side-layout { grid-template-columns: 1fr; }
+            .kbd-hint { display: none; }
+        }
+        @media (max-width: 680px) {
+            .hub-grid { grid-template-columns: 1fr; }
+            .slide { padding: 20px 14px; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .nav-btn { padding: 12px 18px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- כותרת עליונה קבועה -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🌪️</div>
+                <div>
+                    <div class="brand-series">מדעים וטכנולוגיה לכיתה ד׳</div>
+                    <h1>הוריקן, טורנדו וציקלון</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <button type="button" class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 צלילים</button>
+                <nav class="slide-dots" id="slideDots" aria-label="ניווט בין שקפים"></nav>
+                <div class="slide-counter">שקף <span id="currentNum">1</span> מתוך <span id="totalNum">6</span></div>
+            </div>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <main id="presentationMain">
+
+        <!-- ====================================
+             שקף 1: איך זה נראה? (הצגת שלוש הסופות)
+        ==================================== -->
+        <section class="slide active" data-title="איך זה נראה?">
+            <div class="slide-header">
+                <div class="badge badge-blue">🔎 שקף 1 • הכירו את הסופות</div>
+                <h2>איך זה נראה? הוריקן, טורנדו וציקלון</h2>
+                <p class="lead">לחצו על כל אחת משלוש הסופות כדי לראות איך היא נראית ומה ההבדל ביניהן!</p>
+            </div>
+
+            <div class="hub-grid">
+                <!-- הוריקן -->
+                <button type="button" class="hub-card active" onclick="selectStorm('hurricane', this)">
+                    <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="54" fill="#0c4a6e"/>
+                        <g class="spin-slow">
+                            <path d="M60,16 C92,16 106,46 94,74 C84,96 58,96 46,82 C36,70 46,52 60,52" fill="none" stroke="#e0f2fe" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M60,104 C28,104 14,74 26,46 C36,24 62,24 74,38 C84,50 74,68 60,68" fill="none" stroke="#bae6fd" stroke-width="10" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="60" cy="60" r="11" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>
+                    </svg>
+                    <span>הוריקן</span>
+                    <small>מבט מהחלל</small>
+                </button>
+
+                <!-- טורנדו -->
+                <button type="button" class="hub-card" onclick="selectStorm('tornado', this)">
+                    <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+                        <rect width="120" height="120" rx="18" fill="#cbd5e1"/>
+                        <!-- ענן סערה כהה -->
+                        <ellipse cx="60" cy="24" rx="48" ry="18" fill="#334155"/>
+                        <!-- משפך מתפתל -->
+                        <g class="funnel-sway">
+                            <polygon points="28,28 92,28 66,102 54,102" fill="#64748b"/>
+                            <ellipse cx="60" cy="44" rx="26" ry="5" fill="#94a3b8"/>
+                            <ellipse cx="60" cy="64" rx="18" ry="4" fill="#cbd5e1"/>
+                            <ellipse cx="60" cy="84" rx="11" ry="3" fill="#e2e8f0"/>
+                        </g>
+                        <!-- אדמה -->
+                        <rect x="0" y="100" width="120" height="20" fill="#78350f"/>
+                    </svg>
+                    <span>טורנדו</span>
+                    <small>משפך צר ביבשה</small>
+                </button>
+
+                <!-- ציקלון -->
+                <button type="button" class="hub-card" onclick="selectStorm('cyclone', this)">
+                    <svg width="110" height="110" viewBox="0 0 120 120" aria-hidden="true">
+                        <circle cx="60" cy="60" r="54" fill="#134e4a"/>
+                        <g class="spin-slow" style="animation-direction: reverse;">
+                            <path d="M60,16 C28,16 14,46 26,74 C36,96 62,96 74,82 C84,70 74,52 60,52" fill="none" stroke="#ccfbf1" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M60,104 C92,104 106,74 94,46 C84,24 58,24 46,38 C36,50 46,68 60,68" fill="none" stroke="#99f6e4" stroke-width="10" stroke-linecap="round"/>
+                        </g>
+                        <circle cx="60" cy="60" r="11" fill="#0d9488" stroke="#ffffff" stroke-width="3"/>
+                    </svg>
+                    <span>ציקלון</span>
+                    <small>באוקיינוס ההודי</small>
+                </button>
+            </div>
+
+            <div class="hub-info-bar">
+                <h3 id="stormTitle">🌀 הוריקן – ענק מסתובב מהים</h3>
+                <p id="stormDesc">סופה ענקית עם "עין" בהירה במרכז, שנוצרת מעל מים חמים באוקיינוס האטלנטי. סוד מגניב: <strong>הוריקן, ציקלון וטייפון הם בדיוק אותה סופה – רק באוקיינוסים שונים!</strong></p>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 2: איך זה נוצר? (המתכון של הטבע)
+        ==================================== -->
+        <section class="slide slide-s2" data-title="איך זה נוצר?">
+            <div class="slide-header">
+                <div class="badge badge-purple">🧪 שקף 2 • המתכון של הטבע</div>
+                <h2>איך זה נוצר?</h2>
+                <p class="lead">לכל סופה יש "מתכון" משלה! עברו בין הלשוניות וגלו איך הטבע בונה הוריקן ואיך נוצר טורנדו.</p>
+            </div>
+
+            <div class="btn-row">
+                <button type="button" class="toggle-btn active-purple" id="tabHurricane" onclick="setRecipeTab('hurricane')">🌊 הוריקן וציקלון</button>
+                <button type="button" class="toggle-btn" id="tabTornado" onclick="setRecipeTab('tornado')">🌪️ טורנדו</button>
+            </div>
+
+            <!-- מעבדה 1: הוריקן וציקלון -->
+            <div class="side-layout" id="labHurricane">
+                <div class="side-controls">
+                    <div class="slider-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <label for="oceanTemp" style="font-weight:900; color:#5b21b6;">טמפרטורת מי האוקיינוס:</label>
+                            <span class="temp-badge" id="tempVal">22°C</span>
+                        </div>
+                        <input type="range" id="oceanTemp" min="18" max="32" value="22" oninput="updateOceanTemp(this.value)">
+                        <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:800; color:#5b21b6;">
+                            <span>קר (18°C)</span>
+                            <span>סף סערה (28°C)</span>
+                            <span>חם מאוד (32°C)</span>
+                        </div>
+                    </div>
+                    <div class="panel-hint" id="oceanHint" style="background:#0369a1;">
+                        העלו את טמפרטורת המים ל-28°C ומעלה כדי לראות איך ההוריקן נולד!
+                    </div>
+                </div>
+                <div class="side-visual">
+                    <svg viewBox="0 0 480 260" role="img" aria-label="סימולציה של היווצרות הוריקן מעל מי אוקיינוס חמים">
+                        <rect id="oceanSky" width="480" height="260" fill="#e0f2fe" style="transition: fill 0.4s ease;"/>
+                        <!-- ים -->
+                        <rect id="oceanWater" x="0" y="190" width="480" height="70" fill="#0284c7" style="transition: fill 0.4s ease;"/>
+                        <!-- אדי מים עולים -->
+                        <g id="steamGroup" opacity="0.25">
+                            <path d="M160,190 Q150,160 165,130" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" class="evap-rise"/>
+                            <path d="M240,190 Q255,155 235,120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" class="evap-rise" style="animation-delay:0.4s;"/>
+                            <path d="M320,190 Q310,160 325,130" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" class="evap-rise" style="animation-delay:0.8s;"/>
+                        </g>
+                        <!-- ענן / סופה מסתובבת -->
+                        <g id="stormCloudGroup" transform="translate(240, 86)" style="transition: opacity 0.4s ease;">
+                            <g id="stormSpinInner">
+                                <ellipse cx="0" cy="0" rx="125" ry="44" fill="#cbd5e1" opacity="0.85"/>
+                                <ellipse cx="0" cy="0" rx="88" ry="30" fill="#94a3b8" opacity="0.9"/>
+                                <ellipse cx="0" cy="0" rx="22" ry="12" fill="#e0f2fe"/>
+                            </g>
+                        </g>
+                        <text id="oceanSvgLabel" x="240" y="232" text-anchor="middle" fill="#fff" font-size="16" font-weight="900">מים קרירים: אין הוריקן</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- מעבדה 2: טורנדו -->
+            <div class="side-layout" id="labTornado" style="display:none;">
+                <div class="side-controls">
+                    <button type="button" class="toggle-btn active-purple" id="btnCollide" onclick="toggleTornadoCollide()">⚡ הפגש אוויר חם וקר!</button>
+                    <div class="panel-hint" id="tornadoHint" style="background:#5b21b6;">
+                        כשגוש אוויר חם ולח מהדרום פוגש אוויר קר ויבש מהצפון – הענן מתחיל להסתובב ויוצר משפך טורנדו!
+                    </div>
+                </div>
+                <div class="side-visual">
+                    <svg viewBox="0 0 480 260" role="img" aria-label="איור של מפגש אוויר חם וקר היוצר ענן סערה וטורנדו">
+                        <rect width="480" height="260" fill="#ede9fe"/>
+                        <!-- אוויר קר (צפון) -->
+                        <path id="coldAirArrow" d="M36,78 L158,78" stroke="#0284c7" stroke-width="12" stroke-linecap="round"/>
+                        <text x="96" y="60" text-anchor="middle" fill="#0369a1" font-size="14" font-weight="900">אוויר קר ויבש ❄️</text>
+                        <!-- אוויר חם (דרום) -->
+                        <path id="warmAirArrow" d="M444,126 L322,126" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+                        <text x="382" y="152" text-anchor="middle" fill="#be123c" font-size="14" font-weight="900">אוויר חם ולח ☀️</text>
+                        <!-- ענן על (Supercell) -->
+                        <ellipse cx="240" cy="70" rx="108" ry="38" fill="#475569"/>
+                        <!-- משפך טורנדו (מופיע בלחיצה) -->
+                        <g id="tornadoLabFunnel" opacity="0" style="transition: opacity 0.4s ease;">
+                            <g class="funnel-sway">
+                                <polygon points="186,98 294,98 250,224 230,224" fill="#64748b"/>
+                                <ellipse cx="240" cy="130" rx="42" ry="7" fill="#94a3b8"/>
+                                <ellipse cx="240" cy="168" rx="28" ry="5" fill="#cbd5e1"/>
+                                <ellipse cx="240" cy="202" rx="16" ry="4" fill="#e2e8f0"/>
+                            </g>
+                        </g>
+                        <!-- קרקע -->
+                        <rect x="0" y="220" width="480" height="40" fill="#78350f"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 3: למה יש אזורים מועדים לפורענות?
+        ==================================== -->
+        <section class="slide slide-s3" data-title="אזורים מועדים לפורענות">
+            <div class="slide-header">
+                <div class="badge badge-teal">🗺️ שקף 3 • מפת הסופות העולמית</div>
+                <h2>למה יש אזורים מועדים לפורענות?</h2>
+                <p class="lead">לחצו על כל אזור סכנה כדי לגלות למה הסופות האלה אוהבות להיווצר דווקא שם!</p>
+            </div>
+
+            <div class="side-layout">
+                <div class="side-controls">
+                    <button type="button" class="zone-btn active" onclick="selectZone('atlantic', this)">🌀 האוקיינוס האטלנטי והקריביים (הוריקנים)</button>
+                    <button type="button" class="zone-btn" onclick="selectZone('alley', this)">🌪️ "סמטת הטורנדו" במרכז ארה״ב (טורנדו)</button>
+                    <button type="button" class="zone-btn" onclick="selectZone('indian', this)">🌊 האוקיינוס ההודי ואוסטרליה (ציקלונים)</button>
+                    <button type="button" class="zone-btn" onclick="selectZone('pacific', this)">🌀 האוקיינוס השקט ויפן (טייפונים)</button>
+                    <div class="panel-hint" id="zoneHint" style="background:#0f766e;">
+                        מי האוקיינוס האטלנטי בקרבת קו המשווה חמים מאוד בקיץ – הדלק המושלם להוריקנים!
+                    </div>
+                </div>
+
+                <div class="side-visual">
+                    <svg viewBox="0 0 540 280" role="img" aria-label="מפת עולם סכמטית עם אזורי הסכנה לסופות קיצוניות">
+                        <!-- אוקיינוסים -->
+                        <rect width="540" height="280" fill="#bae6fd"/>
+                        <!-- יבשות פשוטות -->
+                        <path d="M40,40 L145,40 L165,115 L125,135 L95,120 L55,95 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                        <path d="M120,145 L180,155 L170,240 L130,245 L110,190 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                        <path d="M235,45 L335,40 L345,95 L260,100 L230,80 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                        <path d="M245,108 L315,108 L330,195 L275,230 L245,175 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                        <path d="M335,45 L465,45 L485,125 L405,145 L345,120 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+                        <path d="M415,180 L485,180 L495,230 L425,235 Z" fill="#86efac" stroke="#16a34a" stroke-width="2"/>
+
+                        <!-- נקודות אזורי סכנה לחיצות -->
+                        <g style="cursor:pointer;" onclick="selectZone('atlantic')">
+                            <circle id="pin-atlantic" cx="170" cy="122" r="20" fill="#0284c7" opacity="0.88" stroke="#fff" stroke-width="3"/>
+                            <text x="170" y="128" text-anchor="middle" fill="#fff" font-size="14">🌀</text>
+                        </g>
+                        <g style="cursor:pointer;" onclick="selectZone('alley')">
+                            <circle id="pin-alley" cx="96" cy="84" r="16" fill="#7c3aed" opacity="0.8" stroke="#fff" stroke-width="2.5"/>
+                            <text x="96" y="90" text-anchor="middle" fill="#fff" font-size="13">🌪️</text>
+                        </g>
+                        <g style="cursor:pointer;" onclick="selectZone('indian')">
+                            <circle id="pin-indian" cx="378" cy="186" r="18" fill="#0d9488" opacity="0.8" stroke="#fff" stroke-width="2.5"/>
+                            <text x="378" y="192" text-anchor="middle" fill="#fff" font-size="14">🌊</text>
+                        </g>
+                        <g style="cursor:pointer;" onclick="selectZone('pacific')">
+                            <circle id="pin-pacific" cx="468" cy="108" r="18" fill="#e11d48" opacity="0.8" stroke="#fff" stroke-width="2.5"/>
+                            <text x="468" y="114" text-anchor="middle" fill="#fff" font-size="14">🌀</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 4: זה יכול לקרות בישראל?
+        ==================================== -->
+        <section class="slide slide-s4" data-title="זה יכול לקרות בישראל?">
+            <div class="slide-header">
+                <div class="badge badge-amber">🇮🇱 שקף 4 • קרוב אלינו הביתה</div>
+                <h2>זה יכול לקרות בישראל?</h2>
+                <p class="lead">בדקו מה באמת קורה בים התיכון ובישראל – לחצו על כל אפשרות במפה!</p>
+            </div>
+
+            <div class="side-layout">
+                <div class="side-controls">
+                    <button type="button" class="zone-btn zone-btn-amber active" onclick="selectIsrael('med', this)">🌊 הים התיכון והוריקן</button>
+                    <button type="button" class="zone-btn zone-btn-amber" onclick="selectIsrael('waterspout', this)">🌪️ נד מים וטורנדו קטן</button>
+                    <button type="button" class="zone-btn zone-btn-amber" onclick="selectIsrael('winter', this)">⛈️ סופות חורף, שטפונות ואובך</button>
+                    <div class="panel-hint" id="israelHint" style="background:#b45309;">
+                        הים התיכון קטן ומוקף יבשה, ולכן כמעט אין כאן הוריקנים ענקיים! לעיתים נדירות נוצרת סופת "מדיקיין" קטנה יותר.
+                    </div>
+                </div>
+
+                <div class="side-visual">
+                    <svg viewBox="0 0 460 280" role="img" aria-label="מפה פשוטה של ישראל והים התיכון">
+                        <rect width="460" height="280" fill="#0284c7"/>
+                        <text x="120" y="54" fill="#e0f2fe" font-size="18" font-weight="900">הים התיכון</text>
+                        <!-- קו חוף וישראל -->
+                        <path d="M270,0 L460,0 L460,280 L220,280 L248,180 L262,100 Z" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+                        <path d="M268,26 L310,36 L305,130 L282,235 L256,175 L266,95 Z" fill="#86efac" stroke="#15803d" stroke-width="3"/>
+                        <text x="330" y="136" fill="#065f46" font-size="20" font-weight="900">ישראל</text>
+
+                        <!-- שכבות תופעות -->
+                        <g id="il-med">
+                            <circle cx="145" cy="145" r="46" fill="none" stroke="#bae6fd" stroke-width="6" stroke-dasharray="14 8" class="spin-slow"/>
+                            <text x="145" y="152" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">ים קטן</text>
+                        </g>
+                        <g id="il-waterspout" style="display:none;">
+                            <polygon points="222,74 256,74 242,162 236,162" fill="#e0f2fe" class="funnel-sway"/>
+                            <text x="190" y="190" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">נד מים ליד החוף!</text>
+                        </g>
+                        <g id="il-winter" style="display:none;">
+                            <ellipse cx="290" cy="88" rx="56" ry="22" fill="#475569"/>
+                            <text x="290" y="142" text-anchor="middle" fill="#1e3a8a" font-size="18">🌧️ ⚡ 💨</text>
+                            <text x="290" y="218" text-anchor="middle" fill="#92400e" font-size="15" font-weight="900">שטפונות בדרום ואובך</text>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 5: עובדות מפתיעות
+        ==================================== -->
+        <section class="slide slide-s5" data-title="עובדות מפתיעות">
+            <div class="slide-header">
+                <div class="badge badge-purple">✨ שקף 5 • גילויים מדליקים</div>
+                <h2>4 עובדות מפתיעות על סופות ענק</h2>
+                <p class="lead">לחצו על כל כרטיסייה כדי לחשוף את העובדה המפתיעה שמאחוריה!</p>
+            </div>
+
+            <div class="facts-grid">
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:2.8rem;">👁️</div>
+                    <h3>עין הסערה</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בתוך המרכז של ההוריקן השמיים <strong>בהירים ויש שקט מוחלט!</strong> הרוחות החזקות נמצאות דווקא מסביב לעין.
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:2.8rem;">🌍</div>
+                    <h3>אותו דבר בשמות שונים</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        <strong>הוריקן, טייפון וציקלון</strong> הם למעשה אותה סופה בדיוק – השם משתנה רק לפי האוקיינוס שבו היא נוצרת!
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:2.8rem;">🔄</div>
+                    <h3>כיוון הסיבוב</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        בגלל סיבוב כדור הארץ, בחצי הכדור הצפוני הסופות מסתובבות <strong>נגד כיוון השעון</strong>, ובדרומי – <strong>עם כיוון השעון!</strong>
+                    </div>
+                </button>
+
+                <button type="button" class="flip-card" onclick="toggleCard(this)">
+                    <div style="font-size:2.8rem;">🛩️</div>
+                    <h3>ציידי סופות ומטוסים</h3>
+                    <span class="card-tap">לחצו לפתיחה 👆</span>
+                    <div class="card-body">
+                        מדענים אמיצים טסים עם <strong>מטוסים מיוחדים</strong> ישר לתוך עין הסערה כדי למדוד את הרוח ולהזהיר את כולם מראש!
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ====================================
+             שקף 6: חידון סיכום אינטראקטיבי
+        ==================================== -->
+        <section class="slide slide-s6" data-title="חידון סיכום">
+            <div class="slide-header">
+                <div class="badge badge-emerald">🏆 שקף 6 • חידון סיכום</div>
+                <h2>אלופי מזג האוויר הקיצוני!</h2>
+            </div>
+
+            <div class="quiz-box" id="quizBox">
+                <div class="quiz-top">
+                    <span id="quizProgress">שאלה 1 מתוך 5</span>
+                    <span class="quiz-score-pill" id="quizScore">ניקוד: 0</span>
+                </div>
+                <div class="quiz-question" id="quizQuestion"></div>
+                <div class="quiz-options" id="quizOptions"></div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <button type="button" class="btn-primary" id="nextQuizBtn" style="display:none;" onclick="nextQuestion()">לשאלה הבאה ⬅️</button>
+                </div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <div style="font-size:4rem;" id="resultEmoji">🏆</div>
+                <h3 style="font-size:2rem; font-weight:900; color:#0369a1;">כל הכבוד!</h3>
+                <p style="font-size:1.35rem; font-weight:800; color:var(--navy);" id="resultScoreText"></p>
+                <p style="font-size:1.1rem; color:#475569;" id="resultMessage"></p>
+                <button type="button" class="btn-primary" onclick="restartQuiz()">🔄 שחק שוב</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="nav-bar">
+            <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="changeSlide(-1)">➡️ הקודם</button>
+            <div class="kbd-hint">⌨️ אפשר לדפדף גם עם מקשי החצים במקלדת</div>
+            <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="changeSlide(1)"><span id="nextBtnText">הבא</span> ⬅️</button>
+        </div>
+    </footer>
+
+    <script>
+        // --- ניווט בין שקפים ---
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const dotsEl = document.getElementById('slideDots');
+        const currentNumEl = document.getElementById('currentNum');
+        const totalNumEl = document.getElementById('totalNum');
+        const progressFill = document.getElementById('progressFill');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnText = document.getElementById('nextBtnText');
+
+        totalNumEl.textContent = totalSlides;
+
+        slides.forEach((s, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.title = s.dataset.title || `שקף ${i + 1}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsEl.appendChild(dot);
+        });
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+            currentNumEl.textContent = currentSlide + 1;
+            progressFill.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            nextBtnText.textContent = currentSlide === totalSlides - 2 ? 'לחידון!' : 'הבא';
+            Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+        }
+
+        function goToSlide(idx) {
+            if (idx >= 0 && idx < totalSlides) {
+                currentSlide = idx;
+                updateUI();
+                playFreq(520, 0.08, 'sine', 0.05);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function changeSlide(delta) { goToSlide(currentSlide + delta); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(1);
+            if (e.key === 'ArrowRight') changeSlide(-1);
+        });
+
+        let tx = 0;
+        const mainEl = document.getElementById('presentationMain');
+        mainEl.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].screenX; }, { passive: true });
+        mainEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - tx;
+            if (Math.abs(diff) > 60) changeSlide(diff > 0 ? 1 : -1);
+        }, { passive: true });
+
+        // --- מנוע צלילים (Web Audio API) ---
+        let soundOn = true;
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('soundToggle').textContent = soundOn ? '🔊 צלילים' : '🔇 מושתק';
+        }
+
+        function playFreq(freq, duration = 0.16, type = 'triangle', vol = 0.07) {
+            if (!soundOn) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.008, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playTone(isGood) {
+            if (!soundOn) return;
+            if (isGood) {
+                playFreq(523.25, 0.12);
+                setTimeout(() => playFreq(659.25, 0.12), 80);
+                setTimeout(() => playFreq(783.99, 0.22), 160);
+            } else {
+                playFreq(240, 0.14, 'sine');
+                setTimeout(() => playFreq(185, 0.22, 'sine'), 110);
+            }
+        }
+
+        // --- שקף 1: 3 הסופות ---
+        const stormInfo = {
+            hurricane: {
+                title: '🌀 הוריקן – ענק מסתובב מהים',
+                desc: 'סופה ענקית עם "עין" בהירה במרכז, שנוצרת מעל מים חמים באוקיינוס האטלנטי. סוד מגניב: הוריקן, ציקלון וטייפון הם בדיוק אותה סופה – רק באוקיינוסים שונים!'
+            },
+            tornado: {
+                title: '🌪️ טורנדו – משפך צר ומהיר',
+                desc: 'עמוד אוויר צר ומסתובב בעוצמה שיורד מענן סערה כהה ונוגע באדמה. הטורנדו קטן יותר מהוריקן אבל הרוח שלו מרוכזת ומהירה במיוחד!'
+            },
+            cyclone: {
+                title: '🌊 ציקלון – הסופה של האוקיינוס ההודי',
+                desc: 'בדיוק אותו מנגנון כמו הוריקן – סופת ענק שמסתובבת מעל מים חמים, רק שהיא נוצרת באוקיינוס ההודי וליד אוסטרליה!'
+            }
+        };
+
+        function selectStorm(key, btnEl) {
+            document.querySelectorAll('.hub-card').forEach(c => c.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.getElementById('stormTitle').textContent = stormInfo[key].title;
+            document.getElementById('stormDesc').textContent = stormInfo[key].desc;
+            playFreq(560, 0.1);
+        }
+
+        // --- שקף 2: איך זה נוצר ---
+        function setRecipeTab(tab) {
+            const isH = tab === 'hurricane';
+            document.getElementById('tabHurricane').classList.toggle('active-purple', isH);
+            document.getElementById('tabTornado').classList.toggle('active-purple', !isH);
+            document.getElementById('labHurricane').style.display = isH ? 'grid' : 'none';
+            document.getElementById('labTornado').style.display = isH ? 'none' : 'grid';
+            playFreq(isH ? 520 : 620, 0.1);
+        }
+
+        function updateOceanTemp(val) {
+            const t = Number(val);
+            const badge = document.getElementById('tempVal');
+            badge.textContent = t + '°C';
+            const hot = t >= 28;
+            badge.style.background = hot ? '#e11d48' : (t >= 25 ? '#d97706' : '#0284c7');
+            document.getElementById('oceanWater').setAttribute('fill', hot ? '#0e7490' : '#0284c7');
+            document.getElementById('oceanSky').setAttribute('fill', hot ? '#cbd5e1' : '#e0f2fe');
+            document.getElementById('steamGroup').setAttribute('opacity', hot ? '1' : '0.25');
+            document.getElementById('stormSpinInner').className.baseVal = hot ? 'spin-fast' : '';
+            document.getElementById('oceanSvgLabel').textContent = hot
+                ? '🔥 ים חם! מים מתאדים והוריקן מסתובב!'
+                : (t >= 25 ? 'המים מתחממים... עוד קצת להוריקן' : 'מים קרירים: אין הוריקן');
+            document.getElementById('oceanHint').textContent = hot
+                ? '✨ מעל 28°C המים מתאדים במהירות, אוויר חם עולה למעלה והעננים מסתובבים סביב עין הסערה!'
+                : 'העלו את טמפרטורת המים ל-28°C ומעלה כדי לראות איך ההוריקן נולד!';
+        }
+
+        let tornadoCollided = false;
+        function toggleTornadoCollide() {
+            tornadoCollided = !tornadoCollided;
+            document.getElementById('tornadoLabFunnel').setAttribute('opacity', tornadoCollided ? '1' : '0');
+            document.getElementById('btnCollide').textContent = tornadoCollided ? '🔄 הפרד את גושי האוויר' : '⚡ הפגש אוויר חם וקר!';
+            document.getElementById('tornadoHint').textContent = tornadoCollided
+                ? '🌪️ המפגש בין אוויר חם ולח לאוויר קר ויבש יצר ענן מסתובב ומשפך טורנדו!'
+                : 'כשגוש אוויר חם ולח מהדרום פוגש אוויר קר ויבש מהצפון – הענן מתחיל להסתובב ויוצר משפך טורנדו!';
+            playFreq(tornadoCollided ? 340 : 520, 0.16, 'sawtooth', 0.05);
+        }
+
+        // --- שקף 3: מפת אזורי סכנה ---
+        const zoneData = {
+            atlantic: 'מי האוקיינוס האטלנטי בקרבת קו המשווה חמים מאוד בקיץ – הדלק המושלם להוריקנים!',
+            alley: 'במרכז ארה״ב יש מישורים שטוחים שבהם אוויר חם מהדרום מתנגש בקלות באוויר קר מהצפון!',
+            indian: 'מעל המים החמים של האוקיינוס ההודי נוצרות סופות ציקלון חזקות שנעות לכיוון אסיה ואוסטרליה!',
+            pacific: 'האוקיינוס השקט גדול וחם מאוד – לכן נוצרות בו סופות טייפון ענקיות המגיעות ליפן ולסין!'
+        };
+
+        function selectZone(key, btnEl) {
+            document.querySelectorAll('#presentationMain .slide-s3 .zone-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.getElementById('zoneHint').textContent = zoneData[key];
+            playFreq(580, 0.1);
+        }
+
+        // --- שקף 4: ישראל ---
+        const israelData = {
+            med: 'הים התיכון קטן ומוקף יבשה, ולכן כמעט אין כאן הוריקנים ענקיים! לעיתים נדירות נוצרת סופת "מדיקיין" קטנה יותר.',
+            waterspout: 'לעיתים רחוקות בחורף מופיעים ליד חופי ישראל "נדי מים" – משפכי רוח ומים קטנים שבדרך כלל נעלמים במהירות.',
+            winter: 'מזג האוויר הקיצוני האמיתי שקורה בישראל הוא סופות חורף חזקות, גשמים שמובילים לשטפונות בדרום, ואובך (אבק באוויר)!'
+        };
+
+        function selectIsrael(key, btnEl) {
+            document.querySelectorAll('#presentationMain .slide-s4 .zone-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            document.getElementById('il-med').style.display = key === 'med' ? 'block' : 'none';
+            document.getElementById('il-waterspout').style.display = key === 'waterspout' ? 'block' : 'none';
+            document.getElementById('il-winter').style.display = key === 'winter' ? 'block' : 'none';
+            document.getElementById('israelHint').textContent = israelData[key];
+            playFreq(540, 0.1);
+        }
+
+        // --- שקף 5: כרטיסיות ---
+        function toggleCard(card) {
+            card.classList.toggle('open');
+            playFreq(560, 0.1);
+        }
+
+        // --- שקף 6: חידון סיכום ---
+        const quizData = [
+            {
+                q: 'מה ההבדל העיקרי בין הוריקן לטורנדו?',
+                options: ['הוריקן ענק ונוצר מעל הים, טורנדו משפך צר מעל היבשה', 'טורנדו נוצר רק במדבר יבש', 'הוריקן קטן יותר מבית', 'אין שום הבדל ביניהם'],
+                correct: 0,
+                exp: 'מצוין! ההוריקן עצום ונוצר מעל אוקיינוסים חמים, והטורנדו הוא משפך צר שנוצר מעל יבשה.'
+            },
+            {
+                q: 'מה המרכיב החשוב ביותר להיווצרות הוריקן או ציקלון?',
+                options: ['מי אוקיינוס חמים (מעל 28°C)', 'שלג כבד על ההרים', 'רוח קרה מאוד מהקוטב', 'חול מהמדבר'],
+                correct: 0,
+                exp: 'כל הכבוד! המים החמים מתאדים ומזינים את הסופה באנרגיה אדירה.'
+            },
+            {
+                q: 'מה קורה במרכז "עין הסערה" של הוריקן?',
+                options: ['שקט יחסית ושמיים בהירים', 'הרוח הכי חזקה בעולם', 'שלג וברד כבדים', 'שריפה גדולה'],
+                correct: 0,
+                exp: 'נכון מאוד! בתוך עין הסערה רגוע ובהיר, ודווקא מסביבה משתוללות הרוחות.'
+            },
+            {
+                q: 'למה לאותה סופה קוראים לפעמים הוריקן, לפעמים טייפון ולפעמים ציקלון?',
+                options: ['תלוי באיזה אוקיינוס היא נוצרת', 'תלוי בצבע של העננים', 'תלוי באיזה יום בשבוע היא מתחילה', 'תלוי כמה אנשים צילמו אותה'],
+                correct: 0,
+                exp: 'אלופים! השם משתנה לפי האזור בעולם: אטלנטי = הוריקן, שקט = טייפון, הודי = ציקלון.'
+            },
+            {
+                q: 'האם יכול לקרות בישראל הוריקן ענק כמו בארצות הברית?',
+                options: ['לא סביר, כי הים התיכון קטן יותר, אך יש סופות חורף ונדי מים נדירים', 'כן, כל שבוע בקיץ', 'רק בירושלים בגלל ההרים', 'רק כשיש אובך'],
+                correct: 0,
+                exp: 'בול! בישראל יש בעיקר סופות חורף, שטפונות ואובך, ורק לעיתים נדירות נדי מים קטנים.'
+            }
+        ];
+
+        let qIdx = 0, score = 0, answered = false;
+
+        function renderQuestion() {
+            answered = false;
+            const item = quizData[qIdx];
+            document.getElementById('quizProgress').textContent = `שאלה ${qIdx + 1} מתוך ${quizData.length}`;
+            document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+            document.getElementById('quizQuestion').textContent = item.q;
+            const optsEl = document.getElementById('quizOptions');
+            optsEl.innerHTML = '';
+            item.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'quiz-opt-btn';
+                b.textContent = opt;
+                b.addEventListener('click', () => handleAnswer(i));
+                optsEl.appendChild(b);
+            });
+            document.getElementById('quizFeedback').className = 'quiz-feedback';
+            document.getElementById('nextQuizBtn').style.display = 'none';
+        }
+
+        function handleAnswer(selected) {
+            if (answered) return;
+            answered = true;
+            const item = quizData[qIdx];
+            const btns = document.querySelectorAll('.quiz-opt-btn');
+            btns.forEach((b, i) => {
+                b.disabled = true;
+                if (i === item.correct) b.classList.add('correct');
+                else if (i === selected) b.classList.add('wrong');
+                else b.classList.add('dimmed');
+            });
+            const fb = document.getElementById('quizFeedback');
+            if (selected === item.correct) {
+                score++;
+                document.getElementById('quizScore').textContent = `ניקוד: ${score}`;
+                fb.className = 'quiz-feedback show good';
+                fb.textContent = `🎉 נכון! ${item.exp}`;
+                playTone(true);
+            } else {
+                fb.className = 'quiz-feedback show retry';
+                fb.textContent = `💡 כמעט! ${item.exp}`;
+                playTone(false);
+            }
+            const nextQ = document.getElementById('nextQuizBtn');
+            nextQ.textContent = qIdx < quizData.length - 1 ? 'לשאלה הבאה ⬅️' : 'צפייה בציון הסופי 🏆';
+            nextQ.style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            qIdx++;
+            if (qIdx < quizData.length) {
+                renderQuestion();
+            } else {
+                document.getElementById('quizBox').style.display = 'none';
+                document.getElementById('quizResult').classList.add('show');
+                document.getElementById('resultScoreText').textContent = `עניתם נכון על ${score} מתוך ${quizData.length} שאלות!`;
+                document.getElementById('resultEmoji').textContent = score === quizData.length ? '🌟🏆🌟' : (score >= 3 ? '👏🌪️' : '💪🌧️');
+                document.getElementById('resultMessage').textContent =
+                    score === quizData.length ? 'וואו! ציון מושלם! אתם אלופי מזג האוויר הקיצוני!' :
+                    (score >= 3 ? 'עבודה נהדרת! הבנתם מצוין איך נוצרות הסופות הגדולות.' : 'ניסיון מעולה! אפשר לחזור אחורה לשקפים ולנסות שוב.');
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            score = 0;
+            document.getElementById('quizResult').classList.remove('show');
+            document.getElementById('quizBox').style.display = 'flex';
+            renderQuestion();
+        }
+
+        // אתחול
+        updateUI();
+        renderQuestion();
+    </script>
+</body>
+</html>
