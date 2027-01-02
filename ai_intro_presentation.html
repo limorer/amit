@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מבוא לבינה מלאכותית</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --ok: #10b981;
+    --bad: #ef4444;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    height: 60px;
+    background: var(--card);
+    border-bottom: 2px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--primary); font-size: 1.05rem; }
+  .badge { background: var(--primary); color: #fff; padding: 4px 12px; border-radius: 99px; font-size: 0.8rem; font-weight: 700; }
+  .nav-controls { display: flex; align-items: center; gap: 10px; }
+  button.nav-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  button.nav-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  button.nav-btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; }
+  #soundBtn { background: #e2e8f0; color: var(--text); padding: 8px 12px; }
+  .slide-counter { font-weight: 700; color: var(--muted); min-width: 58px; text-align: center; }
+  .progress-bar {
+    position: fixed;
+    top: 60px; right: 0; left: 0;
+    height: 5px;
+    background: #e2e8f0;
+    z-index: 99;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  main {
+    margin-top: 65px;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 28px 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-28px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .card {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 28px 32px;
+    max-width: 960px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(15,23,42,0.08);
+    border: 1px solid #e2e8f0;
+  }
+  h1 { font-size: 2.2rem; color: var(--primary); margin-bottom: 12px; text-align: center; }
+  h2 { font-size: 1.7rem; color: var(--primary); margin-bottom: 14px; text-align: center; }
+  h3 { font-size: 1.2rem; color: var(--secondary); margin-bottom: 8px; }
+  p.lead { font-size: 1.15rem; color: var(--muted); text-align: center; line-height: 1.6; margin-bottom: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 16px; }
+  .box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .box:hover { transform: translateY(-3px); border-color: var(--primary); }
+  .emoji { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+  .pill {
+    display: inline-block;
+    background: #e0f2fe;
+    color: var(--primary);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin: 4px;
+  }
+  .action-btn {
+    background: var(--secondary);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px;
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .action-btn:hover { transform: scale(1.03); opacity: 0.95; }
+  .action-btn.alt { background: var(--accent); }
+  .action-btn.ok { background: var(--ok); }
+  .action-btn.bad { background: var(--bad); }
+  /* Flip cards */
+  .flip-card { perspective: 1000px; height: 160px; cursor: pointer; }
+  .flip-inner {
+    position: relative; width: 100%; height: 100%;
+    transition: transform 0.55s; transform-style: preserve-3d;
+  }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .flip-front, .flip-back {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border-radius: 16px; padding: 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    font-weight: 700; border: 2px solid #e2e8f0;
+  }
+  .flip-front { background: #f8fafc; color: var(--text); }
+  .flip-back { background: var(--primary); color: #fff; transform: rotateY(180deg); font-weight: 500; font-size: 0.98rem; line-height: 1.45; }
+  /* Quiz */
+  .quiz-q { margin-bottom: 16px; padding: 14px; background: #f8fafc; border-radius: 14px; border: 1px solid #e2e8f0; }
+  .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .quiz-opt {
+    background: #fff; border: 2px solid #cbd5e1; border-radius: 10px;
+    padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 0.95rem;
+  }
+  .quiz-opt.correct { background: #d1fae5; border-color: var(--ok); color: #065f46; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: var(--bad); color: #991b1b; }
+  .feedback { margin-top: 8px; font-weight: 700; font-size: 0.95rem; }
+  .svg-wrap { display: flex; justify-content: center; margin: 14px 0; }
+  #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<header>
+  <div class="brand">
+    <span class="badge">שיעור 1</span>
+    <span>מבוא לבינה מלאכותית</span>
+  </div>
+  <div class="nav-controls">
+    <button class="nav-btn" id="soundBtn" onclick="toggleSound()" title="השתק/הפעל צליל">🔊</button>
+    <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">הקודם</button>
+    <span class="slide-counter" id="slideCounter">1 / 1</span>
+    <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">הבא</button>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<main>
+
+<section class="slide active"><div class="card">
+  <h1>ברוכים הבאים לעולם של AI 🤖</h1>
+  <p class="lead">מה זו בינה מלאכותית, איך היא עובדת, איפה פוגשים אותה בחיים האמיתיים ואיך משתמשים בה בחוכמה ובבטחה!</p>
+  <div class="svg-wrap">
+    <svg width="200" height="140" viewBox="0 0 200 140">
+      <rect x="45" y="25" width="110" height="85" rx="22" fill="#2563eb"/>
+      <rect x="60" y="45" width="80" height="45" rx="12" fill="#e0f2fe"/>
+      <circle cx="82" cy="67" r="8" fill="#1e293b"/>
+      <circle cx="118" cy="67" r="8" fill="#1e293b"/>
+      <line x1="100" y1="25" x2="100" y2="10" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="8" r="7" fill="#f59e0b"/>
+      <path d="M85 80 Q100 90 115 80" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div style="text-align:center"><button class="action-btn" onclick="changeSlide(1)">מתחילים! 🚀</button></div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>מה זו בכלל בינה מלאכותית?</h2>
+  <p class="lead">ההבדל בין תוכנה רגילה לבין בינה מלאכותית (AI)</p>
+  <div class="grid-2">
+    <div class="box"><span class="emoji">📜</span><h3>תוכנה רגילה</h3><p>פועלת לפי הוראות קבועות מראש – כמו מתכון שלא משתנה לעולם.</p></div>
+    <div class="box"><span class="emoji">🧠</span><h3>בינה מלאכותית (AI)</h3><p>לומדת מתוך המון דוגמאות, מוצאת דפוסים ומשתפרת עם הזמן.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>איך AI עובדת? ב-3 שלבים פשוטים</h2>
+  <div class="grid-3">
+    <div class="box"><span class="emoji">1️⃣</span><h3>דאטה (דוגמאות)</h3><p>נותנים למחשב המון תמונות, טקסטים או צלילים.</p></div>
+    <div class="box"><span class="emoji">2️⃣</span><h3>אימון (דפוסים)</h3><p>המחשב מחפש סימנים משותפים ולומד מה דומה למה.</p></div>
+    <div class="box"><span class="emoji">3️⃣</span><h3>ניבוי ותשובה</h3><p>כשמגיעה שאלה חדשה, ה-AI מציעה את התשובה הכי הגיונית.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>התנסות: האכילו את הרובוט בדוגמאות!</h2>
+  <p class="lead">לחצו כדי להוסיף דוגמאות וראו איך רמת הדיוק של הרובוט משתפרת:</p>
+  <div style="text-align:center">
+    <div style="font-size:1.3rem;font-weight:800;margin:10px 0;">דיוק הרובוט: <span id="introAcc">20%</span></div>
+    <div style="height:22px;background:#e2e8f0;border-radius:99px;max-width:420px;margin:0 auto 14px;overflow:hidden;">
+      <div id="introBar" style="height:100%;width:20%;background:var(--ok);transition:width 0.3s;"></div>
+    </div>
+    <button class="action-btn" onclick="feedRobot()">➕ תנו עוד דוגמאות</button>
+    <button class="action-btn alt" onclick="resetRobot()">🔄 איפוס</button>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>איפה פוגשים AI בבית ובנייד?</h2>
+  <div class="grid-4">
+    <div class="box"><span class="emoji">📺</span><h3>יוטיוב ונטפליקס</h3><p>המלצות לסרטונים ולסדרות שתאהבו.</p></div>
+    <div class="box"><span class="emoji">📸</span><h3>פילטרים ומצלמה</h3><p>זיהוי פנים והוספת אוזניים או משקפיים.</p></div>
+    <div class="box"><span class="emoji">🌍</span><h3>תרגום אוטומטי</h3><p>הפיכת משפטים משפה לשפה בשנייה.</p></div>
+    <div class="box"><span class="emoji">🎙️</span><h3>עוזרות קוליות</h3><p>שעונות כששואלים אותן שאלה בקול.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>איפה פוגשים AI בחוץ ובמשחקים?</h2>
+  <div class="grid-4">
+    <div class="box"><span class="emoji">🚗</span><h3>ניווט (Waze)</h3><p>חישוב המסלול הכי מהיר לפי עומסי תנועה.</p></div>
+    <div class="box"><span class="emoji">🎮</span><h3>משחקי מחשב</h3><p>דמויות שמגיבות חכם למה שאתם עושים.</p></div>
+    <div class="box"><span class="emoji">🏥</span><h3>רפואה ומדע</h3><p>עוזרת לרופאים לזהות בעיות בצילומים.</p></div>
+    <div class="box"><span class="emoji">🤖</span><h3>רובוטיקה</h3><p>שואבי אבק ורובוטים שלומדים את הבית.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>המצפן הדיגיטלי: פרטיות ובטיחות 🔒</h2>
+  <p class="lead">מה שומרים לעצמנו ולא כותבים לצ'אט AI?</p>
+  <div class="grid-2">
+    <div class="box" style="border-color:var(--bad)"><span class="emoji">🛑</span><h3>לא משתפים!</h3><p>שם מלא, כתובת, בית ספר, טלפון, תמונות אישיות או סיסמאות.</p></div>
+    <div class="box" style="border-color:var(--ok)"><span class="emoji">✅</span><h3>מותר בשמחה!</h3><p>שאלות על מדע, רעיונות לסיפור, סיכום נושא או תרגול באנגלית.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>חושבים עם הראש שלנו 💡</h2>
+  <div class="grid-3">
+    <div class="box"><span class="emoji">🕵️</span><h3>בודקים עובדות</h3><p>ה-AI יכול לטעות או להמציא – תמיד בודקים!</p></div>
+    <div class="box"><span class="emoji">🤝</span><h3>כלי עזר, לא תחליף</h3><p>הוא עוזר לחשוב וליצור, אבל הראש שלנו קובע.</p></div>
+    <div class="box"><span class="emoji">💬</span><h3>שקיפות וכבוד</h3><p>אומרים את האמת כשנעזרים ב-AI ומכבדים אחרים.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>אמת או מיתוס? (לחצו על הכרטיסיות!)</h2>
+  <div class="grid-3">
+    <div class="flip-card" onclick="this.classList.toggle('flipped');playTone(540,0.08)">
+      <div class="flip-inner"><div class="flip-front">ל-AI יש רגשות?</div><div class="flip-back">מיתוס! AI מחקה שפה אנושית אבל לא מרגישה שמחה או עצב.</div></div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped');playTone(540,0.08)">
+      <div class="flip-inner"><div class="flip-front">AI תמיד צודקת?</div><div class="flip-back">מיתוס! לפעמים היא טועה או ממציאה מידע בביטחון מלא.</div></div>
+    </div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped');playTone(540,0.08)">
+      <div class="flip-inner"><div class="flip-front">AI לומדת מדוגמאות?</div><div class="flip-back">אמת! ככל שיש דוגמאות טובות ומגוונות יותר – היא לומדת טוב יותר.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="card">
+  <h2>חידון פתיחה קצר 🎯</h2>
+  <div class="quiz-q"><strong>1. במה שונה AI מתוכנה רגילה?</strong>
+    <div class="quiz-opts">
+      <button class="quiz-opt" onclick="answerQuiz(this,true,'נכון מאוד! AI לומדת מדוגמאות ומשתפרת.')">היא לומדת מדוגמאות</button>
+      <button class="quiz-opt" onclick="answerQuiz(this,false,'לא בדיוק – AI לומדת מדוגמאות ומוצאת דפוסים.')">אין לה קשר למחשבים</button>
+    </div><div class="feedback"></div>
+  </div>
+  <div class="quiz-q"><strong>2. איזה פרט אסור לשתף עם צ'אט AI?</strong>
+    <div class="quiz-opts">
+      <button class="quiz-opt" onclick="answerQuiz(this,false,'דווקא שאלות מדע זה מעולה ובטוח!')">שאלה על כוכבי לכת</button>
+      <button class="quiz-opt" onclick="answerQuiz(this,true,'אלופים! כתובת, טלפון וסיסמאות נשארים פרטיים.')">כתובת בית וסיסמה</button>
+    </div><div class="feedback"></div>
+  </div>
+  <div class="quiz-q"><strong>3. איפה פוגשים AI ביומיום?</strong>
+    <div class="quiz-opts">
+      <button class="quiz-opt" onclick="answerQuiz(this,true,'מדויק! המלצות ביוטיוב וניווט ב-Waze משתמשים ב-AI.')">המלצות ביוטיוב וניווט</button>
+      <button class="quiz-opt" onclick="answerQuiz(this,false,'ביומיום אנחנו פוגשים AI בהמלצות, תרגום וניווט.')">רק בתוך סרטי מדע בדיוני</button>
+    </div><div class="feedback"></div>
+  </div>
+  <div id="quizScore" style="text-align:center;font-weight:800;font-size:1.2rem;color:var(--primary);margin-top:10px;"></div>
+</div></section>
+
+</main>
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let soundOn = true;
+  let audioCtx = null;
+
+  function playTone(freq=520, dur=0.12, type='sine') {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime + dur);
+    } catch(e) {}
+  }
+  function toggleSound() {
+    soundOn = !soundOn;
+    document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  }
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('slideCounter').textContent = `${current + 1} / ${total}`;
+    document.getElementById('progressFill').style.width = `${((current + 1) / total) * 100}%`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === total - 1;
+  }
+  function changeSlide(dir) {
+    const n = current + dir;
+    if (n >= 0 && n < total) {
+      current = n;
+      updateSlide();
+      playTone(dir > 0 ? 580 : 420, 0.09, 'triangle');
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') changeSlide(1);
+    if (e.key === 'ArrowRight') changeSlide(-1);
+  });
+  let touchX = 0;
+  document.addEventListener('touchstart', (e) => touchX = e.changedTouches[0].screenX);
+  document.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].screenX - touchX;
+    if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+  });
+
+  function launchConfetti() {
+    const c = document.getElementById('confettiCanvas');
+    const ctx = c.getContext('2d');
+    c.width = window.innerWidth; c.height = window.innerHeight;
+    const pieces = Array.from({length: 70}, () => ({
+      x: Math.random()*c.width, y: -20 - Math.random()*200,
+      r: 5 + Math.random()*6, vy: 3 + Math.random()*4,
+      color: ['#2563eb','#10b981','#f59e0b','#ec4899','#8b5cf6'][Math.floor(Math.random()*5)]
+    }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0,0,c.width,c.height);
+      pieces.forEach(p => {
+        p.y += p.vy; ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r);
+      });
+      if (++frames < 110) requestAnimationFrame(draw);
+      else ctx.clearRect(0,0,c.width,c.height);
+    }
+    draw();
+  }
+
+  function answerQuiz(btn, isCorrect, msg) {
+    const parent = btn.closest('.quiz-q');
+    if (parent.dataset.done) return;
+    parent.dataset.done = '1';
+    parent.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = parent.querySelector('.feedback');
+    fb.textContent = msg;
+    fb.style.color = isCorrect ? 'var(--ok)' : 'var(--bad)';
+    playTone(isCorrect ? 740 : 240, 0.16, isCorrect ? 'sine' : 'sawtooth');
+    const done = document.querySelectorAll('.quiz-q[data-done="1"]').length;
+    const all = document.querySelectorAll('.quiz-q').length;
+    if (done === all) {
+      const score = document.querySelectorAll('.quiz-opt.correct').length;
+      const box = document.getElementById('quizScore');
+      if (box) {
+        box.textContent = `כל הכבוד! עניתם נכון על ${score} מתוך ${all} שאלות 🎉`;
+        if (score >= Math.ceil(all*0.75)) launchConfetti();
+      }
+    }
+  }
+  
+let acc = 20;
+function feedRobot() {
+  acc = Math.min(95, acc + 15);
+  document.getElementById('introAcc').textContent = acc + '%';
+  document.getElementById('introBar').style.width = acc + '%';
+  playTone(400 + acc*4, 0.1);
+}
+function resetRobot() {
+  acc = 20;
+  document.getElementById('introAcc').textContent = '20%';
+  document.getElementById('introBar').style.width = '20%';
+}
+
+  updateSlide();
+</script>
+</body>
+</html>
